@@ -34,7 +34,7 @@ for (const link of document.querySelectorAll("[data-resume-link]")) {
 
 // Navigation remains usable without JavaScript; highlight the current section when available.
 if ("IntersectionObserver" in window) {
-  const links = [...document.querySelectorAll('.site-head nav a[href^="#"]')];
+  const links = [...document.querySelectorAll('.bar-nav a[href^="#"]')];
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -274,9 +274,9 @@ if (hiddenTabImgs.length) {
 }
 
 // Homepage: warm below-the-fold project cards & detail lead screenshot on hover/focus intent
-const workCards = [...document.querySelectorAll(".work-item[data-prefetch-lead]")];
+const workCards = [...document.querySelectorAll(".proj[data-prefetch-lead]")];
 if (workCards.length) {
-  const belowFoldImgs = [...document.querySelectorAll('.work-item img[loading="lazy"]')]
+  const belowFoldImgs = [...document.querySelectorAll('.proj img[loading="lazy"]')]
     .map((el) => el.getAttribute("src"));
   warmImageCache(belowFoldImgs);
   for (const card of workCards) {
@@ -286,8 +286,3 @@ if (workCards.length) {
     card.addEventListener("focusin", warmLead, { once: true });
   }
 }
-
-
-
-
-

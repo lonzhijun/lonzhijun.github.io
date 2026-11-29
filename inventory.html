@@ -4,45 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>01 · 多仓库存查询系统 · 龙致君</title>
-  <meta name="description" content="在家具电商上班时，网店总显示有货、仓库却发不出。查清两边记账方式不同后，和团队一起做了一套内部网页查库与定价工具。">
+  <meta name="description" content="在家具电商公司时，网店常常显示有货、仓库却发不出货。我查清原因是两个系统算库存的方法不同，然后和团队一起做了一个内部网站，用来查库存、管仓库和算售价。">
   <link rel="icon" href="favicon.svg">
+  <meta name="theme-color" content="#002fa7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap">
   <link rel="preload" as="image" href="assets/opt/inv-search.webp?v=20261128-2" imagesrcset="assets/opt/sm/inv-search.webp?v=20261128-2 760w, assets/opt/inv-search.webp?v=20261128-2 1400w" imagesizes="(max-width: 960px) calc(100vw - 36px), 62vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=restore-63bb363-20261123">
-  <link rel="stylesheet" href="editorial.css?v=20261128-3">
-  <script src="site.js?v=20261128-2" defer></script>
-  <link rel="stylesheet" href="typography.css?v=refactor-20261124-2">
+  <link rel="stylesheet" href="site.css?v=20261129-8">
+  <script src="motion-cache.js?v=worker-ascii-1" defer></script>
+  <script src="ascii-controller.js?v=20261129-1" defer></script>
+  <script src="project-ascii.js?v=worker-ascii-1" defer></script>
+  <script src="site.js?v=20261129-1" defer></script>
+  <link rel="stylesheet" href="assets/vendor/lenis-1.3.27.css">
+  <script src="assets/vendor/lenis-1.3.27.min.js" defer></script>
+  <script src="smooth-scroll.js?v=1" defer></script>
 </head>
-<body class="theme-inventory case-one-screen">
+<body class="case case-inventory">
   <a class="skip" href="#main">跳到正文</a>
 
-  <header class="site-head">
-    <a class="identity" href="index.html" aria-label="龙致君 首页">
-      <span>龙致君<small>LONG ZHIJUN</small></span>
-    </a>
-    <nav aria-label="主导航">
-      <a href="index.html#work">做的项目</a>
-      <a href="index.html#about">关于我</a>
-      <!-- TODO: 放入简历 PDF 至 assets/resume.pdf 或更新此处路径 -->
-      <a href="assets/resume.pdf" data-resume-link>简历 PDF</a>
-      <a class="nav-contact" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-    </nav>
+  <header class="case-hero">
+    <div class="case-field" data-project-ascii="converge" aria-hidden="true"></div>
+    <div class="bar">
+      <a class="bar-id" href="index.html" aria-label="龙致君 首页">龙致君<small>LONG ZHIJUN</small></a>
+      <nav class="bar-nav" aria-label="主导航">
+        <a href="index.html#work">项目</a>
+        <a href="index.html#about">关于</a>
+        <a href="assets/resume.pdf" data-resume-link>简历</a>
+        <a lang="en" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="bar-cta" href="index.html#contact">联系我</a>
+      </nav>
+    </div>
+    <div class="case-hero-inner wrap grid">
+      <a class="case-back mono" href="index.html#project-inventory">← 返回项目列表</a>
+      <h1>多仓库存查询系统</h1>
+      <div class="case-meta">
+          <p><span class="mono">类型</span>电商内部网页工具 · 团队协作交付</p>
+          <p><span class="mono">我的工作</span>找出问题原因 · 测试系统接口 · 和团队一起做成内部网站</p>
+      </div>
+    </div>
   </header>
 
   <main id="main" class="wrap">
-    <header class="case-topbar">
-      <div class="case-topbar-left">
-        <a class="case-back" href="index.html#project-inventory">← 返回项目列表</a>
-        <h1>多仓库存查询系统</h1>
-      </div>
-      <div class="case-topbar-meta">
-        <span>01 · 团队协作交付</span>
-        <span>我的工作：查清问题 · 实测接口 · 和团队一起做成内部工具</span>
-      </div>
-    </header>
 
     <section class="live-switcher" data-case-switcher aria-label="多仓库存查询系统详情目录">
       <div class="live-dir-head">
@@ -52,11 +55,11 @@
 
       <div class="live-dir-list" role="tablist" aria-label="切换项目章节">
         <button type="button" class="live-tab" role="tab" id="inv-tab-1" aria-selected="true" aria-controls="inv-panel-1">为什么总是发不出货</button>
-        <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" aria-controls="inv-panel-2">动手前先测接口</button>
-        <button type="button" class="live-tab" role="tab" id="inv-tab-3" aria-selected="false" aria-controls="inv-panel-3">多仓装车与日常作业</button>
-        <button type="button" class="live-tab" role="tab" id="inv-tab-4" aria-selected="false" aria-controls="inv-panel-4">展厅样品位一眼看清</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-5" aria-selected="false" aria-controls="inv-panel-5">大件家具分箱尺寸表</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-6" aria-selected="false" aria-controls="inv-panel-6">按体积自动算零售价</button>
+        <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" aria-controls="inv-panel-2">动手前先做测试</button>
+        <button type="button" class="live-tab" role="tab" id="inv-tab-3" aria-selected="false" aria-controls="inv-panel-3">把仓库日常工作搬进来</button>
+        <button type="button" class="live-tab" role="tab" id="inv-tab-4" aria-selected="false" aria-controls="inv-panel-4">展厅样品的库存地图</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-5" aria-selected="false" aria-controls="inv-panel-5">每件家具拆几箱</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-6" aria-selected="false" aria-controls="inv-panel-6">按体积自动算售价</button>
       </div>
 
       <div class="live-stage live-stage-ableton">
@@ -65,18 +68,18 @@
           <aside class="detail-green-card">
             <div class="detail-card-head">
               <p class="stage-kicker">01 / 06 · 为什么总是发不出货</p>
-              <h2>网店算的是总库存，仓库只认自己手里的货。</h2>
+              <h2>网店看的是总数，仓库只能发自己手里的货。</h2>
             </div>
             <div class="detail-card-body">
-              <p>公司在澳洲卖大件家具，有好几个分布在不同州的仓库。网店用的是 Shopify，管仓库用的是 Cin7。平时最常出的岔子，就是顾客明明在网上下单成功了，仓库打单时却发现没货可发，运营和仓库同事每天只能在两个后台之间一条条人工对账。</p>
-              <p>我顺着真实订单一条条查下去，很快发现两边根本不是一套算法：Shopify 显示的是所有仓库加起来的总数，Cin7 发货时却只扣订单对应的那一个仓库；再加上有些商品漏配了仓库对应关系，或者被条码自动匹配悄悄覆盖，两边数字就一直打架。</p>
+              <p>公司在澳洲卖大件家具，仓库分布在好几个州。网店用 Shopify 搭建，仓库库存用 Cin7 管理。最常见的问题是：顾客在网上下单成功了，仓库打单时却发现没货。运营和仓库的同事只能每天打开两个系统，一单一单手工核对。</p>
+              <p>我拿真实订单逐条去查，发现两个系统算库存的方法根本不同：Shopify 把所有仓库的库存加在一起显示，Cin7 发货时只扣订单指定的那一个仓库。另外，有些商品没设置好对应的仓库，有些被条码自动匹配改错了，所以两边的数字一直对不上。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">先把这件事查明白，后面做查询页时，第一件事就是按 VIC、#9、QLD 把各仓库存清清楚楚分开显示。</p>
+              <p class="detail-card-takeaway">所以我们做查询页的第一件事，就是把 VIC、#9、QLD 三个仓库的库存分开显示，哪个仓库有多少货一目了然。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-search.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：按仓库分开查询库存"
-                data-zoom-caption="库存查询首页：按全部 / VIC / #9 / QLD 分仓展示库存，支持按 SKU、订单号或箱标检索，订单每 3 分钟自动刷新。">展开原图 ↗</button>
+                data-zoom-caption="库存查询首页：可以看全部仓库，也可以只看 VIC、#9 或 QLD；能按商品编号（SKU）、订单号或箱子标签搜索，订单每 3 分钟自动更新。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -87,12 +90,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-search.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：按仓库分开查询库存"
-                data-zoom-caption="库存查询首页：按全部 / VIC / #9 / QLD 分仓展示库存，支持按 SKU、订单号或箱标检索，订单每 3 分钟自动刷新。">放大查看 ↗</button>
+                data-zoom-caption="库存查询首页：可以看全部仓库，也可以只看 VIC、#9 或 QLD；能按商品编号（SKU）、订单号或箱子标签搜索，订单每 3 分钟自动更新。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-search.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：按仓库分开查询库存"
-              data-zoom-caption="库存查询首页：按全部 / VIC / #9 / QLD 分仓展示库存，支持按 SKU、订单号或箱标检索，订单每 3 分钟自动刷新。">
+              data-zoom-caption="库存查询首页：可以看全部仓库，也可以只看 VIC、#9 或 QLD；能按商品编号（SKU）、订单号或箱子标签搜索，订单每 3 分钟自动更新。">
               <img src="assets/opt/inv-search.webp?v=20261128-2" srcset="assets/opt/sm/inv-search.webp?v=20261128-2 760w, assets/opt/inv-search.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：按仓库分开查询库存" width="1400" height="836" decoding="async" fetchpriority="high">
             </button>
           </div>
@@ -102,19 +105,19 @@
         <article class="live-panel live-panel-ableton" role="tabpanel" id="inv-panel-2" aria-labelledby="inv-tab-2" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
-              <p class="stage-kicker">02 / 06 · 动手前先测接口</p>
-              <h2>接口返回成功，不代表数据真的写进去了。</h2>
+              <p class="stage-kicker">02 / 06 · 动手前先做测试</p>
+              <h2>系统说“成功”，数据不一定真的改了。</h2>
             </div>
             <div class="detail-card-body">
-              <p>商量怎么改的时候，大家本来想偷个懒：直接调用库存系统的调整接口，把货标成「调拨在途」。我没急着按这个想法开工，先拿测试数据试着往 <code>holdingQty</code> 里写了个 <code>1</code>，再马上重新读出来看——结果接口虽然回了个成功，读出来的数居然还是 <code>0</code>。</p>
-              <p>后来跟 Cin7 官方技术支持确认，才证实系统底层根本不允许这样改，必须老老实实建一张仓间调货单并发运，在途库存才会真的生效。</p>
+              <p>讨论解决方案时，大家想走捷径：直接调用 Cin7 的库存调整接口，把货标记成“调拨在途”（正在从一个仓库运往另一个仓库）。我没有马上照做，先用测试数据试了一次：往在途数量（<code>holdingQty</code>）里写入 <code>1</code>，再立刻读出来。接口回复“成功”，读出来的数却还是 <code>0</code>。</p>
+              <p>后来向 Cin7 官方技术支持确认：系统不允许这样直接修改。必须正式建一张仓库之间的调货单并发货，在途库存才会生效。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">提前做了这一步实测，直接帮团队避开了一条走不通的弯路，后面做库龄和分仓报表时心里也有底。</p>
+              <p class="detail-card-takeaway">这次测试让团队避开了一条走不通的路，也让我们后来做库龄（货在仓库里放了多久）和分仓报表时更有把握。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-aging.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：库龄报告"
-                data-zoom-caption="库龄报告：按仓库、货架位置与存放天数查看 2,400 多条库存记录，支持一键拉取最新数据或导出 CSV。">展开原图 ↗</button>
+                data-zoom-caption="库龄报告：按仓库、货架位置和存放天数查看 2,400 多条库存记录，可以一键更新数据，或导出成表格。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -125,12 +128,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-aging.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：库龄报告"
-                data-zoom-caption="库龄报告：按仓库、货架位置与存放天数查看 2,400 多条库存记录，支持一键拉取最新数据或导出 CSV。">放大查看 ↗</button>
+                data-zoom-caption="库龄报告：按仓库、货架位置和存放天数查看 2,400 多条库存记录，可以一键更新数据，或导出成表格。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-aging.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：库龄报告"
-              data-zoom-caption="库龄报告：按仓库、货架位置与存放天数查看 2,400 多条库存记录，支持一键拉取最新数据或导出 CSV。">
+              data-zoom-caption="库龄报告：按仓库、货架位置和存放天数查看 2,400 多条库存记录，可以一键更新数据，或导出成表格。">
               <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：库龄报告" width="1400" height="836" decoding="async" loading="lazy">
             </button>
           </div>
@@ -140,19 +143,19 @@
         <article class="live-panel live-panel-ableton" role="tabpanel" id="inv-panel-3" aria-labelledby="inv-tab-3" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
-              <p class="stage-kicker">03 / 06 · 多仓装车与日常作业</p>
-              <h2>把每天要切好几个后台的活，收进一个网页里。</h2>
+              <p class="stage-kicker">03 / 06 · 把仓库日常工作搬进来</p>
+              <h2>以前要切换好几个系统的活，现在一个网站就能做完。</h2>
             </div>
             <div class="detail-card-body">
-              <p>把两边规则理顺、修好仓库对应关系之后，我和团队一起把这套内部网页系统做了出来。大家用顺手之后，陆续把平时仓库每天都在做的活也收了进来——看库龄、打箱标、扫码盘点、按车次装车、客户自提全都在同一条导航里办完。</p>
-              <p>像装车页面会按 VIC、QLD、#9 三个仓库分组列出每一趟送货车次，哪一单漏扫了箱标、哪一单有异常会直接标红提醒，扫码枪一扫就能自动定位到对应订单。</p>
+              <p>理清两个系统的规则、修好商品和仓库的对应关系之后，我和团队把这个内部网站做了出来。大家用习惯以后，又陆续把仓库的日常工作加了进来：查库龄、打印箱子标签、扫码盘点、按车次装车、安排客户自提，都在同一个网站里完成。</p>
+              <p>比如装车页面，会按 VIC、QLD、#9 三个仓库列出每一趟送货车次；哪一单漏扫了箱子标签、哪一单有异常，都会标红提醒。用扫码枪扫一下，就能自动找到对应的订单。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">这个项目是和团队一起交付的，我主要负责前期查清问题、梳理业务规则、实测接口并推动落地。</p>
+              <p class="detail-card-takeaway">这个项目是团队一起完成的。我主要负责前期找出问题原因、整理业务规则、测试系统接口，并推动大家把它用起来。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-loading.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：多仓装车与自提调度列表"
-                data-zoom-caption="装车与自提列表：按 VIC / QLD / #9 仓库分组排车，自动标出漏扫与异常订单，支持扫码直接装车。">展开原图 ↗</button>
+                data-zoom-caption="装车与自提：按 VIC、QLD、#9 三个仓库安排车次，自动标出漏扫和有异常的订单，扫码就能装车。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -163,12 +166,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-loading.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：多仓装车与自提调度列表"
-                data-zoom-caption="装车与自提列表：按 VIC / QLD / #9 仓库分组排车，自动标出漏扫与异常订单，支持扫码直接装车。">放大查看 ↗</button>
+                data-zoom-caption="装车与自提：按 VIC、QLD、#9 三个仓库安排车次，自动标出漏扫和有异常的订单，扫码就能装车。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-loading.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：多仓装车与自提调度列表"
-              data-zoom-caption="装车与自提列表：按 VIC / QLD / #9 仓库分组排车，自动标出漏扫与异常订单，支持扫码直接装车。">
+              data-zoom-caption="装车与自提：按 VIC、QLD、#9 三个仓库安排车次，自动标出漏扫和有异常的订单，扫码就能装车。">
               <img src="assets/opt/inv-loading.webp?v=20261128-2" srcset="assets/opt/sm/inv-loading.webp?v=20261128-2 760w, assets/opt/inv-loading.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：多仓装车与自提调度列表" width="1400" height="884" decoding="async" loading="lazy">
             </button>
           </div>
@@ -178,19 +181,19 @@
         <article class="live-panel live-panel-ableton" role="tabpanel" id="inv-panel-4" aria-labelledby="inv-tab-4" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
-              <p class="stage-kicker">04 / 06 · 展厅样品位一眼看清</p>
-              <h2>展厅里摆着的家具，哪个没货、哪个滞销直接上地图。</h2>
+              <p class="stage-kicker">04 / 06 · 展厅样品的库存地图</p>
+              <h2>展厅里每件样品有没有货、卖不卖得动，看地图就知道。</h2>
             </div>
             <div class="detail-card-body">
-              <p>线下展厅经常遇到一个尴尬事：顾客在店里看中了一张桌子，导购去查才发现本地仓早就卖空了；或者某件占着好位置的样品连续一两个月都没人买，没人注意到该换样了。</p>
-              <p>我们干脆把布里斯班等展厅的一二楼平面图画进系统里，直接连上库存和销量数据——绿色代表本地有货，黄色代表只有其他州有货，红色代表全仓断货，右上角还能直接筛出 30 天无动销的样品位。</p>
+              <p>线下展厅常遇到两种尴尬：顾客看中了一张桌子，导购一查才发现本地仓库早就卖完了；或者一件样品占着好位置，一两个月都没人买，也没人发现该换掉。</p>
+              <p>我们把布里斯班等展厅的一楼、二楼平面图画进系统，接上库存和销量数据：绿色表示本地仓库有货，黄色表示只有外州仓库有货，红色表示所有仓库都没货。右上角还能筛出 30 天内一件都没卖出的样品。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">导购和店长不用再对着表格猜位置，看一眼展厅平面图就知道今天该撤哪件、补哪件。</p>
+              <p class="detail-card-takeaway">导购和店长不用再对着表格找位置，看一眼平面图，就知道今天该撤掉哪件、补上哪件。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-showroom.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：布里斯班展厅样品位库存平面图"
-                data-zoom-caption="展厅样品位平面图：绿/黄/红实时区分本地有货、仅他仓有货与全仓无货，并标记 30 天无动销样品。">展开原图 ↗</button>
+                data-zoom-caption="展厅样品地图：绿色是本地有货，黄色是只有外州有货，红色是全部没货；30 天没卖出的样品会单独标出。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -201,12 +204,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-showroom.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：布里斯班展厅样品位库存平面图"
-                data-zoom-caption="展厅样品位平面图：绿/黄/红实时区分本地有货、仅他仓有货与全仓无货，并标记 30 天无动销样品。">放大查看 ↗</button>
+                data-zoom-caption="展厅样品地图：绿色是本地有货，黄色是只有外州有货，红色是全部没货；30 天没卖出的样品会单独标出。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-showroom.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：布里斯班展厅样品位库存平面图"
-              data-zoom-caption="展厅样品位平面图：绿/黄/红实时区分本地有货、仅他仓有货与全仓无货，并标记 30 天无动销样品。">
+              data-zoom-caption="展厅样品地图：绿色是本地有货，黄色是只有外州有货，红色是全部没货；30 天没卖出的样品会单独标出。">
               <img src="assets/opt/inv-showroom.webp?v=20261128-2" srcset="assets/opt/sm/inv-showroom.webp?v=20261128-2 760w, assets/opt/inv-showroom.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：布里斯班展厅样品位库存平面图" width="1400" height="836" decoding="async" loading="lazy">
             </button>
           </div>
@@ -216,19 +219,19 @@
         <article class="live-panel live-panel-ableton" role="tabpanel" id="inv-panel-5" aria-labelledby="inv-tab-5" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
-              <p class="stage-kicker">05 / 06 · 大件家具分箱尺寸表</p>
-              <h2>一件家具拆成几箱发，每箱多大先记成一本账。</h2>
+              <p class="stage-kicker">05 / 06 · 每件家具拆几箱</p>
+              <h2>一件家具拆成几箱、每箱多大，先记成一本清楚的账。</h2>
             </div>
             <div class="detail-card-body">
-              <p>卖大件家具跟小件商品不一样，一张床或一套餐桌往往要拆成两三个甚至更多纸箱发海运。以前每个箱子的长宽高、总体积（CBM）和套件组成散落在不同表格里，仓库配货怕漏箱，运营算运费也经常算漏。</p>
-              <p>我们把 270 多个高优先大件 SKU 按销量和体积排好序，做成统一的分箱尺寸维护表，一眼就能看出哪件是单箱、哪件是组合装、哪些还缺尺寸待补齐。</p>
+              <p>大件家具和小商品不一样：一张床或一套餐桌，往往要拆成两三个甚至更多纸箱运输。以前每个箱子的长宽高、总体积（立方米，CBM），以及一套家具由哪几箱组成，都散落在不同的表格里。仓库配货时怕漏箱，运营算运费也常常算错。</p>
+              <p>我们把 270 多个最重要的大件商品，按销量和体积排好顺序，做成一张统一的尺寸表。哪件是一箱装、哪件是多箱组合、哪些还缺尺寸，一看就知道。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">把分箱和体积这层底账补齐之后，仓库少漏发箱子，后面的体积定价计算器才算得准。</p>
+              <p class="detail-card-takeaway">这本账补齐以后，仓库少漏发箱子，下一步的定价计算也才能算准。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-box.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：大件家具分箱尺寸维护表"
-                data-zoom-caption="分箱尺寸维护表：集中记录每个 SKU 实际发几箱、每箱长宽高与总体积 CBM，区分单箱与组合装。">展开原图 ↗</button>
+                data-zoom-caption="分箱尺寸表：记录每件商品实际分几箱发货、每箱的长宽高和总体积，并区分一箱装和多箱组合。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -239,12 +242,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-box.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：大件家具分箱尺寸维护表"
-                data-zoom-caption="分箱尺寸维护表：集中记录每个 SKU 实际发几箱、每箱长宽高与总体积 CBM，区分单箱与组合装。">放大查看 ↗</button>
+                data-zoom-caption="分箱尺寸表：记录每件商品实际分几箱发货、每箱的长宽高和总体积，并区分一箱装和多箱组合。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-box.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：大件家具分箱尺寸维护表"
-              data-zoom-caption="分箱尺寸维护表：集中记录每个 SKU 实际发几箱、每箱长宽高与总体积 CBM，区分单箱与组合装。">
+              data-zoom-caption="分箱尺寸表：记录每件商品实际分几箱发货、每箱的长宽高和总体积，并区分一箱装和多箱组合。">
               <img src="assets/opt/inv-box.webp?v=20261128-2" srcset="assets/opt/sm/inv-box.webp?v=20261128-2 760w, assets/opt/inv-box.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：大件家具分箱尺寸维护表" width="1400" height="884" decoding="async" loading="lazy">
             </button>
           </div>
@@ -254,19 +257,19 @@
         <article class="live-panel live-panel-ableton" role="tabpanel" id="inv-panel-6" aria-labelledby="inv-tab-6" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
-              <p class="stage-kicker">06 / 06 · 按体积自动算零售价</p>
-              <h2>海运费、汇率和毛利档位，填进去直接出建议售价。</h2>
+              <p class="stage-kicker">06 / 06 · 按体积自动算售价</p>
+              <h2>填进成本和运费，系统自动算出建议售价。</h2>
             </div>
             <div class="detail-card-body">
-              <p>以前给新品定价全靠人在表格里手动套公式，换一次汇率或者整柜海运费涨价，就容易算错毛利。既然每个商品发几箱、每箱多大已经在系统里记清楚了，我们干脆在旁边做了一个体积定价计算器。</p>
-              <p>填上采购成本和整柜海运费，选一下引流款 45%、正常款 55% 还是利润款 60%，系统自动按体积摊入运费，算出含澳洲消费税（GST）和预留折扣的建议零售价，确认没问题就能同步回网店。</p>
+              <p>以前给新品定价，全靠人在表格里手动套公式。汇率一变，或者整柜海运费一涨，毛利就很容易算错。既然每件商品拆几箱、每箱多大已经记在系统里，我们就在旁边做了一个按体积定价的计算器。</p>
+              <p>输入采购成本和整柜海运费，再选一个利润档位（引流款 45%、正常款 55%、利润款 60%），系统会按每件商品占的体积分摊运费，算出包含澳洲消费税（GST）和预留折扣空间的建议零售价。确认没问题后，可以直接同步到网店。</p>
             </div>
             <div class="detail-card-foot">
-              <p class="detail-card-takeaway">原本只是为了解决「发不出货」，把基础数据理顺后，连展厅管理和定价算账都一起解决了。</p>
+              <p class="detail-card-takeaway">一开始只是想解决“发不出货”。可把基础数据理顺之后，展厅管理和定价也跟着一起解决了。</p>
               <button type="button" class="detail-expand-btn"
                 data-zoom-src="assets/opt/full/inv-pricing.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：体积定价计算器与定价模型"
-                data-zoom-caption="体积定价页面：按采购成本、汇率、整柜海运费与各箱尺寸自动试算含 GST 建议售价，支持同步覆盖网店售价。">展开原图 ↗</button>
+                data-zoom-caption="按体积定价：根据采购成本、汇率、整柜海运费和每箱尺寸，自动算出含 GST 的建议售价，并可以同步到网店。">展开原图 ↗</button>
             </div>
           </aside>
 
@@ -277,12 +280,12 @@
               <button type="button" class="browser-expand-btn"
                 data-zoom-src="assets/opt/full/inv-pricing.webp?v=20261128-2"
                 data-zoom-alt="多仓库存查询系统界面：体积定价计算器与定价模型"
-                data-zoom-caption="体积定价页面：按采购成本、汇率、整柜海运费与各箱尺寸自动试算含 GST 建议售价，支持同步覆盖网店售价。">放大查看 ↗</button>
+                data-zoom-caption="按体积定价：根据采购成本、汇率、整柜海运费和每箱尺寸，自动算出含 GST 的建议售价，并可以同步到网店。">放大查看 ↗</button>
             </div>
             <button type="button" class="browser-viewport"
               data-zoom-src="assets/opt/full/inv-pricing.webp?v=20261128-2"
               data-zoom-alt="多仓库存查询系统界面：体积定价计算器与定价模型"
-              data-zoom-caption="体积定价页面：按采购成本、汇率、整柜海运费与各箱尺寸自动试算含 GST 建议售价，支持同步覆盖网店售价。">
+              data-zoom-caption="按体积定价：根据采购成本、汇率、整柜海运费和每箱尺寸，自动算出含 GST 的建议售价，并可以同步到网店。">
               <img src="assets/opt/inv-pricing.webp?v=20261128-2" srcset="assets/opt/sm/inv-pricing.webp?v=20261128-2 760w, assets/opt/inv-pricing.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 36px), 62vw" alt="多仓库存查询系统界面：体积定价计算器与定价模型" width="1400" height="902" decoding="async" loading="lazy">
             </button>
           </div>
@@ -295,17 +298,16 @@
         </div>
       </div>
     </section>
-
-    <div class="case-next">
-      <div>
-        <p>NEXT PROJECT · 02</p>
-        <a href="creator-ops.html">Creator OPS · 海外博主合作工作台 ↗</a>
-      </div>
-      <span aria-hidden="true">→</span>
-    </div>
   </main>
 
-  <footer class="wrap footer">
+  <nav class="case-next" aria-label="下一个项目">
+    <a class="wrap" href="creator-ops.html">
+      <span><span class="label-next">下一个项目 · 02</span><strong>Creator OPS · 海外博主合作工作台</strong></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <footer class="wrap case-footer">
     <span>© 2026 龙致君 · Long Zhijun</span>
     <span>懂业务，也自己动手做</span>
     <a href="#main">回到顶部 ↑</a>

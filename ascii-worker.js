@@ -1,7 +1,9 @@
-importScripts('ascii-gpu.js?v=3');
+importScripts('ascii-gpu.js?v=3','ascii-armillary.js?v=8');
 /* Direct text rendering off the main thread; pattern math retained from 6eecfce. */
 const fields=new Map();
-const atlasChars=' .:-=>#§@|+x█*%';
+const atlasChars=[...new Set(' .:-=>#§@|+x█*%'+(typeof ARM_CHARS==='string'?ARM_CHARS:''))].join('');
+const atlasIndex=new Map([...atlasChars].map((c,i)=>[c,i]));
+const armillary=typeof createArmillary==='function'?createArmillary():null;
 const gpuCanvas=new OffscreenCanvas(1,1);
 const sharedGPU=createAsciiGPU(gpuCanvas,atlasChars,'#ffffff');
 let gpuWidth=0,gpuHeight=0,gpuDpr=0;
@@ -15,6 +17,10 @@ function render(f){
  const set=mode==='triage'?' .:-=>#§@':mode==='sync'?' .:|+x#█@':' .:+*#%@',setLen=set.length;
  let cells=0,glyphs=0;
  if(gpu){if(gpuWidth!==tile.w||gpuHeight!==tile.h||gpuDpr!==f.dpr){gpuWidth=tile.w;gpuHeight=tile.h;surfaceResizes++;gpuDpr=f.dpr;gpuCanvas.width=Math.round(tile.w*f.dpr);gpuCanvas.height=Math.round(tile.h*f.dpr);gpu.resize(tile.w,tile.h,f.dpr);}gpu.setInk(ink);gpu.begin();}else{ctx.clearRect(0,0,tile.w,tile.h);ctx.font='700 10px SFMono-Regular, Consolas, monospace';ctx.fillStyle=ink;}
+ if(mode==='armillary'&&armillary){
+  const emit=(i,j,ch,alpha)=>{glyphs++;if(gpu)gpu.glyph(i*cell-tile.left,j*11+10-tile.top,atlasIndex.get(ch),alpha);else{ctx.globalAlpha=alpha;ctx.fillText(ch,i*cell-tile.left,j*11+10-tile.top);}};
+  f.reducedFrame=reduced;cells=armillary.draw(f,emit);
+ } else {
       const aspect = (h / Math.max(w, 1)) * 1.8;
       const ptrActive = pointer.active;
       const ptrX = ptrActive ? (pointer.x) / Math.max(w, 1) : -1;
@@ -115,6 +121,7 @@ function render(f){
         }
       }
 
+ }
  if(gpu)gpu.end();
  const bitmap=(gpu?gpuCanvas:f.canvas).transferToImageBitmap();
  postMessage({type:'image',id:f.id,tile:{...tile},bitmap},[bitmap]);
@@ -123,7 +130,10 @@ function render(f){
 function run(now=performance.now()){
  if(hidden||reduced)return;
  for(const f of fields.values())if(f.visible){
-  f.phase+=f.last?Math.min((now-f.last)/1000,.1)*f.speed:0;f.last=now;render(f);
+  // the sculpture runs at ~20fps, and backs off further on slower machines
+  if(f.mode==='armillary'&&f.drawn&&now-f.drawn<Math.max(48,(f.ms||0)*2.2)){continue;}
+  f.drawn=now;
+  f.phase+=f.last?Math.min((now-f.last)/1000,.1)*f.speed:0;f.last=now;const t0=performance.now();render(f);f.ms=Math.round((performance.now()-t0)*10)/10;
  }else f.last=0;
 }
 onmessage=({data:m})=>{
@@ -154,5 +164,5 @@ onmessage=({data:m})=>{
   }return;
  }
  if(m.type==='pointer'){const f=fields.get(m.id);if(f)f.pointer=m.pointer;return;}
- if(m.type==='stats')postMessage({type:'stats',fields:[...fields.values()].map(f=>({id:f.id,backend:f.gpu?'webgl2':'canvas2d',gpu:f.gpu?.inspect(),surfaceResizes,tile:f.tile,frames:f.frames,cells:f.cells,glyphs:f.glyphs,totalCells:f.rows*f.cols,visible:f.visible,phase:f.phase}))});
+ if(m.type==='stats')postMessage({type:'stats',fields:[...fields.values()].map(f=>({id:f.id,backend:f.gpu?'webgl2':'canvas2d',gpu:f.gpu?.inspect(),surfaceResizes,tile:f.tile,frames:f.frames,ms:f.ms,cells:f.cells,glyphs:f.glyphs,totalCells:f.rows*f.cols,visible:f.visible,phase:f.phase}))});
 };

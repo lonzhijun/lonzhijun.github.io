@@ -4,45 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>02 · Creator OPS 海外博主合作工作台 · 龙致君</title>
-  <meta name="description" content="在墨尔本帮门店找海外博主探店时，每天被刷私信和三方传话耗尽精力。于是把合作规矩写成文档、让浏览器自动盯私信，并做成跟踪合作进度的工作台。">
+  <meta name="description" content="我在墨尔本一家门店负责邀请海外博主来店拍内容，每天被重复的私信和来回传话占满。于是我把合作规则写成文档，做了一个工作台：自动查看私信、按规则回复常见问题，难办的事留给我决定。">
   <link rel="icon" href="favicon.svg">
+  <meta name="theme-color" content="#002fa7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap">
   <link rel="preload" as="image" href="assets/opt/creator-home.webp?v=20261128-2" imagesrcset="assets/opt/sm/creator-home.webp?v=20261128-2 760w, assets/opt/creator-home.webp?v=20261128-2 1400w" imagesizes="(max-width: 960px) calc(100vw - 64px), 55vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=restore-63bb363-20261123">
-  <link rel="stylesheet" href="editorial.css?v=20261128-3">
-  <script src="site.js?v=20261128-2" defer></script>
-  <link rel="stylesheet" href="typography.css?v=refactor-20261124-2">
+  <link rel="stylesheet" href="site.css?v=20261129-8">
+  <script src="motion-cache.js?v=worker-ascii-1" defer></script>
+  <script src="ascii-controller.js?v=20261129-1" defer></script>
+  <script src="project-ascii.js?v=worker-ascii-1" defer></script>
+  <script src="site.js?v=20261129-1" defer></script>
+  <link rel="stylesheet" href="assets/vendor/lenis-1.3.27.css">
+  <script src="assets/vendor/lenis-1.3.27.min.js" defer></script>
+  <script src="smooth-scroll.js?v=1" defer></script>
 </head>
-<body class="theme-creator case-one-screen">
+<body class="case case-creator">
   <a class="skip" href="#main">跳到正文</a>
 
-  <header class="site-head">
-    <a class="identity" href="index.html" aria-label="龙致君 首页">
-      <span>龙致君<small>LONG ZHIJUN</small></span>
-    </a>
-    <nav aria-label="主导航">
-      <a href="index.html#work">做的项目</a>
-      <a href="index.html#about">关于我</a>
-      <!-- TODO: 放入简历 PDF 至 assets/resume.pdf 或更新此处路径 -->
-      <a href="assets/resume.pdf" data-resume-link>简历 PDF</a>
-      <a class="nav-contact" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-    </nav>
+  <header class="case-hero">
+    <div class="case-field" data-project-ascii="triage" aria-hidden="true"></div>
+    <div class="bar">
+      <a class="bar-id" href="index.html" aria-label="龙致君 首页">龙致君<small>LONG ZHIJUN</small></a>
+      <nav class="bar-nav" aria-label="主导航">
+        <a href="index.html#work">项目</a>
+        <a href="index.html#about">关于</a>
+        <a href="assets/resume.pdf" data-resume-link>简历</a>
+        <a lang="en" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="bar-cta" href="index.html#contact">联系我</a>
+      </nav>
+    </div>
+    <div class="case-hero-inner wrap grid">
+      <a class="case-back mono" href="index.html#project-creator">← 返回项目列表</a>
+      <h1>Creator OPS</h1>
+      <div class="case-meta">
+          <p><span class="mono">类型</span>门店的博主合作工作台 · 我独立设计和开发</p>
+          <p><span class="mono">一句话</span>把每天回私信、来回传话的重复工作，交给工作台先处理</p>
+      </div>
+    </div>
   </header>
 
   <main id="main" class="wrap">
-    <header class="case-topbar">
-      <div class="case-topbar-left">
-        <a class="case-back" href="index.html#project-creator">← 返回项目列表</a>
-        <h1>Creator OPS</h1>
-      </div>
-      <div class="case-topbar-meta">
-        <span>02 · 独立设计与开发</span>
-        <span>帮门店对接海外博主，把刷私信和传话做成工作台</span>
-      </div>
-    </header>
 
     <section class="live-switcher" data-case-switcher aria-label="Creator OPS 详情目录">
       <div class="live-dir-head">
@@ -51,28 +54,28 @@
       </div>
 
       <div class="live-dir-list" role="tablist" aria-label="切换项目章节">
-        <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="true" aria-controls="co-panel-1">一线发生了什么</button>
-        <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" aria-controls="co-panel-2">先把规则写进剧本</button>
-        <button type="button" class="live-tab" role="tab" id="co-tab-3" aria-selected="false" aria-controls="co-panel-3">定好说话风格与节奏</button>
-        <button type="button" class="live-tab" role="tab" id="co-tab-4" aria-selected="false" aria-controls="co-panel-4">让值班长自己盯私信</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-5" aria-selected="false" aria-controls="co-panel-5">常用任务做成模板</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-6" aria-selected="false" aria-controls="co-panel-6">什么事留给人拍板</button>
+        <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="true" aria-controls="co-panel-1">每天的工作是什么样</button>
+        <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" aria-controls="co-panel-2">先把规则写成文档</button>
+        <button type="button" class="live-tab" role="tab" id="co-tab-3" aria-selected="false" aria-controls="co-panel-3">让回复像真人说话</button>
+        <button type="button" class="live-tab" role="tab" id="co-tab-4" aria-selected="false" aria-controls="co-panel-4">自动查看和回复私信</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-5" aria-selected="false" aria-controls="co-panel-5">常用任务一键开始</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-6" aria-selected="false" aria-controls="co-panel-6">哪些事必须由人决定</button>
       </div>
 
       <div class="live-stage">
         <article class="live-panel" role="tabpanel" id="co-panel-1" aria-labelledby="co-tab-1">
           <div class="stage-copy">
-            <p class="stage-kicker">01 / 06 · 一线发生了什么</p>
+            <p class="stage-kicker">01 / 06 · 每天的工作是什么样</p>
             <h2>谈合作不累，天天当传话筒才累。</h2>
-            <p>在墨尔本 Yuki House 帮门店找海外博主探店时，从挑人、发邀约、定时间、催到店到最后收素材剪短视频，整套活都是我一个人跑。每个月要发 20 条左右博主内容，每周还得剪 3 条品牌视频。</p>
-            <p>真正把人耗空的，是每天反复刷 Instagram 私信——一遍遍回答同样的预约规则，再把博主的话转给客服、把客服的排期转回给博主。聊天散在私信、群聊和表格里，人快变成复读机了。</p>
+            <p>我在墨尔本的 Yuki House 门店，负责邀请海外博主来店里体验并拍摄内容。从挑选博主、发邀请、约时间、提醒到店，到最后收回素材、剪成短视频，整个流程都是我一个人做。每个月要发布 20 条左右博主内容，每周还要剪 3 条品牌视频。</p>
+            <p>最耗精力的是 Instagram 私信：同样的预约规则一天要解释好几遍，还要把博主的话转告客服，再把客服排好的时间转回给博主。聊天记录散在私信、群聊和表格里，我感觉自己快成了复读机。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-home.webp?v=20261128-2" data-zoom-alt="Creator OPS 工作台首页" data-zoom-caption="Creator OPS 工作台首页：直接下达运营任务、接入 43 份知识库与实时浏览器，需要你处理的事项一眼看到。">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-home.webp?v=20261128-2" data-zoom-alt="Creator OPS 工作台首页" data-zoom-caption="Creator OPS 首页：可以直接布置运营任务；它连接了 43 份知识库文档和一个实时浏览器，需要我处理的事情也集中显示在这里。">
               <img src="assets/opt/creator-home.webp?v=20261128-2" srcset="assets/opt/sm/creator-home.webp?v=20261128-2 760w, assets/opt/creator-home.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 工作台首页" width="1400" height="732" decoding="async" fetchpriority="high">
             </button>
             <figcaption>
-              <span>工作台首页：任务入口、知识库状态与待你处理的事项都在同一屏</span>
+              <span>工作台首页：布置任务、查看规则文档、处理待办，都在这一屏</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -80,17 +83,17 @@
 
         <article class="live-panel" role="tabpanel" id="co-panel-2" aria-labelledby="co-tab-2" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">02 / 06 · 先把规则写进剧本</p>
-            <h2>规矩只记在脑子里，谁也没法帮你干活。</h2>
-            <p>动手做自动值班之前，我先把平时靠脑子硬记的合作规矩拆成了一份份结构化 Markdown 剧本——共用规则、意图路由、预约时段、交付要求、项目菜单、改期和退款怎么处理，全部写成了大白话文件，并随业务一路扩充到了 43 份知识库文档。</p>
-            <p>像「能约哪家店」「什么时候收押金」「要发什么内容」这些硬规矩白纸黑字放好之后，改完立刻生效，下一条私信就会照着新规矩来。</p>
+            <p class="stage-kicker">02 / 06 · 先把规则写成文档</p>
+            <h2>规则只记在脑子里，就没人能帮你。</h2>
+            <p>在让程序自动回私信之前，我先把平时靠记忆的合作规则，拆成一份份清楚的文档：通用规则、怎么判断对方想问什么、可以预约的时间、拍摄要交付什么、有哪些服务项目、改期和退款怎么处理。随着业务变化，文档陆续增加到了 43 份。</p>
+            <p>像“能约哪家店”“什么时候收押金”“要发什么内容”这些规则写清楚以后，修改会马上生效，下一条私信就会按新规则回复。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-scenarios.webp?v=20261128-2" data-zoom-alt="Creator OPS 场景剧本列表" data-zoom-caption="场景剧本：按共用规则、意图路由、预约、交付、菜单和改期退款拆成独立 Markdown 文件，改完马上生效。">
-              <img src="assets/opt/creator-scenarios.webp?v=20261128-2" srcset="assets/opt/sm/creator-scenarios.webp?v=20261128-2 760w, assets/opt/creator-scenarios.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 场景剧本列表" width="1400" height="732" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-scenarios.webp?v=20261128-2" data-zoom-alt="Creator OPS 场景文档列表" data-zoom-caption="场景文档：通用规则、问题分类、预约、交付、服务项目、改期退款，各写成一个独立文件，改完立即生效。">
+              <img src="assets/opt/creator-scenarios.webp?v=20261128-2" srcset="assets/opt/sm/creator-scenarios.webp?v=20261128-2 760w, assets/opt/creator-scenarios.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 场景文档列表" width="1400" height="732" decoding="async" loading="lazy">
             </button>
             <figcaption>
-              <span>场景剧本：每个高频对话场景单独一份 Markdown 规则，随时可改</span>
+              <span>场景文档：每一类常见对话一份规则，随时可以修改</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -98,17 +101,17 @@
 
         <article class="live-panel" role="tabpanel" id="co-panel-3" aria-labelledby="co-tab-3" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">03 / 06 · 定好说话风格与节奏</p>
-            <h2>回私信最怕一股机器人味，得像靠谱的熟人在聊。</h2>
-            <p>很多自动回复一眼就被博主看穿，要么太长像发公告，要么答非所问。我在工作台里专门做了「说话风格」配置页：左边点选身份、称呼、语言、语气和每条最多几句，右边实时生成助手每次发消息前必须对照的规则清单。</p>
-            <p>比如先接住对方刚说的话再往下推进、宁短勿长、信息多时拆成两三条短消息、对方不开心时绝不乱发表情，把平时自己回私信的经验直接变成硬约束。</p>
+            <p class="stage-kicker">03 / 06 · 让回复像真人说话</p>
+            <h2>自动回复最怕有机器味，要像一个靠谱的熟人在聊天。</h2>
+            <p>很多自动回复一眼就能被看出来：要么太长，像在发公告；要么答非所问。所以我在工作台里做了一个“说话风格”设置页：左边选身份、称呼、语言、语气和每条消息最多几句话，右边自动生成一份清单，每次发消息前都要按它检查一遍。</p>
+            <p>清单里写的，都是我自己回私信的经验：先回应对方刚说的话，再往下推进；能短就短；内容多就拆成两三条短消息；对方不高兴时，不乱发表情。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-tone.webp?v=20261128-2" data-zoom-alt="Creator OPS 说话风格与图灵测试规则" data-zoom-caption="说话风格设置：左侧点选称呼、语气与句子长度，右侧自动生成可核对的回复规范。">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-tone.webp?v=20261128-2" data-zoom-alt="Creator OPS 说话风格与图灵测试规则" data-zoom-caption="说话风格设置：左边选择称呼、语气和句子长度，右边自动生成回复规范。">
               <img src="assets/opt/creator-tone.webp?v=20261128-2" srcset="assets/opt/sm/creator-tone.webp?v=20261128-2 760w, assets/opt/creator-tone.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 说话风格与图灵测试规则" width="1400" height="732" decoding="async" loading="lazy">
             </button>
             <figcaption>
-              <span>说话风格：左侧点选偏好，右侧实时生成发消息前的核对清单</span>
+              <span>说话风格：左边选偏好，右边生成发消息前要检查的清单</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -116,17 +119,17 @@
 
         <article class="live-panel" role="tabpanel" id="co-panel-4" aria-labelledby="co-tab-4" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">04 / 06 · 让值班长自己盯私信</p>
-            <h2>拿不到官方接口，就让电脑自己盯着浏览器值班。</h2>
-            <p>Instagram 官方私信接口权限卡得很严，常规路子走不通。我干脆直接在本地连上自己的 Chrome 浏览器，做了一个带多个工位的「值班长」面板：定时巡检收件箱、读取最新聊天记录、按剧本草拟英文回复并留痕。</p>
-            <p>定时巡检、并发调度、防重复和网页读写交给程序稳稳跑；只有读懂博主发来的大段英文、按文档写回复、判断对方有没有提特殊要求，才交给 AI 处理。</p>
+            <p class="stage-kicker">04 / 06 · 自动查看和回复私信</p>
+            <h2>用不了官方接口，就让程序在浏览器里查看私信。</h2>
+            <p>Instagram 很少开放私信的官方接口，正常途径用不了。所以我让程序直接操作我电脑上的 Chrome 浏览器，做了一个“值班”面板：一个总调度（值班长）带着 4 个可以同时工作的窗口，定时查看收件箱、读取最新聊天，按规则文档起草英文回复，并把每一步记录下来。</p>
+            <p>分工很清楚：定时查看、同时处理几个对话、避免重复回复、读写网页，这些固定步骤交给普通程序；只有读懂博主发来的长段英文、按文档写回复、判断对方有没有特殊要求，才交给 AI。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-duty.webp?v=20261128-2" data-zoom-alt="Creator OPS 私信值班长与并发工位界面" data-zoom-caption="私信值班台：值班长带着 4 个工位自动盯收件箱，右侧实时列出最近回复与转交人工的明细。">
-              <img src="assets/opt/creator-duty.webp?v=20261128-2" srcset="assets/opt/sm/creator-duty.webp?v=20261128-2 760w, assets/opt/creator-duty.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 私信值班长与并发工位界面" width="1400" height="874" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-duty.webp?v=20261128-2" data-zoom-alt="Creator OPS 私信值班台界面" data-zoom-caption="私信值班台：总调度带着 4 个窗口自动查看收件箱，右侧实时列出最近的回复，以及转给我处理的事项。">
+              <img src="assets/opt/creator-duty.webp?v=20261128-2" srcset="assets/opt/sm/creator-duty.webp?v=20261128-2 760w, assets/opt/creator-duty.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 私信值班台界面" width="1400" height="874" decoding="async" loading="lazy">
             </button>
             <figcaption>
-              <span>私信值班台：4 个工位并发巡检，每条回复和转交都留有记录</span>
+              <span>私信值班台：4 个窗口同时查看私信，每条回复和转交都有记录</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -134,17 +137,17 @@
 
         <article class="live-panel" role="tabpanel" id="co-panel-5" aria-labelledby="co-tab-5" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">05 / 06 · 常用任务做成模板</p>
-            <h2>不只回私信，把反复要干的运营活都收成起点。</h2>
-            <p>私信值班跑顺之后，我顺手把平时每天都要重复做的运营动作也收成了 11 个现成的任务模板：按城市和领域发现创作者、评估合作匹配度、起草邀约私信、整理未回复跟进名单、核对合作规则、回顾今日运营。</p>
-            <p>每次开工不用从零敲一遍长长的要求，点开对应模板就能直接交给助手跑起来。</p>
+            <p class="stage-kicker">05 / 06 · 常用任务一键开始</p>
+            <h2>不只回私信，每天重复的运营工作也能一键开始。</h2>
+            <p>私信这部分稳定以后，我把每天都要做的运营工作也整理成了 11 个任务模板：按城市和领域找博主、评估是否适合合作、起草邀请私信、整理没回复的跟进名单、核对合作规则、回顾当天的工作。</p>
+            <p>每次开始工作，不用再从头写一大段要求，点开对应的模板，交给助手去做就行。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-templates.webp?v=20261128-2" data-zoom-alt="Creator OPS 11 个日常运营任务模板" data-zoom-caption="任务模板库：把找博主、评估匹配度、写邀约、跟进和每日复盘拆成 11 个一键启动的任务卡片。">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-templates.webp?v=20261128-2" data-zoom-alt="Creator OPS 11 个日常运营任务模板" data-zoom-caption="任务模板：找博主、评估是否合适、写邀请、跟进和每日回顾，做成 11 张可以一键开始的卡片。">
               <img src="assets/opt/creator-templates.webp?v=20261128-2" srcset="assets/opt/sm/creator-templates.webp?v=20261128-2 760w, assets/opt/creator-templates.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 11 个日常运营任务模板" width="1400" height="732" decoding="async" loading="lazy">
             </button>
             <figcaption>
-              <span>11 个运营任务模板：覆盖找人、邀约、跟进、知识核对与复盘</span>
+              <span>11 个任务模板：找博主、发邀请、跟进、核对规则和每日回顾</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -152,17 +155,17 @@
 
         <article class="live-panel" role="tabpanel" id="co-panel-6" aria-labelledby="co-tab-6" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">06 / 06 · 什么事留给人拍板</p>
-            <h2>常规问题让工具顶上，超出权限的坚决留给人定。</h2>
-            <p>我从一开始就定死了边界：只要遇到网页安全验证、对方只发了无文字的帖子不好乱猜、或者牵扯到退押金、临时改期与特殊条件，助手一律不自作主张乱回。</p>
-            <p>系统会把原因和前序对话整理成一条「需要你处理」的待办挂起来，我只要点进去看一眼就能做决定，不用再逐条翻几十个聊天窗口。</p>
+            <p class="stage-kicker">06 / 06 · 哪些事必须由人决定</p>
+            <h2>常见问题交给工具，超出范围的事一定留给人。</h2>
+            <p>我从一开始就定好了边界：遇到网站的安全验证、对方只发了图片或视频没有文字，或者涉及退押金、临时改期、特殊条件，助手一律不自己回复。</p>
+            <p>它会把原因和之前的对话整理成一条“需要你处理”的待办。我点开看一眼就能决定，不用再一个个翻几十个聊天窗口。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-handoff.webp?v=20261128-2" data-zoom-alt="Creator OPS 待办与进展及人工拍板队列" data-zoom-caption="待办与进展：只把超出权限的事项单独列出来等你决定，不乱猜、不擅自答应。">
-              <img src="assets/opt/creator-handoff.webp?v=20261128-2" srcset="assets/opt/sm/creator-handoff.webp?v=20261128-2 760w, assets/opt/creator-handoff.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 待办与进展及人工拍板队列" width="1400" height="820" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-handoff.webp?v=20261128-2" data-zoom-alt="Creator OPS 待办与进展列表" data-zoom-caption="待办与进展：只把超出范围的事情单独列出来等我决定，不乱猜，也不擅自答应。">
+              <img src="assets/opt/creator-handoff.webp?v=20261128-2" srcset="assets/opt/sm/creator-handoff.webp?v=20261128-2 760w, assets/opt/creator-handoff.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="Creator OPS 待办与进展列表" width="1400" height="820" decoding="async" loading="lazy">
             </button>
             <figcaption>
-              <span>待办与进展：超出权限的事项集中挂起，带上原因等你直接决定</span>
+              <span>待办与进展：超出范围的事情集中列出，附上原因，等我决定</span>
               <span class="stage-zoom-hint">点击放大 ↗</span>
             </figcaption>
           </figure>
@@ -175,17 +178,16 @@
         </div>
       </div>
     </section>
-
-    <div class="case-next">
-      <div>
-        <p>NEXT PROJECT · 03</p>
-        <a href="talkwtf.html">TalkWTF · Mac 开源语音转文字工具 ↗</a>
-      </div>
-      <span aria-hidden="true">→</span>
-    </div>
   </main>
 
-  <footer class="wrap footer">
+  <nav class="case-next" aria-label="下一个项目">
+    <a class="wrap" href="talkwtf.html">
+      <span><span class="label-next">下一个项目 · 03</span><strong>TalkWTF · Mac 开源语音工具</strong></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <footer class="wrap case-footer">
     <span>© 2026 龙致君 · Long Zhijun</span>
     <span>懂业务，也自己动手做</span>
     <a href="#main">回到顶部 ↑</a>
