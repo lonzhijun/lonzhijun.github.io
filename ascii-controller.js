@@ -2,7 +2,7 @@
 (() => {
  if(!window.Worker||!HTMLCanvasElement.prototype.transferControlToOffscreen)return;
  let worker;
- try{worker=new Worker('ascii-worker.js?v=18');}catch{return;}
+ try{worker=new Worker('ascii-worker.js?v=22');}catch{return;}
  window.asciiWorkers=true;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const items=[...document.querySelectorAll('.textmode-field,[data-project-ascii]')].map((field,id)=>{
@@ -10,12 +10,12 @@
   surface.className=hero?'ascii-live':'project-ascii';surface.style.overflow='hidden';canvas.style.cssText='position:absolute;display:block;pointer-events:none';canvas.setAttribute('aria-hidden','true');
   surface.append(canvas);field.prepend(surface);if(hero)field.classList.add('field-live');
   const output=canvas.getContext('bitmaprenderer');
-  worker.postMessage({type:'init',id,mode:hero?(field.dataset.asciiMode||'converge'):field.dataset.projectAscii,ink:hero?'#ffffff':getComputedStyle(field).color,speed:hero?.55:.45});
+  worker.postMessage({type:'init',id,mode:hero?(field.dataset.asciiMode||'armillary'):(field.dataset.projectAscii||'stars'),ink:hero?'#ffffff':getComputedStyle(field).color,speed:hero?.55:.45});
   const clips=[];
   for(let e=field;e&&e!==document.body;e=e.parentElement){if(/hidden|clip|auto|scroll/.test(getComputedStyle(e).overflow))clips.push(e);}
   const item={id,field,canvas,output,surface,clips,active:true,pointer:null,tileKey:null};
-  // the hero tracks the cursor across the whole cover, since text sits above the field
-  const target=hero?(field.closest?.('.hero')||field):field;
+  // track the cursor across the whole cover/section, since content sits above the field
+  const target=hero?(field.closest?.('.hero')||field):(field.closest?.('.work,.case-hero,.closing')||field);
   target.addEventListener('pointermove',e=>{
    if(reduce.matches||e.pointerType!=='mouse')return;
    const r=surface.getBoundingClientRect();item.pointer={active:true,x:e.clientX-r.left,y:e.clientY-r.top};

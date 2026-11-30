@@ -41,7 +41,8 @@ function createArmillary() {
     if (scratch.n < n) { scratch.n = n; scratch.c = new Float32Array(n * 5); scratch.inv = new Float32Array(n); scratch.ad = new Float32Array(n); }
     return scratch;
   }
-  const S = { hit: 0, lx: -0.55, ly: 0.62, lz: 0.56, px: 0, py: 0, t: 0 };
+  const INTRO_DUR = 1.9;
+  const S = { hit: 0, lx: -0.55, ly: 0.62, lz: 0.56, px: 0, py: 0, t: 0, introElapsed: 0 };
   let G, A, Ein, Ecl, Col; // frames, rebuilt each frame
   let gx, gy, gz; // scratch for transformed point
 
@@ -70,11 +71,15 @@ function createArmillary() {
     return d;
   }
 
-  function build(phase, pointer) {
+  function build(phase, pointer, introRem) {
     const par = pointer ? pointer : { x: 0, y: 0 };
-    G = armRot(-0.42 + par.y * 0.12, par.x * 0.22, 0); // look slightly down onto the instrument
+    const introPitch = 0.3 * introRem;
+    const introYaw = -1.35 * introRem;
+    const introRoll = -0.2 * introRem;
+    G = armRot(-0.42 + introPitch + par.y * 0.12, introYaw + par.x * 0.22, introRoll); // look slightly down onto the instrument
     const lat = 0.62; // polar axis tilt
-    A = armMul(armRot(0, phase * 0.9, 0), armRot(0, 0, -lat)); // undo the axis tilt, then spin about it
+    const introSpin = -2.6 * introRem; // brisk spin during zoom-out, decelerating smoothly into steady orbit
+    A = armMul(armRot(0, phase * 0.9 + introSpin, 0), armRot(0, 0, -lat)); // undo the axis tilt, then spin about it
     Ecl = armRot(0.409, 0, 0);
   }
 
@@ -92,18 +97,31 @@ function createArmillary() {
   function draw(f, emit) {
     const { w, h, cols, rows, cell, clip, phase } = f;
     const narrow = w < 700;
-    // fill the cover: the instrument is larger than the screen and cropped by its edges
-    const R = narrow ? h * 0.4 : Math.max(w * 0.4, h * 0.62);
-    const cx = w * (narrow ? 0.55 : 0.6), cy = h * (narrow ? 0.52 : 0.5);
+    const now = performance.now();
+    const firstFrame = S.t === 0;
+    const dtIntro = firstFrame ? 0 : Math.min((now - S.t) / 1000, 0.08);
+    const dt = firstFrame ? 1 : Math.min((now - S.t) / 1000, 0.25);
+    S.t = now;
+    if (f.reducedFrame) S.introElapsed = INTRO_DUR;
+    else if (!firstFrame) S.introElapsed = Math.min(INTRO_DUR, S.introElapsed + dtIntro);
+    const introT = Math.min(1, S.introElapsed / INTRO_DUR);
+    const introRem = f.reducedFrame ? 0 : Math.pow(1 - introT, 3.5);
+    const introActive = introRem > 0.002;
+    const introAlpha = f.reducedFrame ? 1 : Math.min(1, 0.22 + introT * 2.4);
+    f.introActive = introActive;
+
+    // fill the cover: starts oversized and sweeps/shrinks smoothly into its signature right-shifted crop
+    const baseR = narrow ? h * 0.4 : Math.max(w * 0.4, h * 0.62);
+    const R = baseR * (1 + 1.4 * introRem);
+    const cx = w * ((narrow ? 0.55 : 0.6) - 0.08 * introRem), cy = h * (narrow ? 0.52 : 0.5);
     const P = f.pointer && f.pointer.active ? { x: (f.pointer.x - cx) / (R * 2.2), y: (f.pointer.y - cy) / (R * 2.2) } : null;
     // Ease the tilt and the light toward their targets (time-based, so entering or leaving the cover
     // glides instead of snapping). Leaving eases back to rest more slowly than following the cursor.
-    const now = performance.now(), dt = S.t ? Math.min((now - S.t) / 1000, 0.25) : 1; S.t = now;
     const ease = tau => f.reducedFrame ? 1 : 1 - Math.exp(-dt / tau);
     const ptx = P ? Math.max(-1, Math.min(1, P.x)) : 0, pty = P ? Math.max(-1, Math.min(1, P.y)) : 0;
     const kt = ease(P ? 0.35 : 0.9);
     S.px += (ptx - S.px) * kt; S.py += (pty - S.py) * kt;
-    build(phase, { x: S.px, y: S.py });
+    build(phase, { x: S.px, y: S.py }, introRem);
 
     // light: cursor when present, otherwise a slow orbit from the upper left (Renaissance convention)
     let tx, ty, tz;
@@ -137,7 +155,7 @@ function createArmillary() {
     if (cache.cols !== cols || cache.rows !== rows || f.reducedFrame) {
       cache.cols = cols; cache.rows = rows; cache.code = new Uint8Array(cols * rows); cache.alpha = new Float32Array(cols * rows); cache.fresh = false;
     }
-    const fullPass = !cache.fresh; // first frame after a resize marches every row
+    const fullPass = !cache.fresh || introActive; // march every row during entrance shrink/spin to avoid interlacing artifacts
     cache.parity ^= 1;
     const j0 = Math.max(0, Math.floor(clip.top / 11) - 1), j1 = Math.min(rows, Math.ceil(clip.bottom / 11) + 1);
     for (let j = j0; j < j1; j++) {
@@ -187,7 +205,7 @@ function createArmillary() {
               let th = Math.atan2(mz, mx) / (Math.PI / 4); // 8 sectors
               const s = Math.round(th), off = Math.abs(th - s);
               if (off < 0.07 && Ny > 0.2) {
-                const ti = (s + 8) % 8, ta = Math.min(1, 0.55 + lum);
+                const ti = (s + 8) % 8, ta = Math.min(1, 0.55 + lum) * introAlpha;
                 cache.code[ck] = ARM_RAMP.length + ti + 1; cache.alpha[ck] = ta;
                 emit(i, j, ARM_TRIGRAMS[ti], ta); continue;
               }
@@ -196,10 +214,12 @@ function createArmillary() {
             }
             lum = Math.min(1, lum);
             const ci = Math.round(lum * rampN);
-            if (ci > 0) { const a = 0.3 + lum * 0.7; cache.code[ck] = ci + 1; cache.alpha[ck] = a; emit(i, j, ARM_RAMP[ci], a); }
+            if (ci > 0) { const a = (0.3 + lum * 0.7) * introAlpha; cache.code[ck] = ci + 1; cache.alpha[ck] = a; emit(i, j, ARM_RAMP[ci], a); }
             else cache.alpha[ck] = -1; // solid but unlit: keep the underlayer from showing through
             continue;
           }
+        } else {
+          cache.code[ck] = 0; cache.alpha[ck] = 0;
         }
 
         /* ---- underlayer, only where the sculpture is absent ---- */
@@ -218,17 +238,17 @@ function createArmillary() {
           const rnd = (hsh >>> 0) / 4294967296;
           if (rnd < 0.045) {
             const tw = 0.5 + 0.5 * Math.sin(phase * (1.2 + rnd * 40) + rnd * 300);
-            if (tw > 0.35) emit(i, j, tw > 0.9 && rnd < 0.012 ? '+' : rnd < 0.02 ? '·' : '.', 0.12 + tw * 0.32);
+            if (tw > 0.35) emit(i, j, tw > 0.9 && rnd < 0.012 ? '+' : rnd < 0.02 ? '·' : '.', (0.12 + tw * 0.32) * introAlpha);
           }
           continue;
         }
         const pulse = 0.7 + 0.3 * Math.sin(ad * 16 + phase * 2.4 + yn * 4);
         const val = Math.min(1, dens * pulse + glow * 0.25);
         const bi = Math.min(bgN, Math.round(val * bgN) + (glow > 0.5 ? 1 : 0));
-        if (bi > 0) emit(i, j, ARM_BG[bi], 0.14 + 0.36 * val + glow * 0.2);
+        if (bi > 0) emit(i, j, ARM_BG[bi], (0.14 + 0.36 * val + glow * 0.2) * introAlpha);
       }
     }
-    cache.fresh = true;
+    cache.fresh = !introActive;
     return visited;
   }
   return { draw };

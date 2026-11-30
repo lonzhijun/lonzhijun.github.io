@@ -7,6 +7,7 @@
     lenis?.destroy();
     lenis = reduce.matches ? null
       : new Lenis({ autoRaf: true, lerp: 0.095, smoothWheel: true, syncTouch: false, anchors: true, overscroll: false });
+    window.__lenis = lenis;
   };
   start();
   reduce.addEventListener('change', start);

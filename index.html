@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>龙致君 Long Zhijun — 做过运营，也自己写软件</title>
-  <meta name="description" content="龙致君的作品集。我在澳洲做过电商和门店运营，也自己写软件。这里有我做的三个工具：一个查多仓库存的内部网站、一个帮门店对接海外博主的工作台，和一个开源的 Mac 语音输入软件。">
-  <meta property="og:title" content="龙致君 Long Zhijun — 做过运营，也自己写软件">
-  <meta property="og:description" content="做过电商和门店运营，也自己写软件。哪里又慢又容易错，我就查清原因，做个工具解决。">
+  <title>龙致君 Long Zhijun — 作品集与个站</title>
+  <meta name="description" content="龙致君的作品集。从澳洲电商与门店一线出发，用软件与 AI 把重复、易错的流程写成系统：Kuplo Agent、多仓库存查询系统与 macOS 开源语音工具 TalkWTF。">
+  <meta property="og:title" content="龙致君 Long Zhijun — 作品集与个站">
+  <meta property="og:description" content="业务一线出身，亲手把重复与混乱写成系统。">
   <meta name="theme-color" content="#002fa7">
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,153 +14,122 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/huiwen-site.woff2?v=2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=20261129-8">
-  <script src="motion-cache.js?v=worker-ascii-1" defer></script>
-  <script src="ascii-controller.js?v=20261129-6" defer></script>
-  <script src="motion.js?v=20261129-1" defer></script>
-  <script src="project-ascii.js?v=worker-ascii-1" defer></script>
-  <script src="site.js?v=20261129-1" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261129-32">
+  <script src="ascii-controller.js?v=20261129-11" defer></script>
+  <script src="motion.js?v=20261129-2" defer></script>
+  <script src="project-ascii.js?v=worker-ascii-3" defer></script>
+  <script src="site.js?v=20261129-13" defer></script>
   <link rel="stylesheet" href="assets/vendor/lenis-1.3.27.css">
   <script src="assets/vendor/lenis-1.3.27.min.js" defer></script>
-  <script src="smooth-scroll.js?v=1" defer></script>
+  <script src="smooth-scroll.js?v=2" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
 
+  <nav class="toc-wrap" data-toc aria-label="主导航">
+    <button type="button" class="toc-trigger" data-toc-toggle aria-expanded="false" aria-controls="toc-menu">目录</button>
+    <ol class="toc-list" id="toc-menu" aria-hidden="true">
+      <li style="--i:0"><a href="#intro" data-toc-link tabindex="-1">自述</a></li>
+      <li style="--i:1"><a href="#work" data-toc-link tabindex="-1">作品</a></li>
+      <li style="--i:2"><a href="#about" data-toc-link tabindex="-1">关于</a></li>
+      <!-- TODO: 简历 PDF 占位路径，放入 assets/resume.pdf 后自动生效 -->
+      <li style="--i:3"><a href="assets/resume.pdf" data-resume-link data-toc-link tabindex="-1">简历</a></li>
+      <li style="--i:4"><a href="#contact" data-toc-link tabindex="-1">联系</a></li>
+    </ol>
+  </nav>
+
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-label="龙致君作品集与个站">
-      <figure class="textmode-field hero-field" data-ascii-mode="armillary" aria-hidden="true">
-        <img src="assets/input-field.svg" width="1400" height="360" alt="">
-      </figure>
+    <!-- ============ HERO / MONOGRAPH COVER ============ -->
+    <section class="hero" aria-label="龙致君作品集封面">
+      <figure class="textmode-field hero-field" data-ascii-mode="armillary" aria-hidden="true"></figure>
 
-      <div class="hero-main">
-        <h1 class="hero-title">
-          <span>龙致君</span>
-          <span>作品集</span>
-          <span>与个站</span>
-        </h1>
-
-        <div class="hero-panel">
-          <p class="hero-statement">做过电商和门店运营，也自己写软件。<br>哪里又慢又容易错，我就做个工具解决它。</p>
-          <ol class="hero-index" aria-label="精选项目快速索引">
-            <li><a href="#project-inventory"><span class="idx-num">01</span><strong>多仓库存查询系统</strong><span class="idx-arrow" aria-hidden="true">↘</span></a></li>
-            <li><a href="#project-creator"><span class="idx-num">02</span><strong>Creator OPS · 博主合作工作台</strong><span class="idx-arrow" aria-hidden="true">↘</span></a></li>
-            <li><a href="#project-talkwtf"><span class="idx-num">03</span><strong>TalkWTF · 语音转文字</strong><span class="idx-arrow" aria-hidden="true">↘</span></a></li>
-          </ol>
-        </div>
+      <div class="hero-dock">
+        <h1 class="hero-title">龙致君作品集</h1>
       </div>
-
-      <nav class="cover-nav" aria-label="主导航">
-        <a href="#work">做的项目</a>
-        <a href="#about">关于我</a>
-        <!-- TODO: 简历 PDF 占位路径，放入 assets/resume.pdf 后自动生效 -->
-        <a href="assets/resume.pdf" data-resume-link>简历 PDF</a>
-        <a lang="en" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#contact">联系我</a>
-      </nav>
     </section>
 
-    <!-- ============ INTRO ============ -->
-    <section class="intro grid wrap" aria-label="自述">
-      <p class="label mono"><span>00</span>自述</p>
-      <h2 class="intro-title section-heading">与其每天忍着难用的流程，<br>不如自己做一个好用的工具。</h2>
-      <p class="intro-body">我叫龙致君，在澳大利亚做过两份运营工作：先是在一家卖大件家具的电商公司，后来在墨尔本一家门店负责邀请海外博主来店里拍内容。每天的工作就是查库存、处理订单、回博主私信。<br><br>很多时候大家累，不是因为不努力，而是软件不好用、信息对不上。我的习惯是先弄清楚问题到底出在哪，再写代码做一个工具，让同事和自己以后不用再重复这些麻烦。</p>
-      <p class="intro-foot mono"><span>下面三个项目，两个来自工作，一个是做给自己的</span><span>01 — 03 ↓</span></p>
+    <!-- ============ INTRO / OPENING SPREAD ============ -->
+    <section class="intro grid wrap" id="intro" aria-label="自述">
+      <h2 class="intro-title section-heading">与其每天忍着难用的流程，<br>不如亲手做出顺手的系统。</h2>
+
+      <aside class="intro-margin" aria-label="背景摘要">
+        <p>墨尔本<br>电商与门店一线</p>
+        <p>AI 应用落地<br>业务系统实施 · FDE</p>
+      </aside>
+
+      <div class="intro-body">
+        <p>我叫龙致君，曾在澳大利亚做过两份一线运营工作：先在一家跨州卖大件家具的电商公司处理库存与订单，后来在墨尔本一家门店独立负责海外博主合作与内容产出。</p>
+        <p>在一线干久了就会发现，大家真正被消耗的，往往不是事情本身有多难，而是系统信息对不上、重复动作只能靠人硬扛。我的习惯是先钻进现场查清根因，把规则理顺，再写代码和 AI 做成能长期跑起来的工具。</p>
+      </div>
     </section>
 
-    <!-- ============ WORK ============ -->
+    <!-- ============ WORK / EXHIBITION PLATES ============ -->
     <section class="work wrap" id="work">
-      <header class="work-head grid">
-        <p class="label mono"><span>§</span>Selected work</p>
+      <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
+      <header class="work-head">
         <h2 class="work-title section-heading">Selected <em>work</em></h2>
-        <p class="work-lede">每个项目，都从一个真实的麻烦开始。</p>
+        <p class="work-lede">每个项目，都从一个卡住日常工作的真实问题开始。</p>
       </header>
 
-      <!-- 01 · 多仓库存查询系统 -->
-      <article class="proj" id="project-inventory" data-prefetch-lead="assets/opt/inv-search.webp?v=20261128-2">
+      <!-- 01 · Kuplo Agent -->
+      <article class="proj" id="project-kuplo" data-prefetch-lead="assets/opt/creator-home.webp?v=20261128-2">
         <header class="proj-intro">
-          <p class="proj-eyebrow"><span>01</span>家具电商公司 · 内部网站 · 团队项目</p>
-          <h3><a href="inventory.html">多仓库存查询系统</a></h3>
-          <p class="proj-sub">让网店上显示的库存，和仓库里真正有的货对得上</p>
-          <div class="proj-actions">
-            <a class="case-link" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="inventory.html" tabindex="-1" aria-hidden="true">
-          <div class="proj-field" data-project-ascii="converge"></div>
-          <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 90vw, 70vw" alt="多仓库存查询系统：按仓库和货架查看每件货放了多久的库龄报告" width="1400" height="836" loading="lazy" decoding="async">
-        </a>
-        <div class="proj-points">
-          <p class="proj-summary"><strong>网店说有货，仓库却发不出来。</strong>公司在澳洲好几个州都有仓库。网店显示的是所有仓库加起来的库存，可每张订单只能从一个仓库发货，于是常常出现顾客下单成功、仓库却没货可发的情况，同事只能每天手工对账。我把原因一步步查清楚，和团队一起做了一个内部网站：先按仓库分开显示库存，后来又陆续加进了装车、展厅样品管理和定价计算。</p>
-          <dl class="proj-role">
-            <dt>我做了什么</dt>
-            <dd>找出问题原因 · 整理业务规则 · 测试系统接口 · 推动上线</dd>
-          </dl>
-        </div>
-      </article>
-
-      <!-- 02 · Creator OPS -->
-      <article class="proj" id="project-creator" data-prefetch-lead="assets/opt/creator-home.webp?v=20261128-2">
-        <header class="proj-intro">
-          <p class="proj-eyebrow"><span>02</span>墨尔本门店 · 博主合作工作台 · 独立设计和开发</p>
-          <h3><a href="creator-ops.html">Creator OPS</a></h3>
-          <p class="proj-sub">一个帮我回博主私信、跟进合作进度的工作台</p>
+          <span class="proj-num">01</span>
+          <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
+          <p class="proj-sub">把规则清晰的私信值班交给 AI，把关键判断留给自己</p>
           <div class="proj-actions">
             <a class="case-link" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
           </div>
         </header>
         <a class="proj-stage project-visual" href="creator-ops.html" tabindex="-1" aria-hidden="true">
-          <div class="proj-field" data-project-ascii="triage"></div>
-          <img src="assets/opt/creator-duty.webp?v=20261128-2" srcset="assets/opt/sm/creator-duty.webp?v=20261128-2 760w, assets/opt/creator-duty.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 90vw, 70vw" alt="Creator OPS 私信值班台：程序自动查看 Instagram 收件箱，需要我决定的事情单独列出来" width="1400" height="874" loading="lazy" decoding="async">
+          <img src="assets/opt/creator-duty.webp?v=20261128-2" srcset="assets/opt/sm/creator-duty.webp?v=20261128-2 760w, assets/opt/creator-duty.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="Kuplo Agent 私信值班台：程序自动查看 Instagram 收件箱，需要我决定的事情单独列出来" width="1400" height="874" loading="lazy" decoding="async">
         </a>
-        <div class="proj-points">
-          <p class="proj-summary"><strong>最累的不是谈合作，是每天回几十条重复的私信。</strong>我在墨尔本一家门店负责邀请海外博主来店里拍内容，每个月要联系几十位博主，还要在博主、客服和门店之间来回传话，同样的问题一天要回答好几遍。我先把合作规则写成一份份文档，再做了这个工作台：它定时查看 Instagram 私信，按规则回复常见问题；退押金、改时间这类决定，留给我自己来做。</p>
-          <dl class="proj-role">
-            <dt>我做了什么</dt>
-            <dd>写合作规则文档 · 自动处理私信 · 管理合作进度</dd>
-          </dl>
-        </div>
+      </article>
+
+      <!-- 02 · 多仓库存查询系统 -->
+      <article class="proj" id="project-inventory" data-prefetch-lead="assets/opt/inv-search.webp?v=20261128-2">
+        <header class="proj-intro">
+          <span class="proj-num">02</span>
+          <h3><a href="inventory.html">多仓库存查询系统</a></h3>
+          <p class="proj-sub">让网店展示的库存，和各州仓库里真正能发出的货一一对上</p>
+          <div class="proj-actions">
+            <a class="case-link" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <a class="proj-stage project-visual" href="inventory.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="多仓库存查询系统：按仓库和货架查看每件货放了多久的库龄报告" width="1400" height="836" loading="lazy" decoding="async">
+        </a>
       </article>
 
       <!-- 03 · TalkWTF -->
       <article class="proj" id="project-talkwtf" data-prefetch-lead="assets/opt/talk-overview.webp?v=20261128-2">
         <header class="proj-intro">
-          <p class="proj-eyebrow"><span>03</span>个人项目 · Mac 开源软件</p>
+          <span class="proj-num">03</span>
           <h3><a href="talkwtf.html">TalkWTF</a></h3>
-          <p class="proj-sub">在 Mac 上用说话代替打字，也能用说话给 AI 布置任务</p>
+          <p class="proj-sub">在 Mac 上用说话代替打字，也能直接口述给 AI 编程助手派任务</p>
           <div class="proj-actions">
             <a class="case-link" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
           </div>
         </header>
         <a class="proj-stage project-visual" href="talkwtf.html" tabindex="-1" aria-hidden="true">
-          <div class="proj-field" data-project-ascii="sync"></div>
-          <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 90vw, 70vw" alt="TalkWTF 主界面：本地语音听写、AI 润色，以及把说的话发给 AI 编程助手" width="1400" height="624" loading="lazy" decoding="async">
+          <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="TalkWTF 主界面：本地语音听写、AI 润色，以及把说的话发给 AI 编程助手" width="1400" height="624" loading="lazy" decoding="async">
         </a>
-        <div class="proj-points">
-          <p class="proj-summary"><strong>说话比打字快，可市面上的语音输入总不顺手。</strong>前两个项目是为工作做的，这个是做给自己的。我在 Mac 上写了一个开源的语音转文字软件：在任何软件里按住快捷键说话，松开后，整理好的文字就出现在光标位置。换一个快捷键，还能把说的话直接当成任务，发给 Codex、Claude Code、Cursor 这些 AI 编程助手。</p>
-          <dl class="proj-role">
-            <dt>我做了什么</dt>
-            <dd>产品设计 · 开发 · 在 GitHub 开源</dd>
-          </dl>
-        </div>
       </article>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="about wrap grid" id="about">
       <div class="about-id">
-        <p class="label mono"><span>§</span>About me / 关于我</p>
         <h2 class="about-name section-heading">龙致君<span class="mono">Long Zhijun</span></h2>
-        <p class="about-focus"><span class="mono">正在找工作</span>想去业务一线，把 AI 和软件真正用进日常工作。方向：AI 应用落地、业务系统实施、FDE（到客户身边、用技术直接解决业务问题的工程师）。</p>
+        <p class="about-focus"><span class="mono">求职方向</span>深入业务一线，把 AI 与软件真正用进日常工作流：AI 应用落地、业务系统实施、FDE（Forward Deployed Engineer）。</p>
       </div>
 
       <div class="about-content">
-        <p class="about-lead" id="approach">在一线干过活，<br>所以知道工具差在哪。</p>
+        <p class="about-lead" id="approach">在一线干过活，<br>所以知道系统差在哪。</p>
         <div class="about-text">
-          <p>我的起点不是写代码，而是做运营：在澳洲的家具电商和门店里，每天跟难用的表格、对不上的库存、回不完的私信打交道。所以我判断一个工具好不好，标准很简单：它能不能让人每天少做一点重复的事。</p>
-          <p>做工具时，我会先把事情分成三类：有固定规则的，用代码自动完成；需要读懂文字的，交给 AI；涉及钱和客户投诉的，留给人来决定。</p>
+          <p>我的起点不是纯写代码，而是业务运营：在澳洲的家具电商和门店里，每天直面对不上的库存、繁琐的表格和回不完的私信。所以我判断一个工具好不好的标准很直接——它能不能让一线每天少做一点重复劳动、少出一点人为失误。</p>
+          <p>做工具时，我习惯先把事情分成三层：规则明确的交给确定性代码，需要读懂语义的交给 AI，涉及钱与客诉边界的则明确留给人来拍板。</p>
         </div>
 
         <div class="experience" id="experience">
@@ -168,16 +137,16 @@
             <!-- TODO: 补充 OZS / OAK 任职年份，例如 2024 – 2025 -->
             <span class="mono">OZS / OAK</span>
             <div>
-              <h3>内容运营：把重复的整理工作自动化</h3>
-              <p>以前每天都要人工整理商品评价：去掉重复的、挑出能用的、发布前再检查一遍。我把这套流程拆开，定好筛选标准，把重复的部分改成程序自动完成；我自己负责定规则，并把关最后发布的内容。</p>
+              <h3>内容运营：把重复的评价整理流程自动化</h3>
+              <p>此前每天都要人工整理商品评价：去重、挑出可用素材、发布前再检查一遍。我把这套流程拆开并定好筛选标准，把重复整理环节改为程序自动完成，自己专注在规则制定与终审把关。</p>
             </div>
           </article>
           <article>
             <!-- TODO: 补充 Yuki House 任职年份，例如 2025 – 2026 -->
             <span class="mono">Yuki House</span>
             <div>
-              <h3>海外博主合作与内容制作</h3>
-              <p>从找博主、发私信邀请、约时间，到博主来店拍摄、提醒发帖、收回素材，整个流程都是我一个人负责。每个月目标是 20 条左右博主内容，每周还要剪 3 条品牌短视频。Creator OPS 就是为了减轻这份工作的负担做的。</p>
+              <h3>海外博主合作与品牌内容制作</h3>
+              <p>独立负责从找博主、私信邀约、档期协调，到门店拍摄、发帖提醒与素材回收的完整链路；月度交付约 20 条博主内容，每周剪辑 3 条品牌短视频。Kuplo Agent 正是为承接这套高频运营工作而建。</p>
             </div>
           </article>
         </div>
@@ -186,12 +155,11 @@
 
     <!-- ============ CLOSING ============ -->
     <div class="closing">
-      <div class="closing-field" data-project-ascii="converge" aria-hidden="true"></div>
+      <div class="closing-field" data-project-ascii="stars" aria-hidden="true"></div>
 
       <section class="contact wrap" id="contact" aria-label="联系方式">
-        <p class="label mono"><span>§</span>Contact / 联系我</p>
         <h2 class="contact-title">有合适的岗位，<br>或者想一起做点什么？</h2>
-        <p class="contact-lede">如果你在找一个懂业务、也能自己把工具做出来的人，欢迎发邮件或加微信聊聊。</p>
+        <p class="contact-lede">如果你在找一个懂一线业务、也能亲手把系统做出来的人，欢迎发邮件或加微信聊聊。</p>
 
         <div class="contact-channels">
           <div class="channel">
@@ -202,7 +170,7 @@
           <div class="channel">
             <span class="mono">WECHAT</span>
             <button type="button" class="channel-main" data-open-qr aria-haspopup="dialog" aria-controls="wechat-modal">查看微信二维码 <span aria-hidden="true">↗</span></button>
-            <p class="channel-note">点开扫码添加，备注来意就行。</p>
+            <p class="channel-note">点开扫码添加，备注来意即可。</p>
           </div>
         </div>
       </section>
@@ -212,8 +180,8 @@
           <div>
             <h3 class="mono">PROJECTS</h3>
             <ul>
-              <li><a href="inventory.html"><span class="mono">01</span> 多仓库存查询系统 ↗</a></li>
-              <li><a href="creator-ops.html"><span class="mono">02</span> Creator OPS 博主工作台 ↗</a></li>
+              <li><a href="creator-ops.html"><span class="mono">01</span> Kuplo Agent ↗</a></li>
+              <li><a href="inventory.html"><span class="mono">02</span> 多仓库存查询系统 ↗</a></li>
               <li><a href="talkwtf.html"><span class="mono">03</span> TalkWTF 开源语音工具 ↗</a></li>
             </ul>
           </div>
@@ -228,20 +196,27 @@
           <div>
             <h3 class="mono">FOCUS</h3>
             <p>AI 应用落地 · 业务系统实施 · FDE</p>
-            <p class="footer-dim">把工作里重复又容易出错的事，做成好用的工具。</p>
+            <p class="footer-dim">把工作里重复又容易出错的环节，做成顺手的系统。</p>
           </div>
-        </div>
-
-        <p class="footer-mark" aria-hidden="true"><span>龙致君</span><span class="mono">LONG<br>ZHIJUN</span></p>
-
-        <div class="footer-colophon mono">
-          <span>© 2026 龙致君 · Long Zhijun</span>
-          <span>懂业务，也自己动手做</span>
-          <a href="#main">回到顶部 ↑</a>
         </div>
       </footer>
     </div>
   </main>
+
+  <div class="scroll-elevator" data-scroll-elevator>
+    <button type="button" class="scroll-cue scroll-cue-up mono is-gone" data-scroll-up aria-label="向上一屏" aria-hidden="true" tabindex="-1">
+      <span style="--i:0" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:1" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:2" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:3" aria-hidden="true">⣠⠞⠳⣄</span>
+    </button>
+    <button type="button" class="scroll-cue scroll-cue-down mono" data-scroll-down aria-label="向下一屏">
+      <span style="--i:0" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:1" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:2" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:3" aria-hidden="true">⠙⢦⡴⠋</span>
+    </button>
+  </div>
 
   <div class="qr-modal" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" hidden>
     <div class="qr-modal-backdrop" data-close-qr></div>
@@ -256,7 +231,7 @@
           <img src="assets/wechat-qr.jpg" alt="龙致君的微信好友二维码" width="228" height="338" loading="lazy" decoding="async">
         </picture>
       </div>
-      <p class="qr-modal-caption">打开微信扫一扫或长按识别，备注来意就行。</p>
+      <p class="qr-modal-caption">打开微信扫一扫或长按识别，备注来意即可。</p>
     </div>
   </div>
   <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="放大查看项目截图" hidden>

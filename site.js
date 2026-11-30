@@ -102,6 +102,306 @@ if (qrModal) {
   });
 }
 
+// Homepage borderless staggered “目录” menu & contrast polarity on scroll
+const tocWrap = document.querySelector("[data-toc]");
+if (tocWrap) {
+  const tocToggle = tocWrap.querySelector("[data-toc-toggle]");
+  const tocMenu = document.getElementById("toc-menu");
+  const tocLinks = [...tocWrap.querySelectorAll("[data-toc-link]")];
+  const isOpen = () => tocWrap.classList.contains("is-open");
+  const setOpen = (open, restoreFocus = false) => {
+    if (!tocToggle || !tocMenu) return;
+    tocWrap.classList.toggle("is-open", open);
+    tocToggle.setAttribute("aria-expanded", String(open));
+    tocMenu.setAttribute("aria-hidden", String(!open));
+    for (const link of tocLinks) link.tabIndex = open ? 0 : -1;
+    if (!open && restoreFocus) tocToggle.focus();
+  };
+  tocToggle?.addEventListener("click", () => setOpen(!isOpen()));
+  for (const link of tocLinks) {
+    link.addEventListener("click", () => setOpen(false));
+  }
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !tocWrap.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) setOpen(false, true);
+  });
+
+  // Switch “目录” polarity between white-on-blue (hero/closing) and dark-on-paper
+  const blueSections = [...document.querySelectorAll(".hero, .closing")];
+  let polarityRaf = 0;
+  const syncPolarity = () => {
+    polarityRaf = 0;
+    if (!tocToggle) return;
+    const rect = tocToggle.getBoundingClientRect();
+    const y = rect.top + rect.height * 0.5;
+    const overBlue = blueSections.some((sec) => {
+      const r = sec.getBoundingClientRect();
+      return y >= r.top && y <= r.bottom;
+    });
+    tocWrap.classList.toggle("is-on-paper", !overBlue);
+  };
+  const schedulePolarity = () => {
+    if (!polarityRaf) polarityRaf = requestAnimationFrame(syncPolarity);
+  };
+  window.addEventListener("scroll", schedulePolarity, { passive: true });
+  window.addEventListener("resize", schedulePolarity, { passive: true });
+  syncPolarity();
+}
+
+// Site-wide persistent bottom-right Braille elevator cue: paired UP & DOWN floor-by-floor stepping with independent contrast polarity
+const scrollElevator = document.querySelector("[data-scroll-elevator]");
+if (scrollElevator) {
+  const isCase = document.body.classList.contains("case");
+  const upBtn = scrollElevator.querySelector("[data-scroll-up]");
+  const downBtn = scrollElevator.querySelector("[data-scroll-down]");
+  const blueSurfaces = [...document.querySelectorAll(".hero, .closing, .case-hero")];
+  let cueRaf = 0;
+  let plannedTargetY = null;
+  let plannedUntil = 0;
+  let isAtEnd = false;
+
+  const syncButtonPolarity = (btn) => {
+    if (!btn || btn.classList.contains("is-gone")) return;
+    const rect = btn.getBoundingClientRect();
+    const fallbackRect = scrollElevator.getBoundingClientRect();
+    const midY =
+      rect.height > 4
+        ? rect.top + rect.height * 0.5
+        : fallbackRect.height > 4
+          ? fallbackRect.top + fallbackRect.height * 0.5
+          : window.innerHeight - 64;
+    const overBlue = blueSurfaces.some((sec) => {
+      const r = sec.getBoundingClientRect();
+      return midY >= r.top && midY <= r.bottom;
+    });
+    btn.classList.toggle("is-on-paper", !overBlue);
+  };
+
+  const syncElevator = () => {
+    cueRaf = 0;
+    const doc = document.documentElement;
+    const maxY = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const nonScrollable = maxY <= 24;
+    const topThreshold = Math.min(isCase ? 40 : 64, Math.max(10, Math.round(maxY * 0.12)));
+    const endThreshold = Math.min(isCase ? 48 : 110, Math.max(10, Math.round(maxY * 0.14)));
+    const atTop = nonScrollable || window.scrollY <= topThreshold;
+    const atEnd = nonScrollable || (maxY - window.scrollY) <= endThreshold;
+    isAtEnd = !nonScrollable && atEnd;
+
+    scrollElevator.classList.toggle("is-at-top", atTop);
+    scrollElevator.classList.toggle("is-at-end", atEnd);
+
+    if (upBtn) {
+      upBtn.classList.toggle("is-gone", atTop);
+      upBtn.setAttribute("aria-hidden", String(atTop));
+      const upLabel = isAtEnd ? "回到顶部" : "向上一屏";
+      upBtn.setAttribute("aria-label", upLabel);
+      upBtn.setAttribute("title", upLabel);
+      upBtn.tabIndex = atTop ? -1 : 0;
+      syncButtonPolarity(upBtn);
+    }
+    if (downBtn) {
+      downBtn.classList.toggle("is-gone", atEnd);
+      downBtn.setAttribute("aria-hidden", String(atEnd));
+      downBtn.setAttribute("title", "向下一屏");
+      downBtn.tabIndex = atEnd ? -1 : 0;
+      syncButtonPolarity(downBtn);
+    }
+  };
+
+  const scheduleElevatorSync = () => {
+    if (!cueRaf) cueRaf = requestAnimationFrame(syncElevator);
+  };
+
+  const computeReadingStops = () => {
+    const vh = window.innerHeight;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - vh);
+    const roundedMax = Math.round(maxY);
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const raw = [0];
+
+    if (isCase) {
+      // Detail pages: frame the chapter workspace, active panel/visual (when needed), and next-project footer
+      const dirList = document.querySelector(".live-dir-list");
+      const stage = document.querySelector(".live-stage");
+      const activePanel = document.querySelector('.live-panel:not([hidden])');
+      const activeVisual = activePanel?.querySelector(".stage-visual, .browser-shell");
+      const stacked = window.innerWidth <= 1100;
+
+      let dirStopY = null;
+      if (dirList) {
+        const dr = dirList.getBoundingClientRect();
+        if (dr.height > 0) {
+          dirStopY = Math.round(clamp(window.scrollY + dr.top - clamp(vh * 0.035, 16, 30), 0, maxY));
+          raw.push(dirStopY);
+        }
+      }
+
+      if (stage) {
+        const sr = stage.getBoundingClientRect();
+        if (sr.height > 0) {
+          const stageTop = window.scrollY + sr.top;
+          const stageBottom = stageTop + sr.height;
+          const stageFitsFromDir = dirStopY !== null && stageBottom <= dirStopY + vh - 12;
+          if (stacked) {
+            raw.push(Math.round(clamp(stageTop - clamp(vh * 0.04, 18, 36), 0, maxY)));
+            if (activeVisual) {
+              const vr = activeVisual.getBoundingClientRect();
+              if (vr.height > 0) {
+                const vTop = window.scrollY + vr.top;
+                const vY = vr.height <= vh * 0.88 ? vTop - (vh - vr.height) * 0.5 : vTop - clamp(vh * 0.04, 16, 32);
+                raw.push(Math.round(clamp(vY, 0, maxY)));
+              }
+            }
+          } else if (!stageFitsFromDir) {
+            const sY = sr.height <= vh * 0.9 ? stageTop - (vh - sr.height) * 0.5 : stageTop - clamp(vh * 0.045, 20, 40);
+            raw.push(Math.round(clamp(sY, 0, maxY)));
+          }
+        }
+      }
+    } else {
+      // Homepage: each section & project plate is composed as one complete screen
+      const specs = [
+        { sel: "#intro", mode: "center", pad: clamp(vh * 0.06, 32, 56) },
+        { sel: "#project-kuplo", mode: "center", pad: clamp(vh * 0.025, 14, 28) },
+        { sel: "#project-inventory", mode: "center", pad: clamp(vh * 0.025, 14, 28) },
+        { sel: "#project-talkwtf", mode: "center", pad: clamp(vh * 0.025, 14, 28) },
+        { sel: "#about", mode: "center", pad: clamp(vh * 0.05, 28, 52) },
+        { sel: "#contact", mode: "content-top", pad: clamp(vh * 0.075, 44, 76) }
+      ];
+
+      for (const spec of specs) {
+        const el = document.querySelector(spec.sel);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.height === 0) continue;
+        const absTop = window.scrollY + rect.top;
+        const style = getComputedStyle(el);
+        const pt = parseFloat(style.paddingTop) || 0;
+        const pb = parseFloat(style.paddingBottom) || 0;
+        let y = absTop - spec.pad;
+
+        if (spec.mode === "center") {
+          const contentTop = absTop + pt;
+          const contentH = Math.max(0, rect.height - pt - pb);
+          if (contentH > 0 && contentH <= vh * 0.9) {
+            y = contentTop - (vh - contentH) * 0.5;
+          } else {
+            y = contentTop - spec.pad;
+          }
+        } else if (spec.mode === "content-top") {
+          y = absTop + pt - spec.pad;
+        }
+
+        raw.push(Math.round(clamp(y, 0, maxY)));
+      }
+    }
+
+    raw.push(roundedMax);
+    raw.sort((a, b) => a - b);
+
+    const minGap = isCase
+      ? Math.min(200, Math.max(135, Math.round(vh * 0.18)))
+      : Math.min(200, Math.round(vh * 0.26));
+    const endMerge = isCase
+      ? Math.min(130, Math.max(96, Math.round(vh * 0.14)))
+      : Math.min(120, Math.round(vh * 0.16));
+    const stops = [0];
+    for (const y of raw) {
+      const prev = stops[stops.length - 1];
+      if (y === roundedMax) {
+        if (y - prev < endMerge && stops.length > 1) stops[stops.length - 1] = y;
+        else if (y > prev) stops.push(y);
+      } else if (y - prev >= minGap) {
+        stops.push(y);
+      }
+    }
+    return { stops, maxY: roundedMax, vh };
+  };
+
+  const clearPlanned = () => {
+    plannedTargetY = null;
+    plannedUntil = 0;
+  };
+  window.addEventListener("wheel", clearPlanned, { passive: true });
+  window.addEventListener("touchstart", clearPlanned, { passive: true });
+
+  const smoothTo = (y, duration) => {
+    const dist = Math.abs(y - window.scrollY);
+    const dur = duration ?? Math.max(0.52, Math.min(1.05, 0.44 + dist / 1400));
+    plannedTargetY = y;
+    plannedUntil = Date.now() + Math.round(dur * 1000) + 120;
+    if (window.__lenis && typeof window.__lenis.scrollTo === "function") {
+      window.__lenis.scrollTo(y, { duration: dur });
+    } else {
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  const stepFloor = (direction) => {
+    const { stops, maxY, vh } = computeReadingStops();
+    const activePlan = plannedTargetY !== null && Date.now() < plannedUntil;
+    const baseY = activePlan ? plannedTargetY : window.scrollY;
+    const eps = isCase ? Math.min(36, Math.max(12, Math.round(maxY * 0.08))) : 52;
+    const edgeSnap = isCase ? Math.min(48, Math.max(12, Math.round(maxY * 0.1))) : 90;
+
+    if (direction > 0) {
+      let targetY = maxY;
+      for (const stopY of stops) {
+        if (stopY > baseY + eps) {
+          targetY = stopY;
+          break;
+        }
+      }
+      if (targetY - baseY > vh * 1.28) {
+        targetY = Math.min(maxY, Math.round(baseY + vh * 0.82));
+      }
+      if (maxY - targetY <= edgeSnap) targetY = maxY;
+      smoothTo(targetY);
+    } else {
+      let targetY = 0;
+      for (let i = stops.length - 1; i >= 0; i--) {
+        if (stops[i] < baseY - eps) {
+          targetY = stops[i];
+          break;
+        }
+      }
+      if (baseY - targetY > vh * 1.28) {
+        targetY = Math.max(0, Math.round(baseY - vh * 0.82));
+      }
+      if (targetY <= edgeSnap) targetY = 0;
+      smoothTo(targetY);
+    }
+  };
+
+  upBtn?.addEventListener("click", () => {
+    if (isAtEnd) {
+      const dur = Math.max(0.68, Math.min(1.35, 0.55 + window.scrollY / 2400));
+      smoothTo(0, dur);
+      return;
+    }
+    stepFloor(-1);
+  });
+  downBtn?.addEventListener("click", () => stepFloor(1));
+
+  scrollElevator.addEventListener("transitionend", scheduleElevatorSync);
+  window.addEventListener("scroll", scheduleElevatorSync, { passive: true });
+  window.addEventListener("resize", scheduleElevatorSync, { passive: true });
+  window.addEventListener("load", scheduleElevatorSync, { once: true });
+  for (const tab of document.querySelectorAll('[data-case-switcher] [role="tab"], [data-step-prev], [data-step-next]')) {
+    tab.addEventListener("click", () => {
+      clearPlanned();
+      requestAnimationFrame(syncElevator);
+      window.setTimeout(syncElevator, 140);
+    });
+  }
+  syncElevator();
+}
+
 // Ableton Live-style interactive chapter directory switcher on detail pages
 for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
   const tabs = [...switcher.querySelectorAll('[role="tab"]')];

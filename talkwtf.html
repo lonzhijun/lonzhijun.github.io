@@ -11,22 +11,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap">
   <link rel="preload" as="image" href="assets/opt/talk-overview.webp?v=20261128-2" imagesrcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" imagesizes="(max-width: 960px) calc(100vw - 64px), 55vw" fetchpriority="high">
-  <link rel="stylesheet" href="site.css?v=20261129-8">
-  <script src="motion-cache.js?v=worker-ascii-1" defer></script>
-  <script src="ascii-controller.js?v=20261129-1" defer></script>
-  <script src="project-ascii.js?v=worker-ascii-1" defer></script>
-  <script src="site.js?v=20261129-1" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261129-32">
+  <script src="ascii-controller.js?v=20261129-11" defer></script>
+  <script src="project-ascii.js?v=worker-ascii-3" defer></script>
+  <script src="site.js?v=20261129-13" defer></script>
   <link rel="stylesheet" href="assets/vendor/lenis-1.3.27.css">
   <script src="assets/vendor/lenis-1.3.27.min.js" defer></script>
-  <script src="smooth-scroll.js?v=1" defer></script>
+  <script src="smooth-scroll.js?v=2" defer></script>
 </head>
 <body class="case case-talk">
   <a class="skip" href="#main">跳到正文</a>
 
   <header class="case-hero">
-    <div class="case-field" data-project-ascii="sync" aria-hidden="true"></div>
+    <div class="case-field" data-project-ascii="stars" aria-hidden="true"></div>
     <div class="bar">
-      <a class="bar-id" href="index.html" aria-label="龙致君 首页">龙致君<small>LONG ZHIJUN</small></a>
+      <a class="bar-id" href="index.html" aria-label="龙致君 首页">龙致君</a>
       <nav class="bar-nav" aria-label="主导航">
         <a href="index.html#work">项目</a>
         <a href="index.html#about">关于</a>
@@ -35,35 +34,24 @@
         <a class="bar-cta" href="index.html#contact">联系我</a>
       </nav>
     </div>
-    <div class="case-hero-inner wrap grid">
-      <a class="case-back mono" href="index.html#project-talkwtf">← 返回项目列表</a>
+    <div class="case-hero-inner wrap">
       <h1>TalkWTF</h1>
-      <div class="case-meta">
-          <p><span class="mono">类型</span>Mac 个人开源项目</p>
-          <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer"><span class="mono">源码</span>去 GitHub 看源码 ↗</a>
-      </div>
     </div>
   </header>
 
   <main id="main" class="wrap">
 
-    <section class="live-switcher" data-case-switcher aria-label="TalkWTF 详情目录">
-      <div class="live-dir-head">
-        <span class="live-dir-num">3.</span>
-        <p class="live-dir-lead">从语音输入，到用说话布置任务</p>
-      </div>
-
+    <section class="live-switcher" data-case-switcher aria-label="TalkWTF 功能模块">
       <div class="live-dir-list" role="tablist" aria-label="切换项目章节">
-        <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="true" aria-controls="tk-panel-1">先做一个好用的语音输入</button>
-        <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" aria-controls="tk-panel-2">说一句话，交给 AI 去做</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-3" aria-selected="false" aria-controls="tk-panel-3">自动把口语整理通顺</button>
-        <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-4" aria-selected="false" aria-controls="tk-panel-4">在本机运行，代码开源</button>
+        <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="true" aria-controls="tk-panel-1">全局语音听写</button>
+        <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" aria-controls="tk-panel-2">AI 助手智能路由</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-3" aria-selected="false" aria-controls="tk-panel-3">多场景 AI 润色</button>
+        <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-4" aria-selected="false" aria-controls="tk-panel-4">本地模型与开源</button>
       </div>
 
       <div class="live-stage">
         <article class="live-panel" role="tabpanel" id="tk-panel-1" aria-labelledby="tk-tab-1">
           <div class="stage-copy">
-            <p class="stage-kicker">01 / 04 · 先做一个好用的语音输入</p>
             <h2>用不惯别人的语音输入，就给自己写一个。</h2>
             <p>写文档、回消息、随手记想法，说话都比打字轻松。我试过包括 Typeless 在内的几款语音输入工具，总觉得快捷键别扭，或者整理出来的文字不像我说的话，于是在 Mac 上自己写了一个语音转文字软件，并且开源。</p>
             <p>用法很简单：不管光标在微信、文档还是浏览器里，按住快捷键说话，松开后，整理好的文字就会出现在光标的位置。它还支持实时翻译，也可以添加自己常用的词。</p>
@@ -72,16 +60,11 @@
             <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/talk-overview.webp?v=20261128-2" data-zoom-alt="TalkWTF 桌面概览界面" data-zoom-caption="TalkWTF 主界面：听写、用说话派任务（智能路由）、语音翻译都在这一屏，右侧显示本地语音模型和润色的状态。">
               <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="TalkWTF 桌面概览界面" width="1400" height="624" decoding="async" fetchpriority="high">
             </button>
-            <figcaption>
-              <span>主界面：听写、翻译和用说话派任务，都在这一屏</span>
-              <span class="stage-zoom-hint">点击放大 ↗</span>
-            </figcaption>
           </figure>
         </article>
 
         <article class="live-panel" role="tabpanel" id="tk-panel-2" aria-labelledby="tk-tab-2" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">02 / 04 · 说一句话，交给 AI 去做</p>
             <h2>很多话不是为了打字，而是想让电脑去做事。</h2>
             <p>用了一段时间我发现，自己有一半时候说话，其实不是想打字，而是想让电脑里的 AI 助手去改一段代码、查一样东西，或者整理一份文件。</p>
             <p>所以我加了第二个快捷键，叫“智能路由”：先选好正在用的 AI 编程助手（Codex、Claude Code、OpenCode 或 Cursor），复制一句配对口令完成连接。之后按住快捷键说出需求，任务就会直接发进对应的对话里，不用再切换窗口。</p>
@@ -90,16 +73,11 @@
             <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/talk-connect.webp?v=20261128-2" data-zoom-alt="TalkWTF 连接 AI 助手的对话框" data-zoom-caption="连接电脑上的 AI 助手：支持 Codex、Claude Code、OpenCode、Cursor 等，复制一句话就能完成配对。">
               <img src="assets/opt/talk-connect.webp?v=20261128-2" srcset="assets/opt/sm/talk-connect.webp?v=20261128-2 760w, assets/opt/talk-connect.webp?v=20261128-2 1080w" sizes="(max-width: 960px) calc(100vw - 64px), 44vw" alt="TalkWTF 连接 AI 助手的对话框" width="1080" height="946" decoding="async" loading="lazy">
             </button>
-            <figcaption>
-              <span>一键连接 Codex、Claude Code、OpenCode、Cursor 等 AI 编程助手</span>
-              <span class="stage-zoom-hint">点击放大 ↗</span>
-            </figcaption>
           </figure>
         </article>
 
         <article class="live-panel" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">03 / 04 · 自动把口语整理通顺</p>
             <h2>口语自动整理通顺，不同场合用不同写法。</h2>
             <p>说话时难免停顿、重复，或者前后颠倒。TalkWTF 可以在转成文字之后，再用 AI 整理一遍（可以关掉）。你可以选用自己的 AI 服务和模型，也可以按场合切换写法：干净听写、会议纪要、正式邮件、客服回复、技术说明。</p>
             <p>默认只让文字更好读：保留原话、用词和事实，不添加内容，也不会把口语改成官腔。</p>
@@ -108,16 +86,11 @@
             <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/talk-polish.webp?v=20261128-2" data-zoom-alt="TalkWTF AI 润色与个性化场景设置" data-zoom-caption="AI 润色设置：可以自由选择模型和服务，并在听写、会议纪要、邮件、客服回复和技术说明之间切换写法。">
               <img src="assets/opt/talk-polish.webp?v=20261128-2" srcset="assets/opt/sm/talk-polish.webp?v=20261128-2 760w, assets/opt/talk-polish.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="TalkWTF AI 润色与个性化场景设置" width="1400" height="956" decoding="async" loading="lazy">
             </button>
-            <figcaption>
-              <span>AI 润色：可以换模型，并在五种常用写法之间切换</span>
-              <span class="stage-zoom-hint">点击放大 ↗</span>
-            </figcaption>
           </figure>
         </article>
 
         <article class="live-panel" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4" hidden>
           <div class="stage-copy">
-            <p class="stage-kicker">04 / 04 · 在本机运行，代码开源</p>
             <h2>原生 Mac 应用，85 个语音模型都能在本机运行。</h2>
             <p>界面用 SwiftUI 写成原生 Mac 应用，核心部分用 Rust 编写，没有套网页外壳（比如 Tauri）。使用 Apple 芯片、系统为 macOS 14 及以上的 Mac 都能直接运行。内置 Qwen3-ASR 0.6B、Parakeet、Whisper、Canary 等 85 个语音识别模型，下载到电脑上之后，断网也能听写。</p>
             <p>整个项目已经在 GitHub 开源，源码和安装说明都在里面。</p>
@@ -129,10 +102,6 @@
             <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/talk-models.webp?v=20261128-2" data-zoom-alt="TalkWTF 85 个本地语音识别模型列表" data-zoom-caption="本地语音识别模型：Qwen3-ASR 0.6B、Parakeet、Nemotron、Whisper 等 85 个模型，按需下载，在电脑上运行。">
               <img src="assets/opt/talk-models.webp?v=20261128-2" srcset="assets/opt/sm/talk-models.webp?v=20261128-2 760w, assets/opt/talk-models.webp?v=20261128-2 1400w" sizes="(max-width: 960px) calc(100vw - 64px), 55vw" alt="TalkWTF 85 个本地语音识别模型列表" width="1400" height="956" decoding="async" loading="lazy">
             </button>
-            <figcaption>
-              <span>85 个语音识别模型可选；GitHub 仓库里有完整源码和安装说明</span>
-              <span class="stage-zoom-hint">点击放大 ↗</span>
-            </figcaption>
           </figure>
         </article>
 
@@ -145,18 +114,27 @@
     </section>
   </main>
 
+  <div class="scroll-elevator" data-scroll-elevator>
+    <button type="button" class="scroll-cue scroll-cue-up mono is-gone" data-scroll-up aria-label="向上一屏" aria-hidden="true" tabindex="-1">
+      <span style="--i:0" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:1" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:2" aria-hidden="true">⣠⠞⠳⣄</span>
+      <span style="--i:3" aria-hidden="true">⣠⠞⠳⣄</span>
+    </button>
+    <button type="button" class="scroll-cue scroll-cue-down mono" data-scroll-down aria-label="向下一屏">
+      <span style="--i:0" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:1" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:2" aria-hidden="true">⠙⢦⡴⠋</span>
+      <span style="--i:3" aria-hidden="true">⠙⢦⡴⠋</span>
+    </button>
+  </div>
+
   <nav class="case-next" aria-label="下一个项目">
-    <a class="wrap" href="inventory.html">
-      <span><span class="label-next">下一个项目 · 01</span><strong>多仓库存查询系统</strong></span>
+    <a class="wrap" href="creator-ops.html">
+      <span><span class="label-next">下一个项目 · 01</span><strong>Kuplo Agent · 海外博主合作工作台</strong></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </nav>
-
-  <footer class="wrap case-footer">
-    <span>© 2026 龙致君 · Long Zhijun</span>
-    <span>懂业务，也自己动手做</span>
-    <a href="#main">回到顶部 ↑</a>
-  </footer>
 
   <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="放大查看项目截图" hidden>
     <div class="img-lightbox-backdrop" data-close-lightbox></div>
