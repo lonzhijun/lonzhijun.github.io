@@ -309,9 +309,7 @@ code{font:400 .88em var(--mono);padding:1px 5px;border-radius:4px;background:var
   .grid{column-gap:0}
   .grid>*{grid-column:1/-1!important}
   .bar{height:64px;gap:12px}
-  .bar-nav{gap:14px;font-size:13px}
-  .bar-nav a:nth-child(3),.bar-nav a:nth-child(4){display:none}
-  .bar-cta{padding:6px 10px!important}
+  .bar-nav{gap:16px;font-size:13px}
 
   .hero{padding:28px 6.5vw 32px}
   .hero .ascii-live{opacity:.62}
@@ -342,11 +340,13 @@ code{font:400 .88em var(--mono);padding:1px 5px;border-radius:4px;background:var
   .footer-grid{grid-template-columns:1fr;gap:28px}
 
   .case-hero .bar{height:52px}
-  .live-dir-list{grid-template-columns:1fr;column-gap:0}
-  .live-tab{font-size:21px;padding:12px 12px 12px 24px;border-bottom:1.5px solid var(--ink)}
-  .live-tab::before{left:2px}
-  .live-tab:nth-child(odd):not(.is-last-row)::after{display:none}
-  .live-tab:last-child{border-bottom:0}
+  .case-hero-inner{padding-top:10px;padding-bottom:18px}
+  .live-switcher{padding-block:18px 40px}
+  .live-dir-list{grid-template-columns:1fr 1fr;column-gap:16px;--rule-bleed:0px}
+  .live-tab{font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.25;padding:9px 4px 10px 14px;border-bottom:0;white-space:nowrap}
+  .live-tab::before{left:0;width:6px;height:6px}
+  .live-tab:nth-child(odd):not(.is-last-row)::after{display:block;left:0;width:calc(200% + 16px);height:1px}
+  .live-stage{margin-top:24px}
   .case-next a{grid-template-columns:1fr}
   .case-next .arrow{display:none}
 }
