@@ -402,7 +402,7 @@ if (scrollElevator) {
   syncElevator();
 }
 
-// Ableton Live-style interactive chapter directory switcher on detail pages
+// Each project has an independent chapter switcher.
 for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
   const tabs = [...switcher.querySelectorAll('[role="tab"]')];
   const panels = [...switcher.querySelectorAll('[role="tabpanel"]')];
@@ -413,6 +413,7 @@ for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
 
   const activate = (index, shouldFocus = false) => {
     if (index < 0 || index >= tabs.length) return;
+    const changed = index !== activeIndex;
     activeIndex = index;
     tabs.forEach((tab, i) => {
       const selected = i === index;
@@ -423,6 +424,10 @@ for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
     panels.forEach((panel, i) => {
       panel.hidden = i !== index;
     });
+    if (changed) {
+      const image = panels[index].querySelector("img");
+      if (image) image.loading = "eager";
+    }
     if (prevBtn) prevBtn.disabled = index === 0;
     if (nextBtn) nextBtn.disabled = index === tabs.length - 1;
     if (counter) {
@@ -450,8 +455,13 @@ for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
     });
   });
 
-  if (prevBtn) prevBtn.addEventListener("click", () => activate(activeIndex - 1));
-  if (nextBtn) nextBtn.addEventListener("click", () => activate(activeIndex + 1));
+  const stepChapter = (offset) => {
+    activate(activeIndex + offset);
+    panels[activeIndex].focus({ preventScroll: true });
+    panels[activeIndex].scrollIntoView({ block: "start" });
+  };
+  if (prevBtn) prevBtn.addEventListener("click", () => stepChapter(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepChapter(1));
   activate(activeIndex);
 }
 
@@ -497,6 +507,7 @@ if (imgLightbox) {
   openLightboxFromData = ({ src, previewSrc, alt, caption, trigger }) => {
     if (!src || !lbImg) return;
     lastZoomTrigger = trigger || document.activeElement;
+    imgLightbox.classList.toggle("is-theme-cover", !!trigger?.hasAttribute("data-zoom-dark-src"));
     const token = ++activeZoomToken;
 
     lbImg.alt = alt || "";
@@ -541,8 +552,14 @@ if (imgLightbox) {
   };
 
   for (const trigger of document.querySelectorAll("[data-zoom-src]")) {
-    const zoomUrl = trigger.getAttribute("data-zoom-src");
-    const prefetchZoom = () => warmSingleImage(zoomUrl);
+    const getZoomUrl = () => {
+      const darkSrc = trigger.getAttribute("data-zoom-dark-src");
+      return darkSrc && (document.documentElement.dataset.theme
+        ? document.documentElement.dataset.theme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ? darkSrc : trigger.getAttribute("data-zoom-src");
+    };
+    const prefetchZoom = () => warmSingleImage(getZoomUrl());
     trigger.addEventListener("pointerenter", prefetchZoom, { once: true, passive: true });
     trigger.addEventListener("focusin", prefetchZoom, { once: true });
     trigger.addEventListener("click", () => {
@@ -550,7 +567,7 @@ if (imgLightbox) {
       const inlineImg = trigger.querySelector("img") || panel?.querySelector("img");
       const previewSrc = inlineImg?.currentSrc || inlineImg?.getAttribute("src") || "";
       openLightboxFromData({
-        src: zoomUrl,
+        src: getZoomUrl(),
         previewSrc,
         alt: trigger.getAttribute("data-zoom-alt") || "",
         caption: trigger.getAttribute("data-zoom-caption") || trigger.getAttribute("data-zoom-alt") || "",
@@ -558,6 +575,19 @@ if (imgLightbox) {
       });
     });
   }
+  const syncCoverTheme = () => {
+    if (imgLightbox.hidden || !lastZoomTrigger?.hasAttribute("data-zoom-dark-src")) return;
+    openLightboxFromData({
+      src: lastZoomTrigger.getAttribute((document.documentElement.dataset.theme
+        ? document.documentElement.dataset.theme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches) ? "data-zoom-dark-src" : "data-zoom-src"),
+      alt: lbImg.alt,
+      caption: lbCaption?.textContent,
+      trigger: lastZoomTrigger
+    });
+  };
+  window.addEventListener("portfolio-theme-change", syncCoverTheme);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncCoverTheme);
   for (const closer of imgLightbox.querySelectorAll("[data-close-lightbox]")) {
     closer.addEventListener("click", closeLightbox);
   }
@@ -567,7 +597,7 @@ if (imgLightbox) {
 }
 
 // Immediately warm sibling hidden tab images on detail pages during idle time (don't wait for slow font window.load)
-const hiddenTabImgs = [...document.querySelectorAll('[data-case-switcher] [role="tabpanel"][hidden] img')]
+const hiddenTabImgs = [...document.querySelectorAll('.case [data-case-switcher] [role="tabpanel"][hidden] img')]
   .map((el) => el.getAttribute("src"));
 if (hiddenTabImgs.length) {
   warmImageCache(hiddenTabImgs);

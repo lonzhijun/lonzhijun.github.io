@@ -4,222 +4,307 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>龙致君作品集</title>
-  <meta name="description" content="龙致君的作品集。从澳洲电商与门店一线出发，用软件与 AI 把重复、易错的流程写成系统：Kuplo Agent、多仓库存查询系统与 macOS 开源语音工具 TalkWTF。">
+  <meta name="description" content="龙致君的作品集。记录我怎样在门店运营、库存协作和 Mac 软件开发中和 AI 一起工作，以及我在哪里做判断、验证结果。">
   <meta property="og:title" content="龙致君作品集">
-  <meta property="og:description" content="业务一线出身，亲手把重复与混乱写成系统。">
-  <meta name="theme-color" content="#002fa7">
+  <meta property="og:description" content="龙致君 · 我怎么和 AI 一起做事">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="shortcut icon" href="favicon.ico?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/huiwen-site.woff2?v=2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=2" crossorigin>
+  <script src="home-theme.js?v=20261211-2"></script>
   <link rel="stylesheet" href="site.css?v=20261129-33">
-  <script src="ascii-controller.js?v=20261129-11" defer></script>
-  <script src="motion.js?v=20261129-2" defer></script>
-  <script src="project-ascii.js?v=worker-ascii-3" defer></script>
-  <script src="site.js?v=20261129-13" defer></script>
-  <link rel="stylesheet" href="assets/vendor/lenis-1.3.27.css">
-  <script src="assets/vendor/lenis-1.3.27.min.js" defer></script>
-  <script src="smooth-scroll.js?v=2" defer></script>
+  <link rel="stylesheet" href="home.css?v=20261211-collaboration">
+  <script src="site.js?v=20261211-cases" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
 
-  <nav class="toc-wrap" data-toc aria-label="主导航">
-    <button type="button" class="toc-trigger" data-toc-toggle aria-expanded="false" aria-controls="toc-menu">目录</button>
-    <ol class="toc-list" id="toc-menu" aria-hidden="true">
-      <li style="--i:0"><a href="#intro" data-toc-link tabindex="-1">自述</a></li>
-      <li style="--i:1"><a href="#work" data-toc-link tabindex="-1">作品</a></li>
-      <li style="--i:2"><a href="#about" data-toc-link tabindex="-1">关于</a></li>
-      <!-- TODO: 简历 PDF 占位路径，放入 assets/resume.pdf 后自动生效 -->
-      <li style="--i:3"><a href="assets/resume.pdf" data-resume-link data-toc-link tabindex="-1">简历</a></li>
-      <li style="--i:4"><a href="#contact" data-toc-link tabindex="-1">联系</a></li>
-    </ol>
-  </nav>
+  <header class="folio-header" id="top">
+    <a class="folio-name" href="#top">龙致君 <span>Portfolio</span></a>
+    <nav class="folio-header-actions" aria-label="页面设置与链接">
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="深色模式" data-theme-toggle><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+      <a href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
 
-  <main id="main">
-    <!-- ============ HERO / MONOGRAPH COVER ============ -->
-    <section class="hero" aria-label="龙致君作品集封面">
-      <figure class="textmode-field hero-field" data-ascii-mode="armillary" aria-hidden="true"></figure>
-
-      <div class="hero-dock">
-        <h1 class="hero-title">龙致君作品集</h1>
-      </div>
+  <main id="main" class="folio-main">
+    <section class="folio-intro" aria-labelledby="folio-title">
+      <h1 id="folio-title">我怎么和 AI 一起做事</h1>
+      <p>我在澳洲做过家具电商运营，也独立负责过门店的海外博主合作。每天解释同一条预约规则，或者追一笔显示有货却发不出去的订单，让我开始动手做工具。我先弄清现场怎么工作，再决定哪些步骤可以交给 AI，以及哪些结果我必须亲手核对。</p>
+      <button class="folio-image" type="button" data-zoom-src="assets/presentation/hero-light.svg?v=20261211-user-1" data-zoom-dark-src="assets/presentation/hero-dark.svg?v=20261211-user-1" data-zoom-alt="LONG ZHIJUN 分段字形" data-zoom-caption="LONG ZHIJUN" aria-label="放大作品集总览">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/presentation/hero-dark.svg?v=20261211-user-1" type="image/svg+xml">
+          <img src="assets/presentation/hero-light.svg?v=20261211-user-1" alt="LONG ZHIJUN 分段字形，由高到矮、由细到粗排列" width="2720" height="1530" fetchpriority="high" decoding="async">
+        </picture>
+      </button>
     </section>
 
-    <!-- ============ INTRO / OPENING SPREAD ============ -->
-    <section class="intro grid wrap" id="intro" aria-label="自述">
-      <h2 class="intro-title section-heading" lang="en">we make magic.</h2>
+    <nav class="folio-project-index" aria-label="项目索引">
+      <a href="#project-kuplo">Kuplo Agent</a>
+      <a href="#project-inventory">多仓库存查询系统</a>
+      <a href="#project-talk">TalkWTF</a>
+    </nav>
 
-      <aside class="intro-margin" aria-label="背景摘要">
-        <p>墨尔本<br>电商与门店一线</p>
-        <p>AI 应用落地<br>业务系统实施 · FDE</p>
-      </aside>
-
-      <div class="intro-body">
-        <p>我叫龙致君，曾在澳大利亚做过两份一线运营工作：先在一家跨州卖大件家具的电商公司处理库存与订单，后来在墨尔本一家门店独立负责海外博主合作与内容产出。</p>
-        <p>在一线干久了就会发现，大家真正被消耗的，往往不是事情本身有多难，而是系统信息对不上、重复动作只能靠人硬扛。我的习惯是先钻进现场查清根因，把规则理顺，再写代码和 AI 做成能长期跑起来的工具。</p>
-      </div>
-    </section>
-
-    <!-- ============ WORK / EXHIBITION PLATES ============ -->
-    <section class="work wrap" id="work">
-      <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
-      <header class="work-head">
-        <h2 class="work-title section-heading">Selected <em>work</em></h2>
-        <p class="work-lede">每个项目，都从一个卡住日常工作的真实问题开始。</p>
+    <section class="folio-project" id="project-kuplo" aria-labelledby="kuplo-title">
+      <header class="folio-project-intro">
+        <h2 id="kuplo-title">Kuplo Agent</h2>
+        <p>我在墨尔本做门店的海外博主合作，白天约人到店，过后还要追素材和发布时间。我想做一个在我忙别的事时能接手私信的工具。Kuplo 做到能跑以后，我花了不少时间和 AI 一起改人工接手的流程。每次它停下来叫我，我都要能找到原来的事，接着往下做。</p>
       </header>
-
-      <!-- 01 · Kuplo Agent -->
-      <article class="proj" id="project-kuplo" data-prefetch-lead="assets/opt/creator-home.webp?v=20261201-2">
-        <header class="proj-intro">
-          <span class="proj-num">01</span>
-          <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
-          <p class="proj-sub">把规则清晰的私信值班交给 AI，把关键判断留给自己</p>
-          <div class="proj-actions">
-            <a class="case-link" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 kuplo.app <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="creator-ops.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/creator-duty.webp?v=20261201-2" srcset="assets/opt/sm/creator-duty.webp?v=20261201-2 760w, assets/opt/creator-duty.webp?v=20261201-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="Kuplo Agent 私信值班台：值班长盯着收件箱，工位分头处理对话，需要我决定的事情单独列出来" width="1400" height="896" loading="lazy" decoding="async">
-        </a>
-      </article>
-
-      <!-- 02 · 多仓库存查询系统 -->
-      <article class="proj" id="project-inventory" data-prefetch-lead="assets/opt/inv-search.webp?v=20261128-2">
-        <header class="proj-intro">
-          <span class="proj-num">02</span>
-          <h3><a href="inventory.html">多仓库存查询系统</a></h3>
-          <p class="proj-sub">让网店展示的库存，和各州仓库里真正能发出的货一一对上</p>
-          <div class="proj-actions">
-            <a class="case-link" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="inventory.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="多仓库存查询系统：按仓库和货架查看每件货放了多久的库龄报告" width="1400" height="836" loading="lazy" decoding="async">
-        </a>
-      </article>
-
-      <!-- 03 · TalkWTF -->
-      <article class="proj" id="project-talkwtf" data-prefetch-lead="assets/opt/talk-overview.webp?v=20261128-2">
-        <header class="proj-intro">
-          <span class="proj-num">03</span>
-          <h3><a href="talkwtf.html">TalkWTF</a></h3>
-          <p class="proj-sub">在 Mac 上用说话代替打字，也能直接口述给 AI 编程助手派任务</p>
-          <div class="proj-actions">
-            <a class="case-link" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="talkwtf.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 900px) 92vw, 78vw" alt="TalkWTF 主界面：本地语音听写、AI 润色，以及把说的话发给 AI 编程助手" width="1400" height="624" loading="lazy" decoding="async">
-        </a>
-      </article>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="about wrap grid" id="about">
-      <div class="about-id">
-        <h2 class="about-name section-heading">龙致君<span class="mono">Long Zhijun</span></h2>
-        <p class="about-focus"><span class="mono">求职方向</span>深入业务一线，把 AI 与软件真正用进日常工作流：AI 应用落地、业务系统实施、FDE（Forward Deployed Engineer）。</p>
-      </div>
-
-      <div class="about-content">
-        <p class="about-lead" id="approach">在一线干过活，<br>所以知道系统差在哪。</p>
-        <div class="about-text">
-          <p>我的起点不是纯写代码，而是业务运营：在澳洲的家具电商和门店里，每天直面对不上的库存、繁琐的表格和回不完的私信。所以我判断一个工具好不好的标准很直接——它能不能让一线每天少做一点重复劳动、少出一点人为失误。</p>
-          <p>做工具时，我习惯先把事情分成三层：规则明确的交给确定性代码，需要读懂语义的交给 AI，涉及钱与客诉边界的则明确留给人来拍板。</p>
+      <button class="folio-image folio-case-image folio-project-cover" type="button" data-zoom-src="assets/case-studies/kuplo-cover.webp" data-zoom-alt="Kuplo Agent · 把例外交回人手。模拟人工交接与待确认回复的拼贴。" aria-label="放大查看 Kuplo Agent · 把例外交回人手。模拟人工交接与待确认回复的拼贴。">
+        <img src="assets/case-studies/kuplo-cover.webp" alt="Kuplo Agent · 把例外交回人手。模拟人工交接与待确认回复的拼贴。" width="1360" height="760" loading="lazy" decoding="async">
+      </button>
+      <section class="live-switcher" data-case-switcher aria-label="Kuplo Agent 案例">
+        <div class="live-dir-list" role="tablist" aria-label="Kuplo Agent 章节">
+          <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="true" tabindex="0" aria-controls="co-panel-1">我想解决什么</button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" tabindex="-1" aria-controls="co-panel-2">我怎么推翻侧栏</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-3" aria-selected="false" tabindex="-1" aria-controls="co-panel-3">我怎么验收</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="co-tab-4" aria-selected="false" tabindex="-1" aria-controls="co-panel-4">产品速览</button>
         </div>
 
-        <div class="experience" id="experience">
-          <article>
-            <!-- TODO: 补充 OZS / OAK 任职年份，例如 2024 – 2025 -->
-            <span class="mono">OZS / OAK</span>
-            <div>
-              <h3>内容运营：把重复的评价整理流程自动化</h3>
-              <p>此前每天都要人工整理商品评价：去重、挑出可用素材、发布前再检查一遍。我把这套流程拆开并定好筛选标准，把重复整理环节改为程序自动完成，自己专注在规则制定与终审把关。</p>
+        <div class="live-stage">
+          <article class="live-panel" role="tabpanel" id="co-panel-1" aria-labelledby="co-tab-1" tabindex="-1">
+            <h3>我想先少做一次转述，再少翻一次聊天记录。</h3>
+            <div class="folio-chapter-copy">
+              <p>做博主合作时，几条私信可能同时进来。有人问能去哪家店，有人追预约时间，也有人说视频要晚几天发。我知道哪些问题有固定答法，也知道哪些要问同事或由我拍板。于是我从这些每天重复的动作出发，把预约、交付和例外情况写进剧本和知识库，让 AI 有东西可查。</p>
+              <p>工作台快做完时，我用了一遍，还是觉得它离产品有段距离。私信可以读，草稿可以写，但中途要登录或验证，我得知道助手停在哪个网页，处理完还得找回原任务。我当时只让 Codex 扫一遍缺陷，尽量减少用户操作。从这些卡住的地方，我才把要求说具体。待办应该带我到出问题的页面，处理完以后，我要能把原来的任务交回去。</p>
+              <p>这决定了我怎么评估后面的方案。平常让助手自己在后台做，需要人工判断时，我要能打开它正在用的那一页。能看见画面只是第一步，我还要能在里面正常输入、完成验证，然后接着做刚才那件事。</p>
             </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/kuplo-rules.webp" data-zoom-alt="现版 Kuplo 的预约规则演示。知识库里写明哪些情况要交给门店。" aria-label="放大查看 现版 Kuplo 的预约规则演示。知识库里写明哪些情况要交给门店。">
+                <img src="assets/case-studies/kuplo-rules.webp" alt="现版 Kuplo 的预约规则演示。知识库里写明哪些情况要交给门店。" width="960" height="364" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">现版 Kuplo 的预约规则演示。知识库里写明哪些情况要交给门店。</figcaption>
+            </figure>
           </article>
-          <article>
-            <!-- TODO: 补充 Yuki House 任职年份，例如 2025 – 2026 -->
-            <span class="mono">Yuki House</span>
-            <div>
-              <h3>海外博主合作与品牌内容制作</h3>
-              <p>独立负责从找博主、私信邀约、档期协调，到门店拍摄、发帖提醒与素材回收的完整链路；月度交付约 20 条博主内容，每周剪辑 3 条品牌短视频。Kuplo Agent 正是为承接这套高频运营工作而建。</p>
+
+          <article class="live-panel" role="tabpanel" id="co-panel-2" aria-labelledby="co-tab-2" tabindex="-1" hidden>
+            <h3>AI 把浏览器投进了侧栏，我用过以后要求把它拆掉。</h3>
+            <div class="folio-chapter-copy">
+              <p>第一版我请 Grok 把工作浏览器接稳，再把它显示在 Kuplo 右侧，好让我需要时就能看一眼。交付里有两样东西：后台浏览器确实连上了，侧栏也接到了网页画面。可我打开时，右侧会留一大块空白，输入和滚动也不顺。我把截图发给 Codex，告诉它浏览器的连接已经做好，得重新想人怎么接手。</p>
+              <p>我一度想用真正的内嵌浏览器解决。我先让 Codex 看 DeepSeek Harness 有没有能用的组件，又让它查引入 Chromium 或换 Electron 会增加多少体积。后来我让它拆看 Accio 的桌面版，并特意说先别改 Kuplo 的代码。把桌面界面和工作浏览器拆开看以后，我知道 Kuplo 自己的界面可以继续用系统的 WebKit。第三方网页如果也放进 WebKit，原有的 Playwright 操作得重新适配，登录和人工接手要再验一遍。</p>
+              <p>我最后要求删掉截图投影和侧栏，留下刚修好的浏览器连接。在右上角放一个同心圆按钮，点它就把助手正在用的那个浏览器窗口带出来。布局我也定了下来，Kuplo 在左，浏览器在右。要输入、滚动或验证，就直接在原网页操作。桌面壳和后台工作方式都可以沿用。</p>
             </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/kuplo-home.webp" data-zoom-alt="现版 Kuplo 工作台。右上角的同心圆是打开工作浏览器的按钮。" aria-label="放大查看 现版 Kuplo 工作台。右上角的同心圆是打开工作浏览器的按钮。">
+                <img src="assets/case-studies/kuplo-home.webp" alt="现版 Kuplo 工作台。右上角的同心圆是打开工作浏览器的按钮。" width="960" height="499" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">现版 Kuplo 工作台。右上角的同心圆是打开工作浏览器的按钮。</figcaption>
+            </figure>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============ CLOSING ============ -->
-    <div class="closing">
-      <div class="closing-field" data-project-ascii="stars" aria-hidden="true"></div>
+          <article class="live-panel" role="tabpanel" id="co-panel-3" aria-labelledby="co-tab-3" tabindex="-1" hidden>
+            <h3>我验的是点进去能不能接手，以及不确定时会不会误发。</h3>
+            <div class="folio-chapter-copy">
+              <p>Codex 给浏览器按钮补了测试。点开时，得带出正在使用的原窗口和原标签页。任务如果还在等我登录，窗口打开后也要停在等待状态。连接断开时，要把失败原因显示出来。我确认这一版可以收，回了句「好了，收，可以了。快提交」。那次提交记录了 326 项测试通过，桌面 Swift 代码也做了类型检查。</p>
+              <p>另一次，DeepSeek Harness 给了我一份测试报告，说有几条发送结果不明的任务没有出现在人工待办。我把报告交给 Codex，要求先查是不是真的。它用原始状态快照复现了问题。后台有 4 条发送结果未知的记录，「需要你处理」却是 0。如果这时直接重发，对方可能收到两遍。</p>
+              <p>Codex 把待核对的消息放进人工待办，点进去就能回到原网页。看到消息确实发出后，才能改成已发送。还是看不清，就继续留给人核对。那轮回放了原快照，还补了 21 项回归测试，合计 294 项通过。这里验的是原有的问题能复现、待办能看见，以及测试环境里不会因此重复发送。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/kuplo-handoff.webp" data-zoom-alt="现版「需要你处理」。图中私信用于演示人工接手，验收用的是开发记录里的原始状态快照。" aria-label="放大查看 现版「需要你处理」。图中私信用于演示人工接手，验收用的是开发记录里的原始状态快照。">
+                <img src="assets/case-studies/kuplo-handoff.webp" alt="现版「需要你处理」。图中私信用于演示人工接手，验收用的是开发记录里的原始状态快照。" width="960" height="585" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">现版「需要你处理」。图中私信用于演示人工接手，验收用的是开发记录里的原始状态快照。</figcaption>
+            </figure>
+          </article>
 
-      <section class="contact wrap" id="contact" aria-label="联系方式">
-        <h2 class="contact-title">有合适的岗位，<br>或者想一起做点什么？</h2>
-        <p class="contact-lede">如果你在找一个懂一线业务、也能亲手把系统做出来的人，欢迎发邮件或加微信聊聊。</p>
+          <article class="live-panel" role="tabpanel" id="co-panel-4" aria-labelledby="co-tab-4" tabindex="-1" hidden>
+            <h3>Kuplo 用你设定的剧本值班。</h3>
+            <div class="folio-chapter-copy">
+              <p>Kuplo 是一个开源的 macOS 私信助手。它用本机的工作浏览器读收件箱，按品牌知识和剧本准备回复或跟进。需要网站验证、超出授权，或者还不能确认消息是否发出时，它会把对应的事交给人处理。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/kuplo-duty.webp" data-zoom-alt="Kuplo 桌面调试版。待发队列和工位里的私信均为模拟数据。" aria-label="放大查看 Kuplo 桌面调试版。待发队列和工位里的私信均为模拟数据。">
+                <img src="assets/case-studies/kuplo-duty.webp" alt="Kuplo 桌面调试版。待发队列和工位里的私信均为模拟数据。" width="960" height="615" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">Kuplo 桌面调试版。待发队列和工位里的私信均为模拟数据。</figcaption>
+            </figure>
+          </article>
 
-        <div class="contact-channels">
-          <div class="channel">
-            <span class="mono">EMAIL</span>
-            <a class="channel-main" href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a>
-            <button type="button" class="channel-btn" data-copy-email="ryanlonn555@gmail.com">复制邮箱地址</button>
-          </div>
-          <div class="channel">
-            <span class="mono">WECHAT</span>
-            <button type="button" class="channel-main" data-open-qr aria-haspopup="dialog" aria-controls="wechat-modal">查看微信二维码 <span aria-hidden="true">↗</span></button>
-            <p class="channel-note">点开扫码添加，备注来意即可。</p>
+          <div class="stage-nav">
+            <button type="button" class="stage-step-btn" data-step-prev disabled>← 上一节</button>
+            <span class="stage-counter" data-step-counter>01 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
           </div>
         </div>
       </section>
+      <div class="folio-links"><a href="https://kuplo.app" target="_blank" rel="noopener noreferrer">访问官网</a><a href="https://github.com/lonzhijun/Kuplo#readme" target="_blank" rel="noopener noreferrer">源码与 README</a></div>
+    </section>
 
-      <footer class="footer wrap" aria-label="页脚导航与站点信息">
-        <div class="footer-grid">
-          <div>
-            <h3 class="mono">PROJECTS</h3>
-            <ul>
-              <li><a href="creator-ops.html"><span class="mono">01</span> Kuplo Agent ↗</a></li>
-              <li><a href="inventory.html"><span class="mono">02</span> 多仓库存查询系统 ↗</a></li>
-              <li><a href="talkwtf.html"><span class="mono">03</span> TalkWTF 开源语音工具 ↗</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="mono">PROFILES</h3>
-            <ul>
-              <!-- TODO: 放入简历 PDF 至 assets/resume.pdf 后自动生效 -->
-              <li><a href="assets/resume.pdf" data-resume-link>简历 PDF ↗</a></li>
-              <li><a href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="mono">FOCUS</h3>
-            <p>AI 应用落地 · 业务系统实施 · FDE</p>
-            <p class="footer-dim">把工作里重复又容易出错的环节，做成顺手的系统。</p>
+    <section class="folio-project" id="project-inventory" aria-labelledby="inventory-title">
+      <header class="folio-project-intro">
+        <h2 id="inventory-title">多仓库存查询系统</h2>
+        <p>家具店的网页说有货，仓库却说发不了。我在团队里负责追查这类差异、整理业务口径和验证接口。这个项目让我知道，企业里什么结果值得交给 AI 整理，什么结果还得回到订单和系统里核对。</p>
+      </header>
+      <button class="folio-image folio-case-image folio-project-cover" type="button" data-zoom-src="assets/case-studies/inventory-cover.webp" data-zoom-alt="多仓库存查询系统 · 货在哪看哪一仓。以现场展厅图呈现分仓库存状态。" aria-label="放大查看 多仓库存查询系统 · 货在哪看哪一仓。以现场展厅图呈现分仓库存状态。">
+        <img src="assets/case-studies/inventory-cover.webp" alt="多仓库存查询系统 · 货在哪看哪一仓。以现场展厅图呈现分仓库存状态。" width="1360" height="760" loading="lazy" decoding="async">
+      </button>
+      <section class="live-switcher" data-case-switcher aria-label="多仓库存查询系统 案例">
+        <div class="live-dir-list" role="tablist" aria-label="多仓库存查询系统 章节">
+          <button type="button" class="live-tab" role="tab" id="inv-tab-1" aria-selected="true" tabindex="0" aria-controls="inv-panel-1">先追一笔订单</button>
+          <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" tabindex="-1" aria-controls="inv-panel-2">怎么验证假设</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-3" aria-selected="false" tabindex="-1" aria-controls="inv-panel-3">怎么交给团队用</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="inv-tab-4" aria-selected="false" tabindex="-1" aria-controls="inv-panel-4">产品速览</button>
+        </div>
+
+        <div class="live-stage">
+          <article class="live-panel" role="tabpanel" id="inv-panel-1" aria-labelledby="inv-tab-1" tabindex="-1">
+            <h3>我跟着一笔发不出去的订单，把两个数字核了一遍。</h3>
+            <div class="folio-chapter-copy">
+              <p>Shopify 显示的是所有仓库加起来的库存，打单时看的是订单指定的仓库。两边用同一个商品编号，回答的却是两个问题。我跟着真实订单查仓库归属和条码，才分清哪些是显示口径不同，哪些是商品或仓库映射出了错。</p>
+              <p>做这类排查时，我会先把系统、字段和几种可能原因交给 AI 整理成待核对的清单。我自己拿订单逐条回查，再请仓库同事确认这单实际能从哪里发。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/inventory-search.webp" data-zoom-alt="库存查询入口。可以按单个仓库筛选，再按订单号、商品编号或箱标查询。" aria-label="放大查看 库存查询入口。可以按单个仓库筛选，再按订单号、商品编号或箱标查询。">
+                <img src="assets/case-studies/inventory-search.webp" alt="库存查询入口。可以按单个仓库筛选，再按订单号、商品编号或箱标查询。" width="802" height="290" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">库存查询入口。可以按单个仓库筛选，再按订单号、商品编号或箱标查询。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="inv-panel-2" aria-labelledby="inv-tab-2" tabindex="-1" hidden>
+            <h3>接口回复成功，我还要再读一次库存。</h3>
+            <div class="folio-chapter-copy">
+              <p>团队讨论过直接用库存调整接口标记调拨在途。我在测试数据里把在途数量写成 1，再读回来。接口说写入成功，实际仍然是 0。后来我向 Cin7 技术支持确认，在途要靠正式调拨单和发货状态生成。</p>
+              <p>这类验证适合让 AI 帮我补测试情形，比如写入后读回、换另一个仓库再比对。最后能不能用这个接口，我看的是实际读回的数据、业务动作和支持方的确认。</p>
+            </div>
+            <dl class="folio-check-result" aria-label="当时的调拨接口测试记录">
+              <div><dt>写入在途数量</dt><dd>1</dd></div>
+              <div><dt>接口返回</dt><dd>成功</dd></div>
+              <div><dt>重新查询</dt><dd>0</dd></div>
+            </dl>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/inventory-aging.webp" data-zoom-alt="库龄报表的筛选条件与字段。库存、SKU 和汇总数已隐去。" aria-label="放大查看 库龄报表的筛选条件与字段。库存、SKU 和汇总数已隐去。">
+                <img src="assets/case-studies/inventory-aging.webp" alt="库龄报表的筛选条件与字段。库存、SKU 和汇总数已隐去。" width="960" height="315" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">库龄报表的筛选条件与字段。库存、SKU 和汇总数已隐去。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="inv-panel-3" aria-labelledby="inv-tab-3" tabindex="-1" hidden>
+            <h3>我想让店员看一眼，就知道该问哪个仓库。</h3>
+            <div class="folio-chapter-copy">
+              <p>我们先把 VIC、#9、QLD 分开，后来把同一套库存口径接到装车、自提和门店展厅。展厅地图的颜色直接对应有货的地点。店员看中的那件样品，对应哪个仓库、要不要从外州调，可以拿着地图接着问。</p>
+              <p>企业里我会先让 AI 做只读的解释和初筛：把差异归类，指出要补查的订单和记录。仓库调拨、改库存和对客承诺，继续走已有流程，由相应岗位做决定。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/inventory-showroom.webp" data-zoom-alt="展厅库存图。保留库存状态的颜色，商品编号和数量已隐去。" aria-label="放大查看 展厅库存图。保留库存状态的颜色，商品编号和数量已隐去。">
+                <img src="assets/case-studies/inventory-showroom.webp" alt="展厅库存图。保留库存状态的颜色，商品编号和数量已隐去。" width="960" height="624" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">展厅库存图。保留库存状态的颜色，商品编号和数量已隐去。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="inv-panel-4" aria-labelledby="inv-tab-4" tabindex="-1" hidden>
+            <h3>从一处查询分仓库存、库龄和发货信息。</h3>
+            <div class="folio-chapter-copy">
+              <p>这是团队共同交付的内部工具。它支持按商品编号、订单号或箱标查询，也把展厅库存、调度和尺寸台账接到了日常操作里。我主要负责问题排查、业务规则和接口验证，并推动运营与仓库同事使用。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/inventory-overview.webp" data-zoom-alt="多仓库存查询系统。顶部导航可以进入库龄、盘点和展厅等操作页面。" aria-label="放大查看 多仓库存查询系统。顶部导航可以进入库龄、盘点和展厅等操作页面。">
+                <img src="assets/case-studies/inventory-overview.webp" alt="多仓库存查询系统。顶部导航可以进入库龄、盘点和展厅等操作页面。" width="960" height="254" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">多仓库存查询系统。顶部导航可以进入库龄、盘点和展厅等操作页面。</figcaption>
+            </figure>
+          </article>
+
+          <div class="stage-nav">
+            <button type="button" class="stage-step-btn" data-step-prev disabled>← 上一节</button>
+            <span class="stage-counter" data-step-counter>01 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
           </div>
         </div>
-      </footer>
-    </div>
-  </main>
+      </section>
+    </section>
 
-  <div class="scroll-elevator" data-scroll-elevator>
-    <button type="button" class="scroll-cue scroll-cue-up mono is-gone" data-scroll-up aria-label="向上一屏" aria-hidden="true" tabindex="-1">
-      <span style="--i:0" aria-hidden="true">⣠⠞⠳⣄</span>
-      <span style="--i:1" aria-hidden="true">⣠⠞⠳⣄</span>
-      <span style="--i:2" aria-hidden="true">⣠⠞⠳⣄</span>
-      <span style="--i:3" aria-hidden="true">⣠⠞⠳⣄</span>
-    </button>
-    <button type="button" class="scroll-cue scroll-cue-down mono" data-scroll-down aria-label="向下一屏">
-      <span style="--i:0" aria-hidden="true">⠙⢦⡴⠋</span>
-      <span style="--i:1" aria-hidden="true">⠙⢦⡴⠋</span>
-      <span style="--i:2" aria-hidden="true">⠙⢦⡴⠋</span>
-      <span style="--i:3" aria-hidden="true">⠙⢦⡴⠋</span>
-    </button>
-  </div>
+    <section class="folio-project" id="project-talk" aria-labelledby="talk-title">
+      <header class="folio-project-intro">
+        <h2 id="talk-title">TalkWTF</h2>
+        <p>我用 AI 写东西和做开发时，发现自己有两种说话方式：有时是在写一句话，有时是在交代一件事。我为 Mac 写了 TalkWTF，给这两种意图各留一个入口。</p>
+      </header>
+      <button class="folio-image folio-case-image folio-project-cover" type="button" data-zoom-src="assets/case-studies/talk-cover.webp" data-zoom-alt="TalkWTF · Voice to Agent。语音波形、应用概览和助手配对窗口。" aria-label="放大查看 TalkWTF · Voice to Agent。语音波形、应用概览和助手配对窗口。">
+        <img src="assets/case-studies/talk-cover.webp" alt="TalkWTF · Voice to Agent。语音波形、应用概览和助手配对窗口。" width="1360" height="760" loading="lazy" decoding="async">
+      </button>
+      <section class="live-switcher" data-case-switcher aria-label="TalkWTF 案例">
+        <div class="live-dir-list" role="tablist" aria-label="TalkWTF 章节">
+          <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="true" tabindex="0" aria-controls="tk-panel-1">从听写到派任务</button>
+          <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" tabindex="-1" aria-controls="tk-panel-2">我怎么和 AI 开发</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-3" aria-selected="false" tabindex="-1" aria-controls="tk-panel-3">放进团队工作里</button>
+          <button type="button" class="live-tab is-last-row" role="tab" id="tk-tab-4" aria-selected="false" tabindex="-1" aria-controls="tk-panel-4">产品速览</button>
+        </div>
+
+        <div class="live-stage">
+          <article class="live-panel" role="tabpanel" id="tk-panel-1" aria-labelledby="tk-tab-1" tabindex="-1">
+            <h3>我说完一句话，下一步有两种。</h3>
+            <div class="folio-chapter-copy">
+              <p>写邮件和记想法时，我要文字出现在光标处。改代码或者查文件时，我已经在跟 AI 交代任务了，再把那句话打出来、复制到会话里，只是多走了两步。</p>
+              <p>我给听写和派任务配了各自的快捷键。按下哪一个，就由我选定这句话往哪里去。派任务之前先选对本机助手和会话，避免把工作送进另一个项目。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/talk-route.webp" data-zoom-alt="TalkWTF 的 Voice to Agent 页面。听写和智能路由使用各自的入口。" aria-label="放大查看 TalkWTF 的 Voice to Agent 页面。听写和智能路由使用各自的入口。">
+                <img src="assets/case-studies/talk-route.webp" alt="TalkWTF 的 Voice to Agent 页面。听写和智能路由使用各自的入口。" width="960" height="310" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">TalkWTF 的 Voice to Agent 页面。听写和智能路由使用各自的入口。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="tk-panel-2" aria-labelledby="tk-tab-2" tabindex="-1" hidden>
+            <h3>我先写下这一轮改什么、看到什么算通过。</h3>
+            <div class="folio-chapter-copy">
+              <p>我把开发分成几个阶段，先定交互和范围，再让 AI 帮我实现和补测试。做语音派任务时，阶段说明里写清楚要保留原有听写和翻译，也要处理热键冲突。测试里就有一条专门检查，恢复默认热键时也要查冲突。</p>
+              <p>配对流程我用本机测试接收端验过，从选助手、复制配对提示、收到回执，到进入热键设置。回执也用来核对文字有没有原样送达。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/talk-pair.webp" data-zoom-alt="TalkWTF 选择本地助手的配对界面。" aria-label="放大查看 TalkWTF 选择本地助手的配对界面。">
+                <img src="assets/case-studies/talk-pair.webp" alt="TalkWTF 选择本地助手的配对界面。" width="960" height="832" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">TalkWTF 选择本地助手的配对界面。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" tabindex="-1" hidden>
+            <h3>说给 AI 听的任务，也需要一个能核对的去向。</h3>
+            <div class="folio-chapter-copy">
+              <p>如果放进企业，我会先用在内部写作、整理资料和开发协作。发工单前可以先听写再检查。要让助手做事，就选好目标会话，再看它的回执。</p>
+              <p>听写可以让语音识别在本机跑。润色是否走外部服务、哪些资料能送给哪个助手，要用团队批准的模型和数据规则来约束。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/talk-polish.webp" data-zoom-alt="TalkWTF 本地语音识别模型设置。" aria-label="放大查看 TalkWTF 本地语音识别模型设置。">
+                <img src="assets/case-studies/talk-polish.webp" alt="TalkWTF 本地语音识别模型设置。" width="960" height="580" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">TalkWTF 本地语音识别模型设置。</figcaption>
+            </figure>
+          </article>
+
+          <article class="live-panel" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4" tabindex="-1" hidden>
+            <h3>一个把口述送进光标或 AI 会话的 Mac 工具。</h3>
+            <div class="folio-chapter-copy">
+              <p>TalkWTF 是开源原生 Mac 应用。它支持全局听写、本地语音识别、翻译和可选润色，也可以把口述交给已配对的本地 AI 助手。</p>
+            </div>
+            <figure>
+              <button class="folio-image folio-case-image" type="button" data-zoom-src="assets/case-studies/full/talk-home.webp" data-zoom-alt="TalkWTF 概览。这里可以开始听写、切换语音翻译或发起智能路由。" aria-label="放大查看 TalkWTF 概览。这里可以开始听写、切换语音翻译或发起智能路由。">
+                <img src="assets/case-studies/talk-home.webp" alt="TalkWTF 概览。这里可以开始听写、切换语音翻译或发起智能路由。" width="960" height="465" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="folio-case-caption">TalkWTF 概览。这里可以开始听写、切换语音翻译或发起智能路由。</figcaption>
+            </figure>
+          </article>
+
+          <div class="stage-nav">
+            <button type="button" class="stage-step-btn" data-step-prev disabled>← 上一节</button>
+            <span class="stage-counter" data-step-counter>01 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
+          </div>
+        </div>
+      </section>
+      <div class="folio-links"><a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub 源码</a></div>
+    </section>
+
+    <section class="folio-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">聊聊工作与合作</h2>
+      <p>目前关注 AI 应用落地、业务系统实施与 FDE 方向。如果你也在做业务工具，或者有合适的岗位，欢迎联系我。</p>
+      <div class="folio-links"><a href="mailto:ryanlonn555@gmail.com">发邮件</a><button type="button" data-open-qr aria-haspopup="dialog" aria-controls="wechat-modal">加微信</button><a href="assets/resume.pdf" data-resume-link>查看简历</a></div>
+    </section>
+    <footer class="folio-footer"><span>龙致君 · Long Zhijun</span><a href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  </main>
 
   <div class="qr-modal" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" hidden>
     <div class="qr-modal-backdrop" data-close-qr></div>
