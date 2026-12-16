@@ -2,7 +2,7 @@
 (() => {
  if(!window.Worker||!HTMLCanvasElement.prototype.transferControlToOffscreen)return;
  let worker;
- try{worker=new Worker('ascii-worker.js?v=22');}catch{return;}
+ try{worker=new Worker('ascii-worker.js?v=23');}catch{return;}
  window.asciiWorkers=true;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const items=[...document.querySelectorAll('.textmode-field,[data-project-ascii]')].map((field,id)=>{
@@ -61,7 +61,8 @@
  items.forEach(i=>observer.observe(i.field));
  const resize=new ResizeObserver(request);items.forEach(i=>resize.observe(i.surface));
  function state(){if(frameId){cancelAnimationFrame(frameId);frameId=0;}worker.postMessage({type:'state',hidden:document.hidden,reduced:reduce.matches});request();}
- addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});addEventListener('load',request);document.addEventListener('visibilitychange',state);reduce.addEventListener('change',state);
+ function syncInk(){worker.postMessage({type:'ink',fields:items.map(i=>({id:i.id,ink:i.field.matches('.textmode-field')?'#ffffff':getComputedStyle(i.field).color}))});request();}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});addEventListener('load',request);addEventListener('themechange',syncInk);document.addEventListener('visibilitychange',state);reduce.addEventListener('change',state);
  // Read-only diagnostics for verifying worker activity and viewport culling.
  worker.onmessage=({data})=>{if(data.type==='stats')window.asciiWorkerStats=data.fields;else if(data.type==='done')busy=false;else if(data.type==='image'){const old=images.get(data.id);old?.bitmap.close();images.set(data.id,data);if(!frameId&&!document.hidden)frameId=requestAnimationFrame(tick);}};
  window.inspectAsciiWorker=()=>worker.postMessage({type:'stats'});

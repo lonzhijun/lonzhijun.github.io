@@ -109,5 +109,6 @@ onmessage=({data:m})=>{
   return;
  }
  if(m.type==='pointer'){const f=fields.get(m.id);if(f)f.pointer=m.pointer;return;}
+ if(m.type==='ink'){for(const v of m.fields){const f=fields.get(v.id);if(f){f.ink=v.ink;if(reduced&&f.visible)render(f);}}return;}
  if(m.type==='stats')postMessage({type:'stats',fields:[...fields.values()].map(f=>({id:f.id,backend:f.gpu?'webgl2':'canvas2d',gpu:f.gpu?.inspect(),surfaceResizes,tile:f.tile,frames:f.frames,ms:f.ms,cells:f.cells,glyphs:f.glyphs,totalCells:f.rows*f.cols,visible:f.visible,phase:f.phase}))});
 };

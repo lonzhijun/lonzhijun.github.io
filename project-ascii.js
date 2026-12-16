@@ -12,7 +12,7 @@
     let w = 0, h = 0, pageLeft = 0, pageTop = 0, rows = 0, cols = 0, cell = 10;
     let frame = 0, last = 0, phase = 0, visible = false;
     const pointer = { clientX: -1, clientY: -1, active: false };
-    const ink = getComputedStyle(field).color;
+    let ink = getComputedStyle(field).color;
     const seed = Math.imul(fieldIndex + 1, 1597334677);
 
     const draw = () => {
@@ -85,5 +85,6 @@
     target.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
     document.addEventListener('visibilitychange', updateLoop);
     reduce.addEventListener('change', updateLoop);
+    addEventListener('themechange', () => { ink = getComputedStyle(field).color; draw(); });
   });
 })();
