@@ -10,20 +10,18 @@
   <meta name="theme-color" content="#111113">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="shortcut icon" href="favicon.ico?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=3" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=3" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
-  <link rel="stylesheet" href="site.css?v=20261216-18">
+  <link rel="stylesheet" href="site.css?v=20261217-6">
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="motion.js?v=20261129-2" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
-  <script src="site.js?v=20261216-11" defer></script>
+  <script src="site.js?v=20261217-7" defer></script>
+  <script src="cover-grid.js?v=5" type="module"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -51,115 +49,70 @@
   </header>
 
   <main id="main">
-    <!-- ============ ROOM 00 · CENTRAL HUB (5s Identity + 30s Capability Map) ============ -->
     <section class="intro grid wrap" id="intro" data-snap-node data-nav-target="#intro" data-room-label="00 · 总览" aria-label="总览">
-      <h1 class="intro-title section-heading">
+      <h1 class="intro-title section-heading" aria-label="从业务一线出发，把混乱写成系统。">
         <span class="intro-line-1">从业务一线出发，</span>
-        <span class="intro-line-2">把混乱写成<em>系统</em>。</span>
+        <span class="intro-line-2">把混乱</span>
+        <span class="intro-line-3">写成<em>系统。</em></span>
       </h1>
-      <div class="intro-aside-top">
-        <span class="mono">MELBOURNE · FDE</span>
-        <p>墨尔本 · 电商与门店一线<br>AI 应用落地 · 业务系统实施</p>
-      </div>
-
-      <div class="intro-aside-bottom">
-        <span class="intro-sig" lang="en">we make magic</span>
-        <p class="intro-aside-sub"><span class="mono">01 — 03</span> · 三个真实系统，同一套三层分工</p>
-      </div>
-      <p class="intro-p1">我叫龙致君，曾在澳大利亚做过两份一线运营工作：先在跨州大件家具电商处理库存与订单，后来在墨尔本门店独立负责海外博主合作与内容产出。</p>
-      <p class="intro-p2">真正消耗团队的，往往不是事情本身有多难，而是系统账目对不上、重复动作只能靠人硬扛。我习惯钻进现场查清根因，理顺规则，再亲手做成能长期跑起来的系统。</p>
-
-      <nav class="hub-index" aria-label="代表项目快速直达">
-        <a class="hub-item" href="#project-kuplo">
-          <span class="hub-head"><span class="hub-num mono">01</span><span class="hub-role">AI 边界与拟人运营</span></span>
-          <strong class="hub-title">Kuplo Agent <span aria-hidden="true">↓</span></strong>
-          <span class="hub-desc">43 份规则文档驱动私信值班，难事交给人拍板</span>
-        </a>
-        <a class="hub-item" href="#project-inventory">
-          <span class="hub-head"><span class="hub-num mono">02</span><span class="hub-role">业务根因与确定性底座</span></span>
-          <strong class="hub-title">多仓库存查询系统 <span aria-hidden="true">↓</span></strong>
-          <span class="hub-desc">查清跨州分仓差异，延伸出库龄、展厅与定价</span>
-        </a>
-        <a class="hub-item" href="#project-talkwtf">
-          <span class="hub-head"><span class="hub-num mono">03</span><span class="hub-role">原生工程与 AI 路由</span></span>
-          <strong class="hub-title">TalkWTF <span aria-hidden="true">↓</span></strong>
-          <span class="hub-desc">Swift + Rust 开源语音工具，口述派发编程任务</span>
-        </a>
-      </nav>
+      <aside class="intro-note">
+        <span lang="en">Melbourne</span>
+        <p>AI 应用落地<br>业务系统实施 · FDE</p>
+      </aside>
+      <span class="intro-sig" lang="en">we make magic</span>
+      <p class="intro-p1">我叫龙致君。在澳大利亚，我先在一家跨州经营的家具电商处理库存和订单，后来到墨尔本的一家门店，独立负责海外博主合作和内容制作。</p>
+      <p class="intro-p2">网店显示有货，仓库却发不出来。私信里有些问题每天都有人问，有些却得由人拍板。我习惯先弄清楚哪里卡住了，再决定哪些事交给代码，哪些让 AI 帮忙，哪些留给人判断。</p>
     </section>
 
     <!-- ============ ROOMS 01–03 · CONNECTED PROJECT EXHIBITION ============ -->
     <section class="work wrap" id="work" aria-label="代表作品">
       <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
 
-      <!-- 01 · Kuplo Agent (Layout A: Top-left numeral + Bottom-left copy + Col 5–12 plate) -->
       <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work" data-room-label="01 · Kuplo" data-prefetch-lead="assets/opt/creator-home.webp?v=20261201-2">
-        <header class="proj-intro">
-          <div class="proj-top">
-            <span class="proj-num">01</span>
-            <span class="proj-role">AI 边界与拟人运营</span>
-          </div>
-          <div class="proj-meta-block">
-            <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
-            <p class="proj-sub">把规则清晰的私信值班交给 AI，把关键判断留给自己</p>
-            <p class="proj-proof mono">43 份规则文档 · 11 个任务模板 · 4 路并发值班</p>
-            <div class="proj-actions">
-              <a class="case-link" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
-              <div class="proj-links">
-                <a class="text-link" href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 kuplo.app <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-              </div>
-              <a class="proj-thread" href="#project-inventory">关联 02：这套规则拆分习惯，源于多仓库存排查 ↓</a>
-            </div>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="creator-ops.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/creator-duty.webp?v=20261201-2" srcset="assets/opt/sm/creator-duty.webp?v=20261201-2 760w, assets/opt/creator-duty.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 私信值班台：值班长盯着收件箱，工位分头处理对话，需要我决定的事情单独列出来" width="1400" height="896" loading="lazy" decoding="async">
-        </a>
-      </article>
-
-      <!-- 02 · 多仓库存查询系统 (Layout B: FLIPPED — Col 1–8 plate + Col 9–12 staggered copy) -->
-      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-room-label="02 · 库存" data-prefetch-lead="assets/opt/inv-search.webp?v=20261128-2">
-        <header class="proj-intro">
-          <div class="proj-top">
-            <span class="proj-num">02</span>
-            <span class="proj-role">业务根因与确定性底座</span>
-          </div>
-          <div class="proj-meta-block">
-            <h3><a href="inventory.html">多仓库存查询系统</a></h3>
-            <p class="proj-sub">让网店展示的库存，和各州仓库里真正能发出的货一一对上</p>
-            <p class="proj-proof mono">VIC / #9 / QLD 三仓 · 2,400+ 库龄 · 270+ 分箱</p>
-            <div class="proj-actions">
-              <a class="case-link" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
-              <a class="proj-thread" href="#project-talkwtf">关联 03：把系统工程能力延伸为本机原生工具 ↓</a>
-            </div>
-          </div>
-        </header>
-        <a class="proj-stage project-visual" href="inventory.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="多仓库存查询系统：按仓库和货架查看每件货放了多久的库龄报告" width="1400" height="836" loading="lazy" decoding="async">
-        </a>
-      </article>
-
-      <!-- 03 · TalkWTF (Layout C: SCATTERED — 3-way top header + bottom-left CTA + Col 5–12 plate) -->
-      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-room-label="03 · TalkWTF" data-prefetch-lead="assets/opt/talk-overview.webp?v=20261128-2">
-        <div class="proj-top">
-          <span class="proj-num">03</span>
-          <span class="proj-role">原生工程与 AI 路由</span>
-        </div>
-        <div class="proj-title-wrap">
-          <h3><a href="talkwtf.html">TalkWTF</a></h3>
-          <p class="proj-proof mono">SwiftUI + Rust 原生 · 85 个本机模型 · 4 款 AI 助手路由</p>
-        </div>
-        <p class="proj-sub">在 Mac 上用说话代替打字，也能直接口述给 AI 编程助手派任务</p>
+        <span class="proj-num">01</span>
+        <span class="proj-role">AI 边界与拟人运营</span>
+        <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
+        <p class="proj-sub">把规则清晰的私信值班交给 AI，把关键判断留给自己</p>
+        <p class="proj-proof mono">43 份规则文档 · 11 个任务模板 · 4 路并发值班</p>
         <div class="proj-actions">
-          <a class="case-link" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
-          <div class="proj-links">
-            <a class="text-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
-          </div>
+          <a class="read-case" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
+          <a href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="proj-thread" href="#project-inventory">关联 02：这套规则拆分习惯，源于多仓库存排查 ↓</a>
+        </div>
+        <a class="proj-stage project-visual" href="creator-ops.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/opt/creator-duty.webp?v=20261201-2" srcset="assets/opt/sm/creator-duty.webp?v=20261201-2 760w, assets/opt/creator-duty.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 68vw" alt="Kuplo Agent 私信值班台：值班长盯着收件箱，工位分头处理对话，需要我决定的事情单独列出来" width="1400" height="896" loading="lazy" decoding="async">
+        </a>
+      </article>
+
+      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-room-label="02 · 库存" data-prefetch-lead="assets/opt/inv-search.webp?v=20261128-2">
+        <span class="proj-num">02</span>
+        <span class="proj-role">业务根因与确定性底座</span>
+        <h3><a href="inventory.html">多仓库存<span class="inventory-line">查询系统</span></a></h3>
+        <p class="proj-sub">让网店展示的库存，和各州仓库里真正能发出的货一一对上</p>
+        <p class="proj-proof mono">VIC / #9 / QLD 三仓 · 2,400+ 库龄 · 270+ 分箱</p>
+        <div class="proj-actions">
+          <a class="read-case" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
+          <a class="proj-thread" href="#project-talkwtf">关联 03：把系统工程能力延伸为本机原生工具 ↓</a>
+        </div>
+        <a class="proj-stage project-visual" href="inventory.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/opt/inv-aging.webp?v=20261128-2" srcset="assets/opt/sm/inv-aging.webp?v=20261128-2 760w, assets/opt/inv-aging.webp?v=20261128-2 1400w" sizes="(max-width: 960px) 92vw, 68vw" alt="多仓库存查询系统：按仓库和货架查看每件货放了多久的库龄报告" width="1400" height="836" loading="lazy" decoding="async">
+        </a>
+      </article>
+
+      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-room-label="03 · TalkWTF" data-prefetch-lead="assets/opt/talk-overview.webp?v=20261128-2">
+        <span class="proj-num">03</span>
+        <span class="proj-role">原生工程与 AI 路由</span>
+        <h3><a href="talkwtf.html">TalkWTF</a></h3>
+        <p class="proj-sub">在 Mac 上用说话代替打字，也能直接口述给 AI 编程助手派任务</p>
+        <p class="proj-proof mono">SwiftUI + Rust 原生 · 85 个本机模型 · 4 款 AI 助手路由</p>
+        <div class="proj-actions">
+          <a class="read-case" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a class="proj-thread" href="#about">关联方法：串联三个项目的同一套三层分工 ↓</a>
         </div>
         <a class="proj-stage project-visual" href="talkwtf.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="TalkWTF 主界面：本地语音听写、AI 润色，以及把说的话发给 AI 编程助手" width="1400" height="624" loading="lazy" decoding="async">
+          <img src="assets/opt/talk-overview.webp?v=20261128-2" srcset="assets/opt/sm/talk-overview.webp?v=20261128-2 760w, assets/opt/talk-overview.webp?v=20261128-2 1400w" sizes="(max-width: 960px) 92vw, 68vw" alt="TalkWTF 主界面：本地语音听写、AI 润色，以及把说的话发给 AI 编程助手" width="1400" height="624" loading="lazy" decoding="async">
         </a>
       </article>
     </section>
@@ -167,29 +120,29 @@
     <!-- ============ ROOM 04 · MASTER KEY (3-Layer Method + Frontline Experience) ============ -->
     <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about" data-room-label="04 · 方法">
       <div class="about-head">
-        <span class="about-kicker mono">01 — 03 · 工作方法</span>
-        <h2 class="about-lead section-heading" id="approach">在一线干过活，<br>所以知道系统差在哪。</h2>
+        <span class="about-kicker mono">工作方法</span>
+        <h2 class="about-lead" id="approach"><span class="verse">在一线干过活，</span><span class="verse">所以知道系统差在哪。</span></h2>
       </div>
-      <p class="about-focus"><span class="mono">求职方向</span>深入业务一线，把 AI 与软件真正用进日常工作流：AI 应用落地、业务系统实施、FDE（Forward Deployed Engineer）。</p>
+      <aside class="about-focus"><span class="mono">求职方向</span><p>AI 应用落地 · 业务系统实施<br>FDE（Forward Deployed Engineer）</p></aside>
 
       <div class="method-triad" aria-label="三层系统拆分方法与项目实证">
         <article class="method-item">
-          <span class="method-num mono">01 · 确定性底座</span>
-          <h3>规则清晰的事，交给代码</h3>
-          <p>库存分仓、定时巡检、防重复发送、运费分摊——凡是有明确口径的环节，全部用确定性程序钉死，绝不靠模型碰运气。</p>
-          <a class="text-link method-proof" href="inventory.html">实证：02 多仓库存查询系统 ↗</a>
+          <span class="method-num mono">01 · 规则清晰的事</span>
+          <h3>交给代码</h3>
+          <p>按仓库分配库存、计算运费、检查私信有没有重复发送。只要规则明确，我就把它写进程序。</p>
+          <a class="text-link method-proof" href="inventory.html">02 多仓库存查询系统 ↗</a>
         </article>
         <article class="method-item">
-          <span class="method-num mono">02 · 语义判断层</span>
-          <h3>读懂人话的事，交给 AI</h3>
-          <p>长段英文私信理解、按品牌语气拟稿、口语听写润色——把真正需要语言理解的部分拆出来，用文档规则约束输出。</p>
-          <a class="text-link method-proof" href="creator-ops.html">实证：01 Kuplo Agent ↗</a>
+          <span class="method-num mono">02 · 需要理解语境的事</span>
+          <h3>交给 AI</h3>
+          <p>读懂博主的英文私信，按品牌语气起草回复，或把口述整理成文字。我用具体的例子和规则限定 AI 的处理范围。</p>
+          <a class="text-link method-proof" href="creator-ops.html">01 Kuplo Agent ↗</a>
         </article>
         <article class="method-item">
-          <span class="method-num mono">03 · 人的控制权</span>
-          <h3>关键拍板与指令，留给人</h3>
-          <p>涉及退押金、异常客诉时助手自动停下待办；日常发号施令时，用一键热键和本机语音路由让人掌控全局。</p>
-          <a class="text-link method-proof" href="talkwtf.html">实证：03 TalkWTF ↗</a>
+          <span class="method-num mono">03 · 需要拍板的事</span>
+          <h3>留给人</h3>
+          <p>遇到退押金或异常投诉，助手会停下来等人确认。用语音派任务时，也由我决定把指令发给哪个编程助手。</p>
+          <a class="text-link method-proof" href="talkwtf.html">03 TalkWTF ↗</a>
         </article>
       </div>
 
@@ -198,33 +151,33 @@
         <article>
           <!-- TODO: 补充 OZS / OAK 任职年份，例如 2024 – 2025 -->
           <span class="mono">OZS / OAK</span>
-          <h3>内容运营：把重复的评价整理流程自动化</h3>
-          <p>此前每天都要人工整理商品评价：去重、挑出可用素材、发布前再检查一遍。我把这套流程拆开并定好筛选标准，把重复整理环节改为程序自动完成，自己专注在规则制定与终审把关。</p>
+          <h3>把商品评价整理流程自动化</h3>
+          <p>我把每天手工整理评价的步骤拆开，写了程序去重、筛选可用素材。筛选标准由我制定，发布前再由我做最后检查。</p>
         </article>
         <article>
           <!-- TODO: 补充 Yuki House 任职年份，例如 2025 – 2026 -->
           <span class="mono">Yuki House</span>
           <h3>海外博主合作与品牌内容制作</h3>
-          <p>独立负责从找博主、私信邀约、档期协调，到门店拍摄、发帖提醒与素材回收的完整链路；月度交付约 20 条博主内容，每周剪辑 3 条品牌短视频。Kuplo Agent 正是为承接这套高频运营工作而建。</p>
+          <p>从邀约、排期到门店拍摄和素材回收，都由我独立负责。每月交付约 20 条博主内容，每周剪辑 3 条品牌短视频。我为这份工作开发了 Kuplo Agent。</p>
         </article>
       </div>
     </section>
 
     <!-- ============ ROOM 05 · CLOSING / KLEIN-BLUE SWISS POSTER ============ -->
-    <div class="closing" data-snap-node data-nav-target="#contact" data-room-label="05 · 联系">
+    <div class="closing" id="contact" data-snap-node data-nav-target="#contact" data-room-label="05 · 联系">
       <div class="closing-field" data-project-ascii="stars" aria-hidden="true"></div>
 
-      <section class="contact wrap grid" id="contact" aria-label="联系方式">
-        <h2 class="contact-title">有合适的岗位，<br>或者想一起做点什么？</h2>
+      <section class="contact wrap grid" aria-label="联系方式">
+        <h2 class="contact-title"><span class="verse">有合适的岗位，</span><span class="verse">或者想一起做点什么？</span></h2>
         <div class="contact-side">
           <span class="contact-kicker mono">CONTACT</span>
-          <p class="contact-lede">如果你在找一个懂一线业务、也能亲手把系统做出来的人，欢迎发邮件或加微信聊聊。</p>
+          <p class="contact-lede">想聊一线业务里的具体问题，欢迎发邮件或加微信。</p>
         </div>
 
         <div class="channel channel-email">
           <span class="mono">EMAIL</span>
           <a class="channel-main" href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a>
-          <button type="button" class="channel-btn" data-copy-email="ryanlonn555@gmail.com">复制邮箱地址</button>
+          <button type="button" class="channel-btn" data-copy-email="ryanlonn555@gmail.com"><span data-copy-label>复制邮箱地址</span></button>
         </div>
         <div class="channel channel-wechat">
           <span class="mono">WECHAT</span>
@@ -256,7 +209,7 @@
           <p class="footer-dim">把工作里重复又容易出错的环节，做成顺手的系统。</p>
         </div>
         <div class="footer-bottom">
-          <button type="button" class="back-top-btn" data-back-to-top aria-label="回到顶页">回到顶页 <span aria-hidden="true">↑</span></button>
+          <button type="button" class="back-top-btn" data-back-to-top aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></button>
         </div>
       </footer>
     </div>

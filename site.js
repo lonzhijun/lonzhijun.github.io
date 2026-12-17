@@ -132,15 +132,16 @@ for (const btn of document.querySelectorAll("[data-copy-email]")) {
   btn.addEventListener("click", async () => {
     const email = btn.getAttribute("data-copy-email");
     if (!email) return;
-    const original = btn.textContent;
+    const label = btn.querySelector("[data-copy-label]") || btn;
+    const original = label.textContent;
     try {
       await navigator.clipboard.writeText(email);
-      btn.textContent = "已复制邮箱 ✓";
+      label.textContent = "已复制邮箱 ✓";
     } catch {
-      btn.textContent = email;
+      label.textContent = email;
     }
     window.setTimeout(() => {
-      btn.textContent = original;
+      label.textContent = original;
     }, 2200);
   });
 }
@@ -299,17 +300,13 @@ if (snapNodes.length) {
   };
 
   if ("IntersectionObserver" in window) {
+    // Only the section crossing the viewport center controls the navigation.
     const nodeObserver = new IntersectionObserver(
       (entries) => {
-        let best = null;
-        for (const entry of entries) {
-          if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
-            best = entry;
-          }
-        }
-        if (best) setActiveNode(best.target);
+        const current = entries.find(entry => entry.isIntersecting);
+        if (current) setActiveNode(current.target);
       },
-      { threshold: [0.25, 0.5, 0.75] }
+      { rootMargin: "-49% 0px -49% 0px" }
     );
     for (const node of snapNodes) nodeObserver.observe(node);
   }
@@ -364,12 +361,16 @@ for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => activate(i));
     tab.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
-        activate((i + 1) % tabs.length, true);
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        const columns = getComputedStyle(tab.parentElement).gridTemplateColumns.split(" ").length;
+        const column = i % columns;
+        const last = column + Math.floor((tabs.length - 1 - column) / columns) * columns;
+        const next = i + (event.key === "ArrowDown" ? columns : -columns);
+        activate(next < 0 ? last : next >= tabs.length ? column : next, true);
+      } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
-        activate((i - 1 + tabs.length) % tabs.length, true);
+        activate((i + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length, true);
       } else if (event.key === "Home") {
         event.preventDefault();
         activate(0, true);
@@ -782,296 +783,148 @@ if (workCards.length) {
   }
 })();
 
-// Tactile top & bottom rubber-band overscroll bounce (wheel, trackpad, and touch)
-// Keeps fixed headers/modals untouched and matches edge surface polarity (#ffffff vs #111113).
+// Only the page content follows an edge pull. Scroll position, fixed controls,
+// dialogs and page colors stay under browser control.
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const targets = [...document.body.children].filter(
-    (el) => !el.matches(".skip, .home-bar, .toc-wrap, .qr-modal, .img-lightbox, .resume-notice, script, style")
-  );
-  if (!targets.length) return;
+  const content = document.querySelectorAll('body > :is(.case-hero, main, .case-next)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const limit = 56; // smaller than the 64px edge extensions in site.css
+  let offset = 0;
+  let frame = 0;
+  let finger = null;
+  let wheel = null;
 
-  const isCasePage = document.body.classList.contains("case");
-  const edgeBg = {
-    top: isCasePage ? "var(--case-hero-bg)" : "var(--paper)",
-    bottom: isCasePage ? "var(--paper)" : "var(--closing-bg)"
-  };
+  function paint(value) {
+    offset = value;
+    for (const element of content) {
+      element.style.transform = value ? `translate3d(0,${value}px,0)` : '';
+    }
+  }
 
-  const MAX_PULL = 116;
-  const RESIST = 0.55;
-  const MAX_RAW = 760;
-  // Crisp, zero-sludge spring constants (continuous restoring force — 0ms release delay)
-  const STIFFNESS = 320;
-  const DAMPING = 28;
-  const WHEEL_IMPULSE = 9.5;
-  const MAX_VEL = 2200;
+  function cancel() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    finger = null;
+    wheel = null;
+    if (offset) paint(0);
+  }
 
-  const rubberBand = (raw) => {
-    const sign = raw < 0 ? -1 : 1;
-    const abs = Math.abs(raw);
-    return sign * ((abs * RESIST * MAX_PULL) / (MAX_PULL + abs * RESIST));
-  };
+  function atEdge(direction) {
+    const end = document.documentElement.scrollHeight - innerHeight;
+    return direction > 0 ? scrollY <= 1 : scrollY >= end - 1;
+  }
 
-  const invRubberBand = (val) => {
-    const sign = val < 0 ? -1 : 1;
-    const abs = Math.min(Math.abs(val), MAX_PULL * 0.9);
-    return sign * ((abs * MAX_PULL) / (RESIST * (MAX_PULL - abs)));
-  };
+  function disabled() {
+    return reduced.matches || document.body.style.overflow === 'hidden';
+  }
 
-  let mode = "idle"; // "idle" | "touch" | "spring"
-  let activeEdge = null; // "top" | "bottom" | null
-  let rawPull = 0;
-  let y = 0;
-  let v = 0;
-  let rafId = 0;
-  let lastTs = 0;
-  let touchLastY = 0;
-  let touchDragging = false;
-  let appliedBg = "";
-
-  const isOverlayOpen = () => {
-    const qr = document.getElementById("wechat-modal");
-    const lb = document.getElementById("img-lightbox");
-    return (qr && !qr.hidden) || (lb && !lb.hidden);
-  };
-
-  const getMaxScroll = () =>
-    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-  const setBackdrop = (edge) => {
-    const nextBg = edge ? edgeBg[edge] : "";
-    if (nextBg === appliedBg) return;
-    appliedBg = nextBg;
-    document.documentElement.style.backgroundColor = nextBg;
-    document.body.style.backgroundColor = nextBg;
-  };
-
-  const applyTransform = (offset) => {
-    if (offset === 0) {
-      for (const el of targets) {
-        el.style.transform = "";
-        el.style.willChange = "";
+  // Once released, return monotonically to rest.
+  function release() {
+    cancelAnimationFrame(frame);
+    if (!offset) return;
+    const from = offset;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.max(0, now - start) / 150;
+      const remaining = from * (1 - t) ** 3;
+      if (t >= 1 || Math.abs(remaining) < .1) {
+        paint(0);
+        frame = 0;
+        return;
       }
-      setBackdrop(null);
-      return;
+      paint(remaining);
+      frame = requestAnimationFrame(tick);
     }
-    setBackdrop(activeEdge);
-    const val = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
-    for (const el of targets) {
-      el.style.willChange = "transform";
-      el.style.transform = val;
+    frame = requestAnimationFrame(tick);
+  }
+
+  // Coalesce wheel samples into one pull. Render only on animation frames,
+  // never start a competing return animation between two wheel samples.
+  function followWheel(now) {
+    const elapsed = Math.max(0, now - wheel.rendered);
+    wheel.rendered = now;
+    const target = limit * Math.tanh(wheel.distance / 180);
+    paint(offset + (target - offset) * (1 - Math.exp(-elapsed / 16)));
+    if (wheel.released || now - wheel.last > 36) {
+      wheel.released = true;
+      release();
+    } else {
+      frame = requestAnimationFrame(followWheel);
     }
-  };
+  }
 
-  const hardReset = () => {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    mode = "idle";
-    activeEdge = null;
-    rawPull = 0;
-    y = 0;
-    v = 0;
-    touchDragging = false;
-    applyTransform(0);
-  };
-
-  const startLoop = () => {
-    if (rafId) return;
-    lastTs = performance.now();
-    rafId = requestAnimationFrame(tick);
-  };
-
-  const releaseToSpring = () => {
-    if (mode === "idle" && Math.abs(y) < 0.2) {
-      hardReset();
-      return;
-    }
-    mode = "spring";
-    rawPull = 0;
-    startLoop();
-  };
-
-  const tick = (now) => {
-    rafId = 0;
-    const dt = Math.min((now - lastTs) / 1000, 0.032) || 0.016;
-    lastTs = now;
-
-    if (mode === "touch") {
-      applyTransform(y);
+  window.addEventListener('wheel', event => {
+    if (disabled() || event.ctrlKey || finger) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const dy = -event.deltaY * unit;
+    if (!dy || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (!atEdge(dy) || dy * offset < 0) {
+      cancel();
       return;
     }
 
-    if (mode === "spring") {
-      // Continuous physical spring: always restoring toward 0 with zero sticky hold
-      const accel = -STIFFNESS * y - DAMPING * v;
-      v += accel * dt;
-      y += v * dt;
-
-      // Soft physical wall at ±MAX_PULL
-      if (y > MAX_PULL) {
-        y = MAX_PULL;
-        if (v > 0) v = 0;
-      } else if (y < -MAX_PULL) {
-        y = -MAX_PULL;
-        if (v < 0) v = 0;
-      }
-
-      // Prevent bottom rebound from crossing past 0 and exposing the white section above .closing
-      if (activeEdge === "bottom" && y >= -0.15 && v >= 0) {
-        hardReset();
-        return;
-      }
-
-      if (Math.abs(y) < 0.25 && Math.abs(v) < 6) {
-        hardReset();
-        return;
-      }
-      applyTransform(y);
-      rafId = requestAnimationFrame(tick);
+    const now = performance.now();
+    const magnitude = Math.abs(dy);
+    // A deliberate new swipe may follow the last weak momentum samples
+    // without a long pause. Only rearm it after the page has settled.
+    const freshSwipe = wheel && !frame && magnitude >= Math.max(10, wheel.previous * 3);
+    if (!wheel || now - wheel.last > 90 || freshSwipe) {
+      if (magnitude < 1) return;
+      cancelAnimationFrame(frame);
+      wheel = {distance: 0, peak: 0, last: now, rendered: now, released: false};
+      frame = requestAnimationFrame(followWheel);
     }
-  };
+    wheel.last = now;
+    wheel.previous = magnitude;
+    // Compare against the gesture peak, not the preceding sample: a noisy
+    // deceleration tail must not restart the pull after release.
+    if (wheel.released) return;
+    if (magnitude < wheel.peak * .65) {
+      wheel.released = true;
+      return;
+    }
+    wheel.peak = Math.max(wheel.peak, magnitude);
+    wheel.distance += dy;
+  }, {passive:true});
 
-  // Desktop mouse wheel & trackpad handler (100% passive, 0ms release delay)
-  window.addEventListener(
-    "wheel",
-    (event) => {
-      if (reduceMotion.matches || event.ctrlKey || isOverlayOpen()) return;
-      if (event.target instanceof Element && event.target.closest(".img-lightbox-body")) return;
+  window.addEventListener('touchstart', event => {
+    cancel();
+    if (disabled() || event.touches.length !== 1) return;
+    const {clientX,clientY} = event.touches[0];
+    finger = {x:clientX, y:clientY, pull:0};
+  }, {passive:true});
 
-      let dy = event.deltaY;
-      if (event.deltaMode === 1) dy *= 24;
-      else if (event.deltaMode === 2) dy *= window.innerHeight * 0.85;
-      if (!dy || Math.abs(event.deltaX) > Math.abs(dy) * 1.2) return;
+  window.addEventListener('touchmove', event => {
+    if (!finger) return;
+    if (disabled() || event.touches.length !== 1) return cancel();
+    const {clientX,clientY} = event.touches[0];
+    const dy = clientY - finger.y;
+    const dx = clientX - finger.x;
+    finger.x = clientX;
+    finger.y = clientY;
+    if (!dy || Math.abs(dx) > Math.abs(dy)) return;
+    // A small change of direction while holding a pull should unwind it
+    // continuously. Native scrolling away from the edge still cancels it.
+    const next = finger.pull + dy;
+    if (!atEdge(finger.pull || dy) || next * finger.pull < 0) {
+      finger.pull = 0;
+      if (offset) paint(0);
+      return;
+    }
+    finger.pull = next;
+    paint(limit * Math.tanh(finger.pull / 150));
+  }, {passive:true});
 
-      const sy = window.scrollY;
-      const maxScroll = getMaxScroll();
-      const atTop = sy <= 1.5;
-      const atBottom = sy >= maxScroll - 1.5;
-
-      const pullingTop = atTop && dy < 0;
-      const pullingBottom = atBottom && dy > 0;
-
-      if (pullingTop || pullingBottom) {
-        const dir = pullingTop ? "top" : "bottom";
-        // Ignore faint trackpad inertia ticks when already rebounding back toward 0
-        if (mode === "spring" && activeEdge === dir && Math.abs(dy) < 4) {
-          const returning = (dir === "top" && v < 0) || (dir === "bottom" && v > 0);
-          if (returning) return;
-        }
-
-        if (activeEdge !== dir) {
-          activeEdge = dir;
-          y = 0;
-          v = 0;
-        }
-        mode = "spring";
-
-        // Progressive rubber-band resistance: instant at 0, firms up smoothly near MAX_PULL
-        const progress = Math.min(1, Math.abs(y) / MAX_PULL);
-        const resist = Math.pow(1 - progress, 1.6);
-        const impulse = Math.max(-MAX_VEL, Math.min(MAX_VEL, -dy * WHEEL_IMPULSE * resist));
-
-        // If already rebounding back and user pulls again, cleanly redirect without sluggish drag
-        if ((dir === "top" && v < 0) || (dir === "bottom" && v > 0)) {
-          v *= 0.25;
-        }
-        v = Math.max(-MAX_VEL, Math.min(MAX_VEL, v + impulse));
-        startLoop();
-        return;
-      }
-
-      // Scrolling back into the page while stretched -> cancel outward velocity so it snaps back cleanly
-      if (mode === "spring") {
-        if ((activeEdge === "top" && v > 0) || (activeEdge === "bottom" && v < 0)) {
-          v = 0;
-        }
-      }
-    },
-    { passive: true }
-  );
-
-  // Mobile & tablet touch handler
-  window.addEventListener(
-    "touchstart",
-    (event) => {
-      if (reduceMotion.matches || event.touches.length !== 1 || isOverlayOpen()) return;
-      touchLastY = event.touches[0].clientY;
-      touchDragging = false;
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "touchmove",
-    (event) => {
-      if (reduceMotion.matches || event.touches.length !== 1 || isOverlayOpen()) return;
-      const currY = event.touches[0].clientY;
-      const delta = currY - touchLastY;
-      touchLastY = currY;
-      if (!delta) return;
-
-      const sy = window.scrollY;
-      const maxScroll = getMaxScroll();
-      const atTop = sy <= 1.5;
-      const atBottom = sy >= maxScroll - 1.5;
-
-      if (!touchDragging) {
-        const prevEdge = activeEdge;
-        if (atTop && delta > 0) {
-          touchDragging = true;
-          activeEdge = "top";
-          mode = "touch";
-          rawPull = prevEdge === "top" ? invRubberBand(y) : 0;
-        } else if (atBottom && delta < 0) {
-          touchDragging = true;
-          activeEdge = "bottom";
-          mode = "touch";
-          rawPull = prevEdge === "bottom" ? invRubberBand(y) : 0;
-        }
-      }
-
-      if (touchDragging) {
-        rawPull = Math.max(-MAX_RAW, Math.min(MAX_RAW, rawPull + delta));
-        if ((activeEdge === "top" && rawPull <= 0) || (activeEdge === "bottom" && rawPull >= 0)) {
-          hardReset();
-          return;
-        }
-        if (event.cancelable) event.preventDefault();
-        y = rubberBand(rawPull);
-        v = 0;
-        startLoop();
-      }
-    },
-    { passive: false }
-  );
-
-  const endTouch = () => {
-    if (!touchDragging) return;
-    touchDragging = false;
-    releaseToSpring();
-  };
-  window.addEventListener("touchend", endTouch, { passive: true });
-  window.addEventListener("touchcancel", endTouch, { passive: true });
-
-  // If programmatic anchor jump or scrollbar drag moves away from the stretched edge, release cleanly
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (mode === "idle") return;
-      const sy = window.scrollY;
-      const maxScroll = getMaxScroll();
-      if ((activeEdge === "top" && sy > 4) || (activeEdge === "bottom" && sy < maxScroll - 4)) {
-        releaseToSpring();
-      }
-    },
-    { passive: true }
-  );
-
-  reduceMotion.addEventListener("change", () => {
-    if (reduceMotion.matches) hardReset();
-  });
+  function endTouch() {
+    if (!finger) return;
+    finger = null;
+    release();
+  }
+  window.addEventListener('touchend', endTouch, {passive:true});
+  window.addEventListener('touchcancel', endTouch, {passive:true});
+  window.addEventListener('scroll', () => {
+    if (offset && !atEdge(offset)) cancel();
+  }, {passive:true});
+  window.addEventListener('pagehide', cancel);
+  reduced.addEventListener('change', cancel);
 })();
-
-
