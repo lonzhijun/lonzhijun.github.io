@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
-  <link rel="preload" as="image" href="assets/opt/kuplo-knowledge.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/opt/kuplo-tour-rules.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=11" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
@@ -23,7 +23,7 @@
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=work-static" defer></script>
-  <link rel="stylesheet" href="typography.css?v=1">
+  <link rel="stylesheet" href="typography.css?v=posters-1">
 </head>
 <body class="case case-creator">
   <a class="skip" href="#main">跳到正文</a>
@@ -58,6 +58,22 @@
   <main id="main" class="wrap">
 
     <section class="live-switcher" data-case-switcher aria-label="Kuplo Agent 设计与开发过程">
+      <svg class="print-source" width="0" height="0" aria-hidden="true">
+        <defs><g id="creator-ops-print"><g font-size="96" letter-spacing="-6">
+          <text x="0" y="80">@Nora Lane</text>
+          <text x="55" y="219" fill="var(--accent)">@Ivy Chen</text>
+          <text x="0" y="333">@Ella West</text>
+          <text x="12" y="488">@Maya Li</text>
+          <text x="0" y="628">@June Bell</text>
+        </g>
+        <g font-size="68" letter-spacing="-3">
+          <text x="10" y="140">Could we</text><text x="4" y="202">move my</text>
+          <text x="0" y="264">booking to</text><text x="6" y="326" fill="var(--accent)">Friday?</text>
+          <text x="0" y="388">I’ve already</text><text x="2" y="450">paid the</text><text x="0" y="512">deposit.</text>
+        </g>
+        <rect x="475" y="0" width="525" height="525" fill="var(--accent)"/>
+        <text x="996" y="505" text-anchor="end" font-size="748">@</text></g></defs>
+      </svg>
       <div class="live-dir">
         <h2 class="live-dir-heading"><span aria-hidden="true">1.</span><span class="nw">章节目录</span></h2>
         <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
@@ -74,11 +90,12 @@
             <span class="stage-chapter-num">01</span>
             <h2>先帮我写好一条回复。</h2>
             <p>在 Yuki House 做红人营销时，我每月跟进约 20 条博主内容。回复 Instagram 私信时，经常要查门店的预约规则和拍摄要求。</p>
-            <p>离职后，我用 Codex 和 Claude 做了一个跟着聊天窗口走的助手。我把门店资料整理成知识库，助手结合资料和对话起草英文回复，由我确认发送。</p>
+            <p>基于这段真实工作流，我用 Codex 和 Claude 做了一个跟着聊天窗口走的助手。我把门店资料整理成知识库，助手结合资料和对话起草英文回复，由我确认发送。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate kuplo-art art-knowledge" data-zoom-src="assets/opt/kuplo-knowledge.webp" data-zoom-alt="Kuplo · 知识库" data-zoom-caption="门店资料、预约规则和拍摄要求是起草回复的依据。（演示数据）">
-              <span class="kuplo-window"><img src="assets/opt/kuplo-knowledge.webp" alt="Kuplo · 知识库。门店资料、预约规则和拍摄要求是起草回复的依据。" width="2320" height="1408" decoding="async" fetchpriority="high"></span>
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-tour-rules.webp" data-zoom-alt="Kuplo · 门店预约规则" data-zoom-caption="助手参考知识库里的门店规则起草回复。（演示数据）">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+              <img src="assets/opt/kuplo-tour-rules.webp" alt="Kuplo · 门店预约规则。助手参考知识库里的门店规则起草回复。" width="2320" height="1408" decoding="async" fetchpriority="high">
             </button>
           </figure>
         </article>
@@ -91,8 +108,9 @@
             <p>我让 AI 在起草回复的同时更新博主档案。谁在等门店确认时间，谁已经发了视频、还没交原片，打开档案就能看见。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate kuplo-art art-archive" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 私信档案" data-zoom-caption="每位博主的对话都保留了最近一次进展和待办。（演示数据）">
-              <span class="kuplo-window"><img src="assets/opt/kuplo-archive.webp" alt="Kuplo · 私信档案。每位博主的对话都保留了最近一次进展和待办。" width="2320" height="1408" decoding="async" loading="lazy"></span>
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 私信档案" data-zoom-caption="每位博主的对话都保留了最近一次进展和待办。（演示数据）">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+              <img src="assets/opt/kuplo-archive.webp" alt="Kuplo · 私信档案。每位博主的对话都保留了最近一次进展和待办。" width="2320" height="1408" decoding="async" loading="lazy">
             </button>
           </figure>
         </article>
@@ -105,8 +123,9 @@
             <p>每一步都能指定哪些事交给 AI，哪些要等人确认。博主说周二能来，Kuplo 可以先记下时间，等门店确认有空位再答复。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate kuplo-art art-stages" data-zoom-src="assets/opt/kuplo-stages.webp" data-zoom-alt="Kuplo · 合作剧本" data-zoom-caption="从确认合作意愿到跟进发布和原片交付，共五个阶段。（演示数据）">
-              <span class="kuplo-window"><img src="assets/opt/kuplo-stages.webp" alt="Kuplo · 合作剧本。从确认合作意愿到跟进发布和原片交付，共五个阶段。" width="2320" height="1408" decoding="async" loading="lazy"></span>
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-stages.webp" data-zoom-alt="Kuplo · 合作剧本" data-zoom-caption="从确认合作意愿到跟进发布和原片交付，共五个阶段。（演示数据）">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+              <img src="assets/opt/kuplo-stages.webp" alt="Kuplo · 合作剧本。从确认合作意愿到跟进发布和原片交付，共五个阶段。" width="2320" height="1408" decoding="async" loading="lazy">
             </button>
           </figure>
         </article>
@@ -120,7 +139,8 @@
             <p>项目已开源，截图使用演示数据。</p>
           </div>
           <section class="stage-visual kuplo-tour" aria-label="Kuplo 合作流程演示" aria-roledescription="轮播">
-            <div class="tour-screen">
+            <div class="tour-screen print-mount">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
               <button type="button" data-zoom-src="assets/opt/kuplo-tour-discovery.webp" data-zoom-alt="Kuplo · 筛选博主" data-zoom-caption="按地区、内容方向和粉丝数筛选博主。" aria-label="放大查看筛选博主">
                 <img src="assets/opt/kuplo-tour-discovery.webp" alt="筛选博主" width="2320" height="1530" loading="lazy" decoding="async">
               </button>

@@ -560,7 +560,7 @@ if (imgLightbox) {
 }
 
 // Immediately warm sibling hidden tab images on detail pages during idle time (don't wait for slow font window.load)
-const hiddenTabImgs = [...document.querySelectorAll('[data-case-switcher] [role="tabpanel"][hidden] img')]
+const hiddenTabImgs = [...document.querySelectorAll('.case [data-case-switcher] [role="tabpanel"][hidden] img')]
   .map((el) => el.getAttribute("src"));
 if (hiddenTabImgs.length) {
   warmImageCache(hiddenTabImgs);

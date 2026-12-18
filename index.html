@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>龙致君作品集</title>
-  <meta name="description" content="你好！我是龙致君，有跨境电商、独立站和海外 KOL 运营经验。目前，我专注于用 AI 优化业务流程，正在寻找 AI 应用落地或业务系统实施方向的工作机会。我从一线工作中反复出现的问题入手，拆解流程，找出最费时、最容易出错的环节，再把解决办法做成团队能直接用的工具。">
+  <meta name="description" content="你好！我是龙致君。我做过跨境独立站和海外 KOL 运营，目前专注于用 AI 优化业务流程、提升组织效率。">
   <meta property="og:title" content="龙致君作品集">
   <meta property="og:description" content="让业务与 AI 迸发奇妙反应。">
   <meta name="theme-color" content="#111113">
@@ -27,13 +27,13 @@
   <link rel="stylesheet" href="endings.css?v=contact-4">
   <script defer src="endings.js?v=quiet-1"></script>
   <script src="ascii-controller.js?v=footer-1" defer></script>
-  <script src="motion.js?v=20261129-2" defer></script>
+  <script src="motion.js?v=print-focus-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
-  <script src="site.js?v=contact-4" defer></script>
+  <script src="site.js?v=inline-1" defer></script>
   <script src="cover-grid.js?v=resume-1" type="module"></script>
   <link rel="stylesheet" href="portfolio.css?v=resume-1">
   <link rel="stylesheet" href="contents-study.css?v=4">
-  <link rel="stylesheet" href="cover.css?v=1">
+  <link rel="stylesheet" href="cover.css?v=2">
   <link rel="stylesheet" href="cover-studies.css?v=quiet-1">
   <script>
     // A direct cover link overrides the vertical cover for this visit.
@@ -41,10 +41,7 @@
     document.documentElement.dataset.cover = ['d', 'a', 'c'].includes(coverChoice) ? coverChoice : 'c';
   </script>
   <script type="module" src="cover-switch.js?v=frames-1"></script>
-  <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
-  <link rel="stylesheet" href="product-preview.css?v=work-static">
-  <script type="module" src="product-preview.js?v=work-static"></script>
-  <link rel="stylesheet" href="typography.css?v=thoughts-3">
+  <link rel="stylesheet" href="typography.css?v=print-focus-1">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -77,9 +74,9 @@
       </h1>
       <span class="intro-sig" lang="en">we make magic.</span>
       <div class="profile profile-offset">
-        <h2>你好！我是龙致君。</h2>
-        <p class="intro-p1"><span>我做过跨境电商、独立站和海外 <b lang="en">KOL</b> 运营。</span><span>目前专注于用 <b lang="en">AI</b> 优化业务流程，正在寻找</span> <span><b class="nw"><b lang="en">AI</b> 应用落地</b>或<b class="nw">业务系统实施</b>方向的工作机会。</span></p>
-        <p class="intro-p2"><span>我从一线工作中反复出现的问题入手，</span><span><b class="nw">拆解流程，</b>找出<b class="nw">最费时、</b>最容易出错的环节，</span><span>再把<b class="nw">解决办法</b>做成团队能直接用的工具。</span></p>
+        <h2>你好！我是龙致君</h2>
+        <p class="intro-p1"><span>我做过跨境独立站和海外 <b lang="en">KOL</b> 运营。</span><span>目前专注于用 <b lang="en">AI</b> 优化业务流程、提升组织效率。</span></p>
+        <p class="intro-p2">我从一线工作中遇到的问题入手，拆解流程，查清工作卡在哪一步、数据在哪里断了，再通过接口对接或 AI 编程，把方案做成团队能直接用的工具。</p>
       </div>
       <div class="cover-picker" role="group" aria-label="切换首页封面" hidden>
         <button type="button" data-choice="d" aria-label="封面 D，叠印"></button>
@@ -92,169 +89,431 @@
     <section class="work wrap" id="work" aria-label="代表作品">
       <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
 
-      <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/kuplo-knowledge.webp">
+      <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work">
         <span class="proj-num">01</span>
-        <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
+        <h3><a href="#kuplo-chapters">Kuplo Agent</a></h3>
         <div class="proj-sub kuplo-story">
           <p>全流程红人营销 Agent</p>
-          <p>从一条私信，<br>到一次完整的合作。</p>
-          <p>我最初只想让 AI 帮我写英文回复。后来，我把筛选博主、发送邀约、协调到店和跟进发布做进了同一个工作台。</p>
+          <p>从一条英文私信开始，<br>到完整的<span class="nw">红人合作 Agent</span></p>
+          <p>我把真实的运营规则写进知识库和合作 Playbook，明确哪一步交给 AI、哪一步由人工接手，在一个工作台里跑通从找博主、邀约、排期到原片交付的全流程。</p>
         </div>
         <div class="proj-actions">
-          <a class="read-case" href="creator-ops.html" aria-label="点击查看详情：Kuplo Agent">点击查看详情 <span aria-hidden="true">↗</span></a>
           <a href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="proj-stage kuplo-cover product-preview" href="creator-ops.html" aria-label="查看 Kuplo 私信档案截图，阅读项目详情" data-view="rest">
-          <span class="plate" id="overprint" data-mode="mention" aria-hidden="true">
-            <span class="names" aria-hidden="true">
-              <span class="entry"><b>@Nora Lane</b></span>
-              <span class="entry"><b>@Ivy Chen</b></span>
-              <span class="entry"><b>@Ella West</b></span>
-              <span class="entry"><b>@Maya Li</b></span>
-              <span class="entry"><b>@June Bell</b></span>
-            </span>
-            <span class="note" aria-hidden="true" lang="en">
-              <q><span>Could we</span><span>move my</span><span>booking to</span><span><em>Friday?</em> I’ve</span><span>already paid</span><span>the deposit.</span></q>
-            </span>
-            <span class="mention-mark" aria-hidden="true">@</span>
-          </span>
-          <span class="product-frame">
-            <img src="assets/opt/kuplo-archive.webp" width="2320" height="1408" alt="Kuplo 私信档案，按博主查看合作进度和往来消息" loading="lazy">
-          </span>
-          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
-          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
-        </a>
       </article>
+      <!-- chapters:kuplo -->
+      <section class="live-switcher" id="kuplo-chapters" data-case-switcher data-snap-node data-nav-target="#work" aria-label="Kuplo Agent 设计与开发过程">
+        <svg class="print-source" width="0" height="0" aria-hidden="true">
+          <defs><g id="creator-ops-print"><g font-size="96" letter-spacing="-6">
+            <text x="0" y="80">@Nora Lane</text>
+            <text x="55" y="219" fill="var(--accent)">@Ivy Chen</text>
+            <text x="0" y="333">@Ella West</text>
+            <text x="12" y="488">@Maya Li</text>
+            <text x="0" y="628">@June Bell</text>
+          </g>
+          <g font-size="68" letter-spacing="-3">
+            <text x="10" y="140">Could we</text><text x="4" y="202">move my</text>
+            <text x="0" y="264">booking to</text><text x="6" y="326" fill="var(--accent)">Friday?</text>
+            <text x="0" y="388">I’ve already</text><text x="2" y="450">paid the</text><text x="0" y="512">deposit.</text>
+          </g>
+          <rect x="475" y="0" width="525" height="525" fill="var(--accent)"/>
+          <text x="996" y="505" text-anchor="end" font-size="748">@</text></g></defs>
+        </svg>
+        <div class="live-dir">
+          <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
+            <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="false" aria-controls="co-panel-1"><span class="live-tab-label">私信助手</span></button>
+            <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" aria-controls="co-panel-2"><span class="live-tab-label">合作进度</span></button>
+            <button type="button" class="live-tab" role="tab" id="co-tab-3" aria-selected="true" aria-controls="co-panel-3"><span class="live-tab-label">合作剧本</span></button>
+            <button type="button" class="live-tab" role="tab" id="co-tab-4" aria-selected="false" aria-controls="co-panel-4"><span class="live-tab-label">完整流程</span></button>
+          </div>
+        </div>
 
-      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-result-capture.webp">
+        <div class="live-stage">
+          <article class="live-panel grid" role="tabpanel" id="co-panel-1" aria-labelledby="co-tab-1" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">01</span>
+              <h2>先帮我写好一条回复。</h2>
+              <p>在 Yuki House 做红人营销时，我每月跟进约 20 条博主内容。回复 Instagram 私信时，经常要查门店的预约规则和拍摄要求。</p>
+              <p>基于这段真实工作流，我用 Codex 和 Claude 做了一个跟着聊天窗口走的助手。我把门店资料整理成知识库，助手结合资料和对话起草英文回复，由我确认发送。</p>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-tour-rules.webp" data-zoom-alt="Kuplo · 门店预约规则" data-zoom-caption="助手参考知识库里的门店规则起草回复。（演示数据）">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+                <img src="assets/opt/kuplo-tour-rules.webp" alt="Kuplo · 门店预约规则。助手参考知识库里的门店规则起草回复。" width="2320" height="1408" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="co-panel-2" aria-labelledby="co-tab-2" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">02</span>
+              <h2>同一段对话，为什么要读两遍？</h2>
+              <p>测试第一版时，助手写好了回复，我还得翻回聊天记录，手动更新看板。</p>
+              <p>我让 AI 在起草回复的同时更新博主档案。谁在等门店确认时间，谁已经发了视频、还没交原片，打开档案就能看见。</p>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 私信档案" data-zoom-caption="每位博主的对话都保留了最近一次进展和待办。（演示数据）">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+                <img src="assets/opt/kuplo-archive.webp" alt="Kuplo · 私信档案。每位博主的对话都保留了最近一次进展和待办。" width="2320" height="1408" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="co-panel-3" aria-labelledby="co-tab-3">
+            <div class="stage-copy">
+              <span class="stage-chapter-num">03</span>
+              <h2>下一步怎么做，由运营来定。</h2>
+              <p>每个品牌对邀约、拍摄和交付的要求都不同。我设计了合作剧本（Playbook），让运营人员按自己的规则写流程，也可以和 AI 一起写。</p>
+              <p>每一步都能指定哪些事交给 AI，哪些要等人确认。博主说周二能来，Kuplo 可以先记下时间，等门店确认有空位再答复。</p>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/kuplo-stages.webp" data-zoom-alt="Kuplo · 合作剧本" data-zoom-caption="从确认合作意愿到跟进发布和原片交付，共五个阶段。（演示数据）">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+                <img src="assets/opt/kuplo-stages.webp" alt="Kuplo · 合作剧本。从确认合作意愿到跟进发布和原片交付，共五个阶段。" width="2320" height="1408" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="co-panel-4" aria-labelledby="co-tab-4" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">04</span>
+              <h2>从找博主到收原片。</h2>
+              <p>有了剧本，我把 Kuplo 的工作往前推到了第一条私信发出之前。运营人员说清想找什么样的博主，确认候选名单后，Kuplo 就按剧本发出邀约、协调到店时间。</p>
+              <p>拍摄结束后，Kuplo 继续跟进内容是否发布、原片是否交齐。遇到需要人判断的事，运营人员可以从待办回到原对话接手。</p>
+              <p>项目已开源，截图使用演示数据。</p>
+            </div>
+            <section class="stage-visual kuplo-tour" aria-label="Kuplo 合作流程演示" aria-roledescription="轮播">
+              <div class="tour-screen print-mount">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#creator-ops-print"/></svg>
+                <button type="button" data-zoom-src="assets/opt/kuplo-tour-discovery.webp" data-zoom-alt="Kuplo · 筛选博主" data-zoom-caption="按地区、内容方向和粉丝数筛选博主。" aria-label="放大查看筛选博主">
+                  <img src="assets/opt/kuplo-tour-discovery.webp" alt="筛选博主" width="2320" height="1530" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/kuplo-tour-playbook.webp" data-zoom-alt="Kuplo · 邀约与跟进" data-zoom-caption="名单确认后，按剧本邀约并跟进到店拍摄。" aria-label="放大查看邀约与跟进" hidden>
+                  <img src="assets/opt/kuplo-tour-playbook.webp" alt="邀约与跟进" width="2320" height="1408" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/kuplo-tour-lucy.webp" data-zoom-alt="Kuplo · 确认档期" data-zoom-caption="请助手列出还在等门店确认时间的博主。" aria-label="放大查看确认档期" hidden>
+                  <img src="assets/opt/kuplo-tour-lucy.webp" alt="确认档期" width="2320" height="1408" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/kuplo-handoff.webp" data-zoom-alt="Kuplo · 人工接手" data-zoom-caption="遇到临时改期，查看博主的原话再决定怎么回复。" aria-label="放大查看人工接手" hidden>
+                  <img src="assets/opt/kuplo-handoff.webp" alt="人工接手" width="2320" height="1480" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 发布与交付" data-zoom-caption="查看谁已发布内容、谁还没交齐原片。" aria-label="放大查看发布与交付" hidden>
+                  <img src="assets/opt/kuplo-archive.webp" alt="发布与交付" width="2320" height="1408" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <div class="tour-bar">
+                <div class="tour-info" aria-live="polite" aria-atomic="true">
+                  <span class="tour-count mono">01 / 05</span>
+                  <strong>筛选博主</strong>
+                  <p>按地区、内容方向和粉丝数筛选博主。</p>
+                </div>
+                <div class="tour-controls">
+                  <button type="button" aria-label="上一张" data-tour-prev>←</button>
+                  <button type="button" aria-label="播放轮播" data-tour-play>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg>
+                  </button>
+                  <button type="button" aria-label="下一张" data-tour-next>→</button>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <div class="stage-nav grid">
+            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
+            <span class="stage-counter mono" data-step-counter>03 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
+          </div>
+        </div>
+      </section>
+      <!-- /chapters -->
+
+      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work">
         <span class="proj-num">02</span>
-        <h3 class="inventory-arc"><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
+        <h3 class="inventory-arc"><a href="#inventory-chapters">库存<span class="inventory-line">查询系统</span></a></h3>
         <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
-          <p>运营同事常在群里问一笔订单能不能发货。我和 IT 同事把三座仓库的库存放在同一页，输入订单号就能自己核对。</p>
+          <p>两家网店共用三座仓库，前台显示有货，订单却经常发不出去。我和官方技术支持查清发货规则与同步断点，评估接口方案，再与 IT 同事一起做出分仓查询工具，让运营、展厅导购和仓库同事都能自助核对。</p>
         </div>
-        <div class="proj-actions">
-          <a class="read-case" href="inventory.html" aria-label="点击查看详情：库存查询系统">点击查看详情 <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="proj-stage inventory-stamp product-preview" data-view="rest" href="inventory.html" aria-label="查看分仓库存报告，阅读库存查询系统详情">
-          <svg viewBox="0 0 800 540" aria-hidden="true">
-            <g style="font-size:184px;letter-spacing:-.07em">
-              <text style="--beat:0" x="-6" y="140">VIC</text>
-              <text style="--beat:3" x="202" y="295">#9</text>
-              <text style="--beat:5" x="-6" y="450" class="red">QLD</text>
-            </g>
-            <g class="display" text-anchor="end" style="font-size:189px">
-              <text style="--beat:1" x="772" y="140">03</text>
-              <text style="--beat:4" x="772" y="295">02</text>
-              <text style="--beat:6" x="772" y="450" class="red">00</text>
-            </g>
-            <g class="barcode" style="--beat:2" transform="translate(0 488)">
-              <path d="M0 15H142" stroke="currentColor" stroke-width="30"
-                    stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
-              <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
-            </g>
-          </svg>
-          <span class="product-frame">
-            <img src="assets/opt/inv-aging.webp" width="1400" height="875" alt="库龄报告，按仓库和库位查看商品数量及库龄（演示数据）" loading="lazy" decoding="async">
-          </span>
-          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
-          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
-        </a>
       </article>
+      <!-- chapters:inventory -->
+      <section class="live-switcher" id="inventory-chapters" data-case-switcher data-snap-node data-nav-target="#work" aria-label="库存查询系统项目经历">
+        <svg class="print-source" width="0" height="0" aria-hidden="true">
+          <defs><g id="inventory-print"><g style="font:500 212px var(--sans);letter-spacing:-.065em">
+            <text x="-8" y="157">VIC</text><text x="0" y="358">#9</text>
+            <text x="-6" y="550" fill="var(--accent)">QLD</text>
+          </g>
+          <g font-size="236" letter-spacing="-13" text-anchor="end">
+            <text x="980" y="162">03</text><text x="980" y="383">02</text>
+            <text x="980" y="617" fill="var(--accent)">00</text>
+          </g>
+          <g class="barcode" style="--beat:2" transform="translate(0 591)">
+                <path d="M0 15H142" stroke="currentColor" stroke-width="30"
+                      stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
+                <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
+              </g></g></defs>
+        </svg>
+        <div class="live-dir">
+          <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
+            <button type="button" class="live-tab" role="tab" id="inv-tab-1" aria-selected="false" aria-controls="inv-panel-1"><span class="live-tab-label">原来的问题</span></button>
+            <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" aria-controls="inv-panel-2"><span class="live-tab-label">查询设计</span></button>
+            <button type="button" class="live-tab" role="tab" id="inv-tab-3" aria-selected="false" aria-controls="inv-panel-3"><span class="live-tab-label">数据核对</span></button>
+            <button type="button" class="live-tab" role="tab" id="inv-tab-4" aria-selected="true" aria-controls="inv-panel-4"><span class="live-tab-label">使用结果</span></button>
+          </div>
+        </div>
 
-      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/talk-engine.webp">
+        <div class="live-stage">
+          <article class="live-panel grid" role="tabpanel" id="inv-panel-1" aria-labelledby="inv-tab-1" hidden>
+            <aside class="detail-green-card">
+              <div class="detail-card-head">
+                <span class="stage-chapter-num">01</span>
+                <h2>网店有货，订单为什么发不出？</h2>
+              </div>
+              <div class="detail-card-body">
+                <p>两家网店共用三座仓库，前台默认把三仓库存相加显示。我通过邮件向库存系统 Cin7 的官方技术支持核实了发货规则。</p>
+                <p>每笔订单只分配给一座仓库。只要这座仓库缺货，即便另外两座有货，系统也不会自动换仓。运营每天都要在群里反复找仓库核对订单。</p>
+              </div>
+            </aside>
+
+            <figure class="browser-shell print-mount inv-route" aria-label="网店合计三座仓库的库存，订单只看指定仓库有没有货。">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#inventory-print"/></svg>
+              <svg viewBox="0 0 800 500" aria-hidden="true" text-anchor="middle">
+                <g fill="#171717" font-size="34">
+                  <text x="400" y="74">网店显示三座仓库的总数</text>
+                  <text x="400" y="454" fill="#c4341c">订单只能从指定仓库发货</text>
+                </g>
+                <path d="M144 169V126H656V169M400 169V100" fill="none" stroke="#171717" stroke-width="3"/>
+                <g fill="none" stroke="currentColor" stroke-width="4">
+                  <g id="warehouse-shape">
+                    <path d="M-70 0V-76L0-113L70-76V0Z"/>
+                    <path d="M-38 0V-60H38V0M-38-40H38M-38-20H38"/>
+                  </g>
+                  <use href="#warehouse-shape" x="144" y="312" color="#171717"/>
+                  <use href="#warehouse-shape" x="400" y="312" color="#c4341c"/>
+                  <use href="#warehouse-shape" x="656" y="312" color="#171717"/>
+                </g>
+                <path d="M400 340V394M388 380L400 394L412 380" fill="none" stroke="#c4341c" stroke-width="4"/>
+              </svg>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="inv-panel-2" aria-labelledby="inv-tab-2" hidden>
+            <aside class="detail-green-card">
+              <div class="detail-card-head">
+                <span class="stage-chapter-num">02</span>
+                <h2>从订单号查起。</h2>
+              </div>
+              <div class="detail-card-body">
+                <p>我先向第三方服务商和官方技术支持询价，评估不同方案的可行性。对比下来，直接通过接口读取库存成本最低，也最贴合现有流程。</p>
+                <p>我选了运营最容易拿到的订单号作为查询入口，结果页按仓库列出每件商品的可用数量。我整理好各仓的接口文档和字段需求，交给 IT 同事开发，再一起用真实订单逐笔核对结果。</p>
+              </div>
+            </aside>
+
+            <div class="browser-shell"><button type="button" class="print-mount" data-zoom-src="assets/opt/inv-search.webp" data-zoom-alt="库存查询入口" data-zoom-caption="可按商品、订单号或箱标查询，并选择仓库。" aria-label="放大查看库存查询入口">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#inventory-print"/></svg>
+                  <img src="assets/opt/inv-search.webp" alt="库存查询入口" width="1400" height="875" loading="lazy" decoding="async">
+                </button></div>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="inv-panel-3" aria-labelledby="inv-tab-3" hidden>
+            <aside class="detail-green-card">
+              <div class="detail-card-head">
+                <span class="stage-chapter-num">03</span>
+                <h2>查到的数量准确吗？</h2>
+              </div>
+              <div class="detail-card-body">
+                <p>联调时，我又发现了一个相反的问题。同一款家具在 Cin7 有货，Shopify 却显示售罄。</p>
+                <p>我整理了两个系统的对比截图，发给技术支持一起排查。两个系统虽然都登记了同一座仓库，但两条记录没有关联。补上关联并重新同步后，Shopify 显示的库存就和 Cin7 对上了。</p>
+              </div>
+            </aside>
+
+            <figure class="browser-shell print-mount inv-map" aria-label="两个系统都有同一座仓库，补上对应关系后库存才恢复同步。">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#inventory-print"/></svg>
+              <svg viewBox="0 0 800 500" aria-hidden="true">
+                <g font-size="37"><text x="60" y="84">Cin7</text><text x="586" y="84">Shopify</text></g>
+                <g font-size="23" fill="#575753">
+                  <text x="60" y="122">库存系统</text><text x="586" y="122">网店</text>
+                  <text x="60" y="218">仓库 A</text><text x="586" y="218">仓库 A</text>
+                  <text x="60" y="312">仓库 B</text><text x="586" y="312">仓库 B</text>
+                  <text x="60" y="406">仓库 C</text><text x="586" y="406">仓库 C</text>
+                </g>
+                <g stroke="#151515" stroke-width="2" fill="none"><path d="M185 209H540m-14-10 14 10-14 10M185 397H540m-14-10 14 10-14 10"/></g>
+                <path d="M185 303H286M441 303H540" stroke="#d9381e" stroke-width="3" stroke-dasharray="6 7"/>
+                <g fill="#c4341c"><circle cx="185" cy="303" r="7"/><circle cx="540" cy="303" r="7"/>
+                  <text x="364" text-anchor="middle" y="312" font-size="25">未关联</text>
+                </g>
+              </svg>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="inv-panel-4" aria-labelledby="inv-tab-4">
+            <aside class="detail-green-card">
+              <div class="detail-card-head">
+                <span class="stage-chapter-num">04</span>
+                <h2>同事能自己查到什么？</h2>
+              </div>
+              <div class="detail-card-body">
+                <p>上线后，三个岗位共约 32 人日常使用。运营输入订单号，几秒钟就能查清发货仓的库存，过去在群里等回复往往要半小时。</p>
+                <p>展厅导购在平面图上点选样品，就能查看本地和外州库存。仓库同事装车时逐箱扫码，就能核对每笔订单是否装齐。</p>
+              </div>
+            </aside>
+
+            <section class="browser-shell inventory-tour" aria-label="展厅、运营与仓库功能导览" aria-roledescription="轮播">
+              <div class="tour-screen print-mount">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#inventory-print"/></svg>
+                <button type="button" data-zoom-src="assets/opt/inv-map-capture.webp" data-zoom-alt="展厅地图" data-zoom-caption="按样品位置查看本地和外州的库存。" aria-label="放大查看展厅地图">
+                  <img src="assets/opt/inv-map-capture.webp" alt="展厅地图" width="1458" height="870" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/inv-result-capture.webp" data-zoom-alt="分仓库存" data-zoom-caption="按商品查看库存合计和各仓库明细。" aria-label="放大查看分仓库存" hidden>
+                  <img src="assets/opt/inv-result-capture.webp" alt="分仓库存" width="1458" height="858" loading="lazy" decoding="async">
+                </button>
+                <button type="button" data-zoom-src="assets/opt/inv-trucks-capture.webp" data-zoom-alt="装车列表" data-zoom-caption="按仓库和车次查看装车进度。" aria-label="放大查看装车列表" hidden>
+                  <img src="assets/opt/inv-trucks-capture.webp" alt="装车列表" width="1458" height="702" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <div class="tour-bar">
+                <div class="tour-info" aria-live="polite" aria-atomic="true">
+                  <span class="tour-count mono">01 / 03</span>
+                  <strong>展厅地图</strong>
+                </div>
+                <div class="tour-controls">
+                  <button type="button" aria-label="上一张" data-tour-prev>←</button>
+                  <button type="button" aria-label="播放轮播" data-tour-play>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg>
+                  </button>
+                  <button type="button" aria-label="下一张" data-tour-next>→</button>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <div class="stage-nav grid">
+            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
+            <span class="stage-counter mono" data-step-counter>04 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
+          </div>
+        </div>
+      </section>
+      <!-- /chapters -->
+
+      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work">
         <span class="proj-num">03</span>
-        <h3><a href="talkwtf.html">TalkWTF</a></h3>
+        <h3><a href="#talkwtf-chapters">TalkWTF</a></h3>
         <div class="proj-sub"><p class="project-lead">按住说话，<br>给 AI 派任务。</p>
-          <p>我在 Mac 上用 TalkWTF 听写，也用它给不同的 AI 助手发指令。说到一半切换窗口，指令仍会发到选好的对话里。</p>
+          <p>开源 Mac 本地听写与 AI 派单工具。支持按分工把语音指令直接发给 Codex、Claude Code 等不同的 Agent。</p>
         </div>
         <div class="proj-actions">
-          <a class="read-case" href="talkwtf.html" aria-label="点击查看详情：TalkWTF">点击查看详情 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="proj-stage talk-score product-preview" data-view="rest" href="talkwtf.html" aria-label="预览 TalkWTF 首页，阅读项目详情">
-          <svg viewBox="0 0 1000 464" aria-hidden="true">
-            <g class="voice-track">
-              <text class="serif" x="0" y="139">Voice</text>
-              <text x="422" y="113">)</text>
-              <text x="486" y="113">)</text>
-              <text x="578" y="113">)</text>
-              <text x="711" y="113">)</text>
-              <text x="927" y="113">)</text>
-            </g>
-            <g class="agent-track">
-              <text class="serif" x="992" text-anchor="end" y="414">Agent</text>
-              <text x="484" y="401">(</text>
-              <text x="420" y="401">(</text>
-              <text x="329" y="401">(</text>
-              <text x="197" y="401">(</text>
-              <text x="-5" y="401">(</text>
-            </g>
-            <g class="accent">
-              <text x="329" y="251">(</text>
-              <text class="serif" x="420" y="278">to</text>
-              <text x="578" y="251">)</text>
-            </g>
-          </svg>
-          <span class="product-frame">
-            <img src="public/assets/aistudio/03_TalkWTF_____01-overview_0a37fdea.png" width="2400" height="1640" alt="TalkWTF 首页，语音输入、快捷操作与使用概览" loading="lazy" decoding="async">
-          </span>
-          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
-          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
-        </a>
       </article>
+      <!-- chapters:talkwtf -->
+      <section class="live-switcher" id="talkwtf-chapters" data-case-switcher data-snap-node data-nav-target="#work" aria-label="TalkWTF 项目经历">
+        <svg class="print-source" width="0" height="0" aria-hidden="true">
+          <defs><g id="talkwtf-print"><g font-size="164" letter-spacing="-10">
+            <text x="0" y="114">Voice</text><text x="986" y="588" text-anchor="end">Agent</text>
+          </g>
+          <g font-size="126">
+            <text x="375" y="86">)</text><text x="437" y="86">)</text><text x="532" y="86">)</text>
+            <text x="694" y="86">)</text><text x="945" y="86">)</text>
+            <text x="0" y="570">(</text><text x="226" y="570">(</text><text x="374" y="570">(</text>
+            <text x="461" y="570">(</text><text x="522" y="570">(</text>
+          </g>
+          <g fill="var(--accent)" font-size="170"><text x="0" y="370">(</text><text x="918" y="370">)</text>
+            <text x="852" y="365" font-size="105" letter-spacing="-7">to</text>
+          </g></g></defs>
+        </svg>
+        <div class="live-dir">
+          <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
+            <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="false" aria-controls="tk-panel-1"><span class="live-tab-label">本机听写</span></button>
+            <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" aria-controls="tk-panel-2"><span class="live-tab-label">录音窗口</span></button>
+            <button type="button" class="live-tab" role="tab" id="tk-tab-3" aria-selected="false" aria-controls="tk-panel-3"><span class="live-tab-label">词典纠错</span></button>
+            <button type="button" class="live-tab" role="tab" id="tk-tab-4" aria-selected="true" aria-controls="tk-panel-4"><span class="live-tab-label">语音派任务</span></button>
+          </div>
+        </div>
+
+        <div class="live-stage">
+          <article class="live-panel grid" role="tabpanel" id="tk-panel-1" aria-labelledby="tk-tab-1" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">01</span>
+              <h2>在 Mac 上直接听写。</h2>
+              <p>原来用的工具每周有听写字数上限。我不想为此订阅，就把语音识别放在本机运行。</p>
+              <p>我选了 Handy 做本地识别，让 OpenCode 把 OpenTypeless 的部分润色和词典功能接进来。只有需要云端润色时，才把文字发给自己选的模型。</p>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-engine.webp" data-zoom-alt="Mac 上可选的本地语音转写模型" aria-label="放大查看Mac 上可选的本地语音转写模型">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+                <img src="assets/opt/talk-engine.webp" srcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="Mac 上可选的本地语音转写模型" width="1400" height="994" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="tk-panel-2" aria-labelledby="tk-tab-2" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">02</span>
+              <h2>录音时，光标留在原处。</h2>
+              <p>我常用两块屏幕。如果录音小窗总在主屏幕上，写文档时就得来回看。</p>
+              <p>我给录音窗口定了两条规则。鼠标在哪块屏幕，录音小窗就出现在哪块屏幕，文字仍然输入原来的窗口。</p>
+            </div>
+            <figure class="stage-visual">
+              <div class="print-mount dual-display" role="group" aria-label="双屏示意，左屏保留输入光标，录音窗跟随鼠标出现在右屏">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+                <div class="screen-pair">
+                  <div class="typing-screen"><span>帮我改一下<br>作品集排版</span></div>
+                  <div class="recording-screen">
+                    <button type="button" data-zoom-src="assets/opt/talk-pill.webp" data-zoom-alt="TalkWTF 录音悬浮窗" aria-label="放大查看录音悬浮窗">
+                      <img loading="lazy" src="assets/opt/talk-pill.webp" alt="录音悬浮窗" width="680" height="168">
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" hidden>
+            <div class="stage-copy">
+              <span class="stage-chapter-num">03</span>
+              <h2>改一个词，词典该记住什么？</h2>
+              <p>比如把「Swift UI」改成「SwiftUI」，我希望下次听写就能写对。可在一次真机测试里，词典试着记录了 56 次，只存下 5 条，其中两条还只记了半个词。</p>
+              <p>测试时我发现，程序有时读了整个窗口，有时我还没改完它就记了。我让 AI 调整了记录方式，只看光标附近的文字，等我停下来再判断是不是纠错。调整后再试，改起词来顺手多了。</p>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-words.webp" data-zoom-alt="词典中 Swift UI 与 SwiftUI 的纠错规则" aria-label="放大查看词典中 Swift UI 与 SwiftUI 的纠错规则">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+                <img src="assets/opt/talk-words.webp" srcset="assets/opt/sm/talk-words.webp 760w, assets/opt/talk-words.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="词典中 Swift UI 与 SwiftUI 的纠错规则" width="1400" height="994" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <article class="live-panel grid" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4">
+            <div class="stage-copy">
+              <span class="stage-chapter-num">04</span>
+              <h2>用语音选助手。</h2>
+              <p>起初，我给每段对话绑定一个快捷键。按下就选定了助手，即使中途切换窗口，指令也会发到原来的对话。</p>
+              <p>对话多了，快捷键记不住。我就给每段对话取了别名，写明各自的分工。现在说「帮我改一下作品集排版」，TalkWTF 就能按分工选择助手。拿不准时，它会让我选。</p>
+              <div class="stage-link-wrap">
+                <a class="stage-ext-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">安装与源码 ↗</a>
+              </div>
+            </div>
+            <figure class="stage-visual">
+              <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-route.webp" data-zoom-alt="语音路由预览将作品集排版任务交给 Codex" aria-label="放大查看语音路由预览将作品集排版任务交给 Codex">
+                <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+                <img src="assets/opt/talk-route.webp" srcset="assets/opt/sm/talk-route.webp 760w, assets/opt/talk-route.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="语音路由预览将作品集排版任务交给 Codex" width="1400" height="994" decoding="async" loading="lazy">
+              </button>
+            </figure>
+          </article>
+
+          <div class="stage-nav grid">
+            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
+            <span class="stage-counter mono" data-step-counter>04 / 04</span>
+            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
+          </div>
+        </div>
+      </section>
+      <!-- /chapters -->
     </section>
 
     <!-- About and experience -->
     <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about" aria-label="关于">
-      <section class="thoughts" id="thoughts" aria-labelledby="thoughts-title">
-        <h2 id="thoughts-title"><span id="approach"></span>我还在想<span>。</span></h2>
-        <span lang="en" class="thought-signature">Magic I Want U</span>
-        <div class="thought-list">
-          <details>
-            <summary><span aria-hidden="true">01</span><span>为什么一件简单的事，需要这么多人参与？</span><i aria-hidden="true"></i></summary>
-            <div class="thought-body">
-              <p>远程做家具电商时，群里常有人问「今天这单能发吗？」有时，回答这个问题只差一个数字。负责发货的仓库还剩几件？</p>
-              <p>后来，我和 IT 同事把三座仓库的库存放在同一页。运营输入订单号，自己就能查。</p>
-              <p>现在遇到一件要等人回复的事，我会先想，我需要的是他的判断，还是只有他才看得到的信息？</p>
-            </div>
-          </details>
-          <details>
-            <summary><span aria-hidden="true">02</span><span>如果从一开始就有 AI，工作流程会有什么不同？</span><i aria-hidden="true"></i></summary>
-            <div class="thought-body">
-              <p>以前跟进博主合作，我把私信截图拼在一起，提醒自己下一步该找谁。做 Kuplo 的第一版时，我让 AI 帮我拟回复，却给自己留了一份老差事，读完对话再更新进度。</p>
-              <p>后来我才想到，AI 为了写这条回复，已经把对话读了一遍。为什么不让它同时记下谈妥了什么、还在等谁？</p>
-              <p>现在再看那张进度表，我会先问，哪些信息只有人知道，哪些其实已经写在对话里了？</p>
-            </div>
-          </details>
-          <details>
-            <summary><span aria-hidden="true">03</span><span>业务人员也能做工具了，IT 团队的角色会怎么变？</span><i aria-hidden="true"></i></summary>
-            <div class="thought-body">
-              <p>做库存系统时，我向技术支持核实了发货规则，把读取库存的接口文档交给 IT 同事，再一起拿实际订单核对结果。</p>
-              <p>后来做 TalkWTF，我不会写代码，也能把需求讲给 AI，在自己的 Mac 上反复试，直到用得顺手。</p>
-              <p>下次和 IT 同事合作，我想带着一个能试的版本去讨论。哪些地方可以先由我试出来，哪些决定需要他们从第一天就参与？</p>
-            </div>
-          </details>
-          <details>
-            <summary><span aria-hidden="true">04</span><span>一个人的工具，如何成为一群人的工具？</span><i aria-hidden="true"></i></summary>
-            <div class="thought-body">
-              <p>我知道博主说「周二能来」以后，还得问门店有没有空位。换一个人接手，光看最后几句私信，他能知道这一步做过没有吗？</p>
-              <p>我给 Kuplo 设计了合作剧本，让运营人员写下自己的规则。但 Kuplo 是我离职后做的，还没在真实的博主合作中用过。</p>
-              <p>我想请另一位运营接手一段模拟合作。我先不解释，只让他看剧本和档案。他知道下一步该找谁吗？他还得回来问我什么？</p>
-            </div>
-          </details>
-          <details>
-            <summary><span aria-hidden="true">05</span><span>当实现越来越容易，怎么判断什么值得做？</span><i aria-hidden="true"></i></summary>
-            <div class="thought-body">
-              <p>做 TalkWTF，起初我只想把说的话变成字。用久了才发现，给几个 AI 助手派任务时，最打断思路的往往是找窗口、翻对话。</p>
-              <p>我给常用对话绑了快捷键。后来对话多了，快捷键又记不住。于是我给每个助手写明分工，让 TalkWTF 根据任务选择助手。</p>
-              <p>对我来说，第一个检验很简单。等新鲜劲过去，下次碰到同样的事，我还会主动用它吗？</p>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <span class="experience-kicker mono">工作经历</span>
+      <h2 class="experience-kicker mono" id="approach">工作经历</h2>
       <div class="experience" id="experience">
         <article>
           <h3>跨境电商与独立站运营</h3>

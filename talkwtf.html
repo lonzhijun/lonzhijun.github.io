@@ -23,7 +23,7 @@
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=work-static" defer></script>
-  <link rel="stylesheet" href="typography.css?v=1">
+  <link rel="stylesheet" href="typography.css?v=posters-1">
 </head>
 <body class="case case-talk">
   <a class="skip" href="#main">跳到正文</a>
@@ -57,6 +57,20 @@
   <main id="main" class="wrap">
 
     <section class="live-switcher" data-case-switcher aria-label="TalkWTF 项目经历">
+      <svg class="print-source" width="0" height="0" aria-hidden="true">
+        <defs><g id="talkwtf-print"><g font-size="164" letter-spacing="-10">
+          <text x="0" y="114">Voice</text><text x="986" y="588" text-anchor="end">Agent</text>
+        </g>
+        <g font-size="126">
+          <text x="375" y="86">)</text><text x="437" y="86">)</text><text x="532" y="86">)</text>
+          <text x="694" y="86">)</text><text x="945" y="86">)</text>
+          <text x="0" y="570">(</text><text x="226" y="570">(</text><text x="374" y="570">(</text>
+          <text x="461" y="570">(</text><text x="522" y="570">(</text>
+        </g>
+        <g fill="var(--accent)" font-size="170"><text x="0" y="370">(</text><text x="918" y="370">)</text>
+          <text x="852" y="365" font-size="105" letter-spacing="-7">to</text>
+        </g></g></defs>
+      </svg>
       <div class="live-dir">
         <h2 class="live-dir-heading"><span aria-hidden="true">3.</span><span class="nw">章节目录</span></h2>
         <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
@@ -76,8 +90,9 @@
             <p>我选了 Handy 做本地识别，让 OpenCode 把 OpenTypeless 的部分润色和词典功能接进来。只有需要云端润色时，才把文字发给自己选的模型。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-engine" data-zoom-src="assets/opt/full/talk-engine.webp" data-zoom-alt="Mac 上可选的本地语音转写模型" aria-label="放大查看Mac 上可选的本地语音转写模型">
-              <img class="voice-window" src="assets/opt/talk-engine.webp" srcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="Mac 上可选的本地语音转写模型" width="1400" height="994" decoding="async" fetchpriority="high">
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-engine.webp" data-zoom-alt="Mac 上可选的本地语音转写模型" aria-label="放大查看Mac 上可选的本地语音转写模型">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+              <img src="assets/opt/talk-engine.webp" srcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="Mac 上可选的本地语音转写模型" width="1400" height="994" decoding="async" fetchpriority="high">
             </button>
           </figure>
         </article>
@@ -90,10 +105,17 @@
             <p>我给录音窗口定了两条规则。鼠标在哪块屏幕，录音小窗就出现在哪块屏幕，文字仍然输入原来的窗口。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-native" data-zoom-src="assets/opt/full/talk-native.webp" data-zoom-alt="TalkWTF 原生设置窗口和快捷键" aria-label="放大查看TalkWTF 原生设置窗口和快捷键">
-              <img class="voice-window" src="assets/opt/talk-native.webp" srcset="assets/opt/sm/talk-native.webp 760w, assets/opt/talk-native.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="TalkWTF 原生设置窗口和快捷键" width="1400" height="994" decoding="async" loading="lazy">
-              <img class="voice-pill" src="assets/opt/talk-pill.webp" alt="录音悬浮窗" width="680" height="168">
-            </button>
+            <div class="print-mount dual-display" role="group" aria-label="双屏示意，左屏保留输入光标，录音窗跟随鼠标出现在右屏">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+              <div class="screen-pair">
+                <div class="typing-screen"><span>帮我改一下<br>作品集排版</span></div>
+                <div class="recording-screen">
+                  <button type="button" data-zoom-src="assets/opt/talk-pill.webp" data-zoom-alt="TalkWTF 录音悬浮窗" aria-label="放大查看录音悬浮窗">
+                    <img loading="lazy" src="assets/opt/talk-pill.webp" alt="录音悬浮窗" width="680" height="168">
+                  </button>
+                </div>
+              </div>
+            </div>
           </figure>
         </article>
 
@@ -102,11 +124,12 @@
             <span class="stage-chapter-num">03</span>
             <h2>改一个词，词典该记住什么？</h2>
             <p>比如把「Swift UI」改成「SwiftUI」，我希望下次听写就能写对。可在一次真机测试里，词典试着记录了 56 次，只存下 5 条，其中两条还只记了半个词。</p>
-            <p>测试时我发现，程序有时读了整个窗口，有时我还没改完它就记了。我让 AI 调整了记录方式，只看光标附近的文字，等我停下来再判断是不是纠错。</p>
+            <p>测试时我发现，程序有时读了整个窗口，有时我还没改完它就记了。我让 AI 调整了记录方式，只看光标附近的文字，等我停下来再判断是不是纠错。调整后再试，改起词来顺手多了。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-words" data-zoom-src="assets/opt/full/talk-words.webp" data-zoom-alt="词典中 Swift UI 与 SwiftUI 的纠错规则" aria-label="放大查看词典中 Swift UI 与 SwiftUI 的纠错规则">
-              <img class="voice-window" src="assets/opt/talk-words.webp" srcset="assets/opt/sm/talk-words.webp 760w, assets/opt/talk-words.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="词典中 Swift UI 与 SwiftUI 的纠错规则" width="1400" height="994" decoding="async" loading="lazy">
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-words.webp" data-zoom-alt="词典中 Swift UI 与 SwiftUI 的纠错规则" aria-label="放大查看词典中 Swift UI 与 SwiftUI 的纠错规则">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+              <img src="assets/opt/talk-words.webp" srcset="assets/opt/sm/talk-words.webp 760w, assets/opt/talk-words.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="词典中 Swift UI 与 SwiftUI 的纠错规则" width="1400" height="994" decoding="async" loading="lazy">
             </button>
           </figure>
         </article>
@@ -122,8 +145,9 @@
             </div>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-route" data-zoom-src="assets/opt/full/talk-route.webp" data-zoom-alt="语音路由预览将作品集排版任务交给 Codex" aria-label="放大查看语音路由预览将作品集排版任务交给 Codex">
-              <img class="voice-window" src="assets/opt/talk-route.webp" srcset="assets/opt/sm/talk-route.webp 760w, assets/opt/talk-route.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="语音路由预览将作品集排版任务交给 Codex" width="1400" height="994" decoding="async" loading="lazy">
+            <button type="button" class="print-mount" data-zoom-src="assets/opt/full/talk-route.webp" data-zoom-alt="语音路由预览将作品集排版任务交给 Codex" aria-label="放大查看语音路由预览将作品集排版任务交给 Codex">
+              <svg class="print-layer" viewBox="0 0 1000 650" aria-hidden="true"><use href="#talkwtf-print"/></svg>
+              <img src="assets/opt/talk-route.webp" srcset="assets/opt/sm/talk-route.webp 760w, assets/opt/talk-route.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="语音路由预览将作品集排版任务交给 Codex" width="1400" height="994" decoding="async" loading="lazy">
             </button>
           </figure>
         </article>
