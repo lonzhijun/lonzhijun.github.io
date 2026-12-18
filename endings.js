@@ -199,7 +199,8 @@
           const alpha = pixels[offset+3];
           if (alpha<40) continue;
           const r=Math.random();
-          points.push({x,y,red:magic && pixels[offset+1]<128,dx:(Math.random()-.5)*width,dy:(Math.random()-.5)*height*2,
+          points.push({x,y,red:magic && pixels[offset+1]<128,
+            dx:single ? 0 : (Math.random()-.5)*width,dy:single ? 0 : (Math.random()-.5)*height*2,
             vx:0,vy:0,r,char:glyphs[Math.floor(Math.random()*glyphs.length)]});
         }
       }
@@ -212,12 +213,12 @@
     function draw(now) {
       if (!points) return;
       if (visible) start ??= now;
-      const elapsed=reduce.matches ? 2500 : now - (start ?? now);
+      const elapsed=single || reduce.matches ? 2500 : now - (start ?? now);
       const radius=Math.min(110,width*.13);
       let moving = elapsed<1800;
       ctx.clearRect(0,0,width,height);
       for(const p of points) {
-        const drift = Math.max(0,1-Math.max(0,elapsed-440*p.r-250*p.x/width)/1040)**3;
+        const drift = elapsed >= 1800 ? 0 : Math.max(0,1-Math.max(0,elapsed-440*p.r-250*p.x/width)/1040)**3;
         const dx=mouse?p.x-mouse.x:0,dy=mouse?p.y-mouse.y:0;
         const dist=Math.hypot(dx,dy);
         const force=mouse && !reduce.matches ? Math.max(0,1-dist/radius)**2 : 0;

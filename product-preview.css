@@ -27,73 +27,135 @@
   --start:72ms;
   --duration:500ms;
 }
-/* Translate each glyph group without overwriting the SVG barcode's transform. */
-.product-preview:is(.inventory-stamp,.talk-score) {
-  position:relative;container-type:inline-size;
-  clip-path:inset(0 0 0 -1%);
-  --interval:42ms;
-}
-.product-preview.talk-score {--interval:19ms}
-.product-preview svg > g:not(.barcode) > text, .product-preview svg > .barcode {
-  --start:calc(var(--beat) * var(--interval));
-  --duration:420ms;
-  --travel:-24cqw;
-}
-.product-preview svg .display text {--travel:-41cqw}
-.product-preview svg .echo text:nth-child(even) {--duration:345ms;--travel:-16cqw}
-.product-preview svg .barcode {--duration:490ms;--travel:-31cqw}
-.product-preview :is(#overprint .entry,#overprint q span,svg > g:not(.barcode) > text,svg > .barcode) {
-  transition:translate .56s var(--ease-out),opacity .36s ease-out;
+/* 01 — the inbox clears to the left while the red block carries the product in. */
+.product-preview :is(#overprint .entry,#overprint q span) {
+  transition:translate .5s var(--ease-out),opacity .32s ease-out;
   transition-delay:calc(286ms - var(--start));
 }
-.product-preview[data-view="full"] :is(#overprint .entry,#overprint q span,svg > g:not(.barcode) > text,svg > .barcode) {
+.product-preview[data-view="full"] :is(#overprint .entry,#overprint q span) {
   translate:var(--travel) 0;
   opacity:0;
   transition:translate var(--duration) cubic-bezier(.43,0,.35,1),opacity var(--duration) ease-in;
   transition-delay:var(--start);
 }
-.product-preview .product-frame {
-  position:absolute;inset:0 -2px 0 0;padding-right:2px;display:flex;justify-content:flex-end;align-items:center;
-  background:var(--paper);
+.kuplo-cover {
+  --mount:#d9381e;
+  --caption:#fff;
+}
+.kuplo-cover .product-frame {
   transform:translateX(101%);
-  mask-image:linear-gradient(90deg,transparent,#000 12%);
-  mask-size:200% 100%;mask-position:left;
-  transition:transform .84s var(--ease-out),mask-position .42s ease-in;
+  transition:transform .54s var(--ease-out);
+}
+.kuplo-cover[data-view="full"] .product-frame {
+  transform:translateX(0);
+  transition:transform .76s cubic-bezier(.54,0,.18,1);
+}
+
+.product-preview:is(.inventory-stamp,.talk-score) {
+  position:relative;container-type:inline-size;
+  clip-path:inset(0 0 0 -1%);
+}
+
+/* 02 — warehouse names and quantities roll up in pairs, then the report scans down. */
+.inventory-stamp {
+  --mount:#dce3e8;
+  --caption:#19242d;
+}
+.inventory-stamp svg g:not(.barcode) text:nth-child(1) {--row:0}
+.inventory-stamp svg g:not(.barcode) text:nth-child(2) {--row:1}
+.inventory-stamp svg g:not(.barcode) text:nth-child(3) {--row:2}
+.inventory-stamp svg .barcode {--row:3}
+.inventory-stamp svg :is(g:not(.barcode) > text,.barcode) {
+  transition:translate .42s var(--ease-out),opacity .28s;
+  transition-delay:calc(320ms - var(--row) * 60ms);
+}
+.inventory-stamp[data-view="full"] svg :is(g:not(.barcode) > text,.barcode) {
+  translate:0 -9cqw;opacity:0;
+  transition-delay:calc(var(--row) * 80ms);
+}
+.inventory-stamp .product-frame {
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .44s var(--ease-out);
+}
+.inventory-stamp[data-view="full"] .product-frame {
+  clip-path:inset(0);
+  transition:clip-path .58s cubic-bezier(.65,0,.16,1) .1s;
+}
+
+/* 03 — each line folds horizontally into its outermost parenthesis.
+   Both rows are ordered from the word out, so each pair fires together. */
+.talk-score {--mount:#242426;--caption:white}
+.talk-score svg {font-size:127px}
+.talk-score .serif {font-size:182px}
+.talk-score .voice-track {--anchor:95% 15%}
+.talk-score .agent-track {--anchor:1.5% 77%}
+.talk-score svg text {
+  transform-box:view-box;
+  transform-origin:var(--anchor,47% 45%);
+  transition:transform .4s var(--ease-out),opacity .23s ease-out;
+  transition-delay:calc(295ms - var(--lag,0ms) * .65);
+}
+.talk-score svg text:nth-child(1) {--lag:0ms}
+.talk-score svg text:nth-child(2) {--lag:18ms}
+.talk-score svg text:nth-child(3) {--lag:42ms}
+.talk-score svg text:nth-child(4) {--lag:80ms}
+.talk-score svg text:nth-child(5) {--lag:150ms}
+.talk-score svg text:nth-child(6) {--lag:260ms}
+.talk-score[data-view="full"] svg text {
+  transform:scale(.035,.72);
+  opacity:0;
+  transition:transform calc(510ms - var(--lag)) cubic-bezier(.42,0,.75,.75) var(--lag),
+             opacity 145ms ease-in calc(275ms + var(--lag) * .34);
+}
+.talk-score[data-view="full"] svg .accent text {
+  transform:scale(.08,.8);
+  transition:transform .21s ease-in .37s,opacity .15s ease-in .43s;
+}
+.talk-score .product-frame {
+  clip-path:inset(50% 50% round 50%);
+  transition:clip-path .38s ease-in;
+}
+.talk-score[data-view="full"] .product-frame {
+  clip-path:inset(0 0 round 0);
+  transition:clip-path .46s cubic-bezier(.18,.76,.24,1) .5s;
+}
+
+/* The frame is the transition boundary. The image keeps its own aspect ratio. */
+.product-preview .product-frame {
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:3.4cqw 7cqw 3.4cqw 4cqw;
+  background:var(--mount);
+  overflow:hidden;
 }
 .product-preview .product-frame img {
-  position:static;display:block;width:auto;height:100%;max-width:100%;object-fit:contain;
-  border-radius:0;outline:0;box-shadow:none;filter:none;
-}
-.inventory-stamp .product-frame img {max-width:92%}
-.product-preview[data-view="full"] .product-frame {
-  transform:translateX(0);mask-position:right;
-  /* Give the rows time to separate before the screenshot covers them. */
-  transition:transform .84s cubic-bezier(.54,0,.2,1),mask-position .42s ease-in .34s;
+  position:static;display:block;width:auto;height:auto;max-height:100%;max-width:100%;
+  border-radius:clamp(5px,1.25cqw,16px);
+  outline:1px solid #0001;outline-offset:-1px;
+  box-shadow:0 .4cqw 1cqw #0001,0 1.6cqw 3.4cqw -1cqw #0004;
 }
 .product-preview .product-hint {
-  position:absolute;left:0;bottom:0;writing-mode:vertical-rl;
-  font:500 clamp(15px,2.35cqw,24px)/1.2 var(--sans);letter-spacing:.07em;
-  color:var(--ink);opacity:0;transition:opacity .15s;
+  position:absolute;right:1.8cqw;bottom:3.4cqw;writing-mode:vertical-rl;
+  font:500 clamp(14px,2cqw,20px)/1.2 var(--sans);letter-spacing:.06em;
+  color:var(--caption);opacity:0;transition:opacity .12s;pointer-events:none;
 }
-.product-hint i {font:inherit;color:var(--accent);writing-mode:horizontal-tb;margin-top:.4em}
-.product-preview[data-view="full"][data-ready] .product-hint {opacity:1;transition-duration:.28s}
+.product-hint i {font:inherit;writing-mode:horizontal-tb;margin-top:.4em}
+.product-preview[data-view="full"][data-ready] .product-hint {opacity:1;transition-duration:.22s}
 .touch-hint {display:none}
-/* The voice window is taller than the score. Use the space before the next section. */
-@media(min-width:961px){
-  .product-preview.talk-score {clip-path:inset(-14px 0 -92px -1%)}
-  .talk-score .product-frame {top:-14px;bottom:-92px}
-  .talk-score .product-frame img {max-width:88%}
+/* Let the taller TalkWTF window use the whitespace below the score. */
+@media(min-width:961px) {
+  .product-preview.talk-score {clip-path:inset(-1cqw 0 -72px -1%)}
+  .talk-score .product-frame {bottom:-64px}
+  .talk-score .product-hint {bottom:calc(3.4cqw - 64px)}
 }
 @media(max-width:960px){
-  .product-preview.talk-score {aspect-ratio:1.55}
-  .talk-score .product-frame {justify-content:center}
-
-  .inventory-stamp .product-frame img {max-width:100%}
+  .product-preview .product-frame {padding:3cqw 4cqw max(28px,6cqw)}
   .product-preview .product-hint {
-    writing-mode:horizontal-tb;background:var(--ink);color:var(--paper);
-    left:auto;right:0;padding:6px 10px;font-size:14px;letter-spacing:0;
+    writing-mode:horizontal-tb;right:4cqw;bottom:max(5px,1.5cqw);font-size:14px;letter-spacing:0;
   }
-  .product-hint i {margin:0;color:inherit}
+  .talk-score.product-preview {clip-path:inset(0 0 -26px -1%)}
+  .talk-score .product-frame {bottom:-20px}
+  .talk-score .product-hint {bottom:calc(max(5px,1.5cqw) - 20px)}
+  .product-hint i {margin:0}
 }
 @media(hover:none){
   .product-preview[data-view="rest"] .touch-hint {
@@ -103,4 +165,47 @@
 }
 @media(prefers-reduced-motion:reduce){
   .product-preview * {transition:none!important}
+}
+
+/* A and C keep the type intact. The anchor itself opens the case on the first tap. */
+[data-work-study] .product-preview :is(.product-frame,.product-hint) {display:none}
+[data-work-study] .proj h3 a {transition:none}
+[data-work-study] .product-preview:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}
+[data-work-study] .product-preview:focus-visible .touch-hint {
+  display:block;position:absolute;bottom:0;right:0;
+  padding:5px 8px;background:var(--paper);color:var(--accent-ink);
+  font:500 14px/1.3 var(--sans);
+}
+[data-work-study] .proj .has-cursor,
+[data-work-study] .proj .has-cursor * {cursor:none}
+.project-cursor {
+  position:fixed;top:0;left:0;z-index:78;
+  pointer-events:none;user-select:none;
+  width:94px;height:94px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:#d9381e;color:#fff;box-shadow:0 0 0 1.5px var(--paper);
+  font:500 14px/1.3 var(--sans);letter-spacing:.04em;
+  opacity:0;transform:translate(-50%,-50%) scale(.58);
+  transition:opacity .1s,transform .14s ease-in;
+}
+.project-cursor svg {width:24px;height:24px}
+.project-cursor.is-visible {
+  opacity:1;transform:translate(-50%,-50%) scale(1);
+  transition:translate 70ms ease-out,opacity .1s,transform .2s var(--ease-out);
+}
+@media(prefers-reduced-motion:reduce) {
+  .project-cursor {display:none}
+}
+
+/* Keep a single detail prompt on the same baseline as the project links. */
+[data-work-study="a"] .work .product-preview .touch-hint {display:none}
+[data-work-study="a"] .proj-actions a {line-height:44px}
+[data-work-study="a"] .proj-actions .read-case {text-decoration-thickness:1px}
+[data-work-study="a"] .proj-actions .read-case span {text-decoration:none;display:inline-block}
+@media(max-width:370px) {
+  [data-work-study="a"] .work .proj.grid>.proj-actions {column-gap:12px}
+  [data-work-study="a"] .proj-actions a {font-size:15px}
 }

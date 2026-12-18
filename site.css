@@ -20,6 +20,8 @@
   --surface-dark:#111113;
   --closing-bg:#111113;
   --case-hero-bg:#111113;
+  --case-hero-mark:url("assets/longzhijun-white.svg");
+  --case-accent:#ff7056;
   --about-focus-bg:#111113;
   --about-focus-ink:#ffffff;
   --about-focus-border:transparent;
@@ -58,7 +60,9 @@
     --accent-ink:#ff7259;
     --surface-dark:#151518;
     --closing-bg:#151518;
-    --case-hero-bg:#151518;
+    --case-hero-bg:#f4f4f5;
+    --case-hero-mark:url("assets/longzhijun-black.svg");
+    --case-accent:#b52b14;
     --about-focus-bg:#18181b;
     --about-focus-ink:#f4f4f5;
     --about-focus-border:rgba(255,255,255,.11);
@@ -89,7 +93,9 @@ html[data-theme="dark"]{
   --accent-ink:#ff7259;
   --surface-dark:#151518;
   --closing-bg:#151518;
-  --case-hero-bg:#151518;
+  --case-hero-bg:#f4f4f5;
+  --case-hero-mark:url("assets/longzhijun-black.svg");
+  --case-accent:#b52b14;
   --about-focus-bg:#18181b;
   --about-focus-ink:#f4f4f5;
   --about-focus-border:rgba(255,255,255,.11);
@@ -168,7 +174,7 @@ html[data-theme="dark"] .home-bar.is-on-paper .bar-id::before{background-image:u
 .home-bar .bar-nav a.active-nav::after{transform:scaleX(1);transform-origin:left}
 .bar-right{grid-column:10/13;justify-self:end;display:inline-flex;align-items:center;gap:clamp(14px,1.5vw,22px)}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:6px 2px;font:500 12px/1 var(--sans);letter-spacing:.08em;white-space:nowrap;color:currentColor;opacity:.82;transition:color .2s var(--ease),opacity .2s var(--ease)}
-.theme-toggle svg{width:14px;height:14px;flex:0 0 auto;display:block}
+.theme-toggle svg{width:19px;height:19px;flex:0 0 auto;display:block}
 .theme-toggle .icon-sun{display:none}
 .theme-toggle .icon-moon{display:block}
 html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -417,8 +423,9 @@ html[data-theme="dark"] .proj-stage:hover img,html[data-theme="dark"] .stage-pla
 /* ==========================================================================
    CASE PAGES — Swiss syncopated hero + alternating odd/even chapter spreads
    ========================================================================== */
-.case-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--case-hero-bg);color:#fff}
-.case-hero .bar{height:76px;padding-inline:var(--gutter);color:rgba(255,255,255,.92);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
+.case-hero{--accent:var(--case-accent);position:relative;isolation:isolate;overflow:hidden;background:var(--case-hero-bg);color:var(--paper)}
+.case-hero .bar-id::before{background-image:var(--case-hero-mark)}
+.case-hero .bar{height:76px;padding-inline:var(--gutter);color:inherit;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
 .case-hero .bar-id{grid-column:1/5;justify-self:start;transition:color .22s var(--ease)}
 .case-hero .bar-id:hover,.case-hero .bar-id:focus-visible{color:var(--accent)}
 .case-hero .bar-nav{grid-column:5/11;justify-self:start;gap:clamp(22px,2.8vw,44px);font:500 15px/1 var(--serif);letter-spacing:.16em}
@@ -426,18 +433,18 @@ html[data-theme="dark"] .proj-stage:hover img,html[data-theme="dark"] .stage-pla
 .case-hero .bar-nav a:hover,.case-hero .bar-nav a:focus-visible{color:var(--accent)}
 .case-hero .bar-cta:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .case-hero .theme-toggle{grid-column:11/13;justify-self:end}
-.case-field{position:absolute;inset:0;z-index:-1;color:#fff}
+.case-field{position:absolute;inset:0;z-index:-1;color:inherit}
 .case-field .project-ascii{opacity:.42}
 
 /* Hero split flipped vs standard: giant title on Col 1–8, metadata/links on Col 9–12 */
 .case-hero-inner{padding-top:clamp(28px,3.8svh,56px);padding-bottom:clamp(42px,5.2svh,72px);row-gap:20px;align-items:end}
 .case-hero-main{grid-column:1/9;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .case-hero h1{font:500 clamp(34px,4.6vw,72px)/1.08 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-.case-lede{max-width:30em;font:500 clamp(15px,1.2vw,18px)/1.72 var(--sans);color:rgba(255,255,255,.86);text-wrap:pretty}
+.case-lede{max-width:30em;font:500 clamp(15px,1.2vw,18px)/1.72 var(--sans);color:color-mix(in srgb,currentColor 86%,transparent);text-wrap:pretty}
 .case-meta{grid-column:9/13;grid-row:1;align-self:end;display:grid;gap:10px}
 .case-index{font:400 clamp(26px,2.4vw,38px)/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
 .case-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:4px}
-.case-hero-links .text-link{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.92)}
+.case-hero-links .text-link{font-size:14.5px;font-weight:500;color:inherit}
 .case-hero-links .text-link:hover,.case-hero-links .text-link:focus-visible{color:var(--accent)}
 
 /* Chapter index: the heading and each tab reserve the same marker gutter. */
@@ -610,7 +617,7 @@ code{font:400 .88em var(--code);padding:1px 5px;border-radius:0;background:var(-
   .bar-id{width:clamp(66px,20vw,92px)}
   .home-bar .bar-nav,.case-hero .bar-nav{gap:clamp(10px,3vw,18px);font-size:13.5px;letter-spacing:.08em}
   .theme-toggle{min-width:44px;min-height:44px;padding:6px}
-  .theme-toggle svg{width:16px;height:16px}
+  .theme-toggle svg{width:18px;height:18px}
   .theme-toggle-label{display:none}
 
   .hero{padding:28px 6.5vw 32px}
@@ -938,7 +945,7 @@ code{font:400 .88em var(--code);padding:1px 5px;border-radius:0;background:var(-
   width:85%;height:auto;outline:0;
   box-shadow:1cqw 2.2cqw 4cqw -1.2cqw #382a1c40,0 .3cqw 1.1cqw #39291916;
 }
-.inventory-note {margin-top:1em;color:#ffffffba;font:400 14px/1.6 var(--sans)}
+.inventory-note {margin-top:1em;color:color-mix(in srgb,currentColor 74%,transparent);font:400 14px/1.6 var(--sans)}
 .proj-stage.inventory-capture {background:#163ad0;overflow:hidden}
 .stock-barcode {position:absolute;inset:0;width:100%;height:100%}
 .proj-stage.inventory-capture img {box-shadow:0 1.3cqw 4cqw #00165966}

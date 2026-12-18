@@ -1,3 +1,16 @@
+// Keep the interaction study across a project visit and its return link.
+const workStudy = new URLSearchParams(location.search).get("work");
+if (workStudy === "c" || workStudy === "motion") {
+  if (workStudy === "motion") delete document.documentElement.dataset.workStudy;
+  else document.documentElement.dataset.workStudy = workStudy;
+  for (const link of document.querySelectorAll(".proj h3 a, .read-case, .product-preview, .case-hero .bar a, .case-next-link")) {
+    const target = new URL(link.href);
+    if (target.origin !== location.origin) continue;
+    target.searchParams.set("work", workStudy);
+    link.href = target.href;
+  }
+}
+
 // Theme controller: follows OS/browser prefers-color-scheme by default,
 // allows instant Light/Dark manual override, and re-syncs with OS when toggled back to match.
 (() => {
@@ -31,12 +44,12 @@
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     if (themeMeta) {
-      themeMeta.setAttribute("content", isDark ? "#0e0e10" : "#111113");
+      const darkBar = document.body.classList.contains("case") ? "#f4f4f5" : "#0e0e10";
+      themeMeta.setAttribute("content", isDark ? darkBar : "#111113");
     }
     for (const btn of toggles) {
       btn.setAttribute("aria-pressed", String(isDark));
       btn.setAttribute("aria-label", isDark ? "切换为浅色模式" : "切换为深色模式");
-      btn.title = isDark ? "切换为浅色模式" : "切换为深色模式";
       const label = btn.querySelector("[data-theme-label]");
       if (label) label.textContent = isDark ? "浅色" : "深色";
     }
@@ -78,7 +91,7 @@ function showResumeNotice() {
   box.className = "resume-notice";
   box.setAttribute("role", "status");
   box.innerHTML =
-    '<div>简历 PDF 尚未上传到站点目录。如需完整简历，请直接发邮件至 <a href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a>。</div>' +
+    '<div>如需简历，请发邮件至 <a href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a>。</div>' +
     '<button type="button" aria-label="关闭提示">×</button>';
   box.querySelector("button").addEventListener("click", () => box.remove());
   document.body.append(box);
@@ -87,12 +100,12 @@ function showResumeNotice() {
 
 for (const link of document.querySelectorAll("[data-resume-link]")) {
   link.addEventListener("click", async (event) => {
-    const href = link.getAttribute("href");
+    const href = link.dataset.resumeLink;
     if (!href) return;
     event.preventDefault();
     try {
-      const res = await fetch(href, { method: "HEAD" });
-      if (res.ok) {
+      const res = await fetch(href, { method: "HEAD", cache: "no-store" });
+      if (res.ok && !res.headers.get("content-type")?.includes("text/html")) {
         window.location.href = href;
         return;
       }
@@ -129,18 +142,20 @@ if ("IntersectionObserver" in window && !document.querySelector("[data-snap-node
 
 // One-click email copy inside Contact section
 for (const btn of document.querySelectorAll("[data-copy-email]")) {
+  const label = btn.querySelector("[data-copy-label]") || btn;
+  const original = label.textContent;
+  let resetTimer;
   btn.addEventListener("click", async () => {
     const email = btn.getAttribute("data-copy-email");
     if (!email) return;
-    const label = btn.querySelector("[data-copy-label]") || btn;
-    const original = label.textContent;
     try {
       await navigator.clipboard.writeText(email);
-      label.textContent = "已复制邮箱 ✓";
+      label.textContent = "复制成功";
     } catch {
-      label.textContent = email;
+      label.textContent = "复制失败";
     }
-    window.setTimeout(() => {
+    clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
       label.textContent = original;
     }, 2200);
   });
@@ -556,7 +571,7 @@ const workCards = [...document.querySelectorAll(".proj[data-prefetch-lead]")];
 if (workCards.length) {
   const belowFoldImgs = [...document.querySelectorAll('.proj img[loading="lazy"]')]
     .map((el) => el.getAttribute("src"));
-  warmImageCache(belowFoldImgs);
+  if (!document.documentElement.dataset.workStudy) warmImageCache(belowFoldImgs);
   for (const card of workCards) {
     const leadUrl = card.getAttribute("data-prefetch-lead");
     const warmLead = () => warmSingleImage(leadUrl);

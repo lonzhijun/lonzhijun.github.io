@@ -51,7 +51,7 @@ const spreads = Array.from(document.querySelectorAll('.proj, .about, .closing'),
     '.proj-num, h3, .proj-sub, .proj-actions a, ' +
     '.verse, .about-kicker, .about p, ' +
     '.experience-kicker, .experience-links a, .contact-lede, ' +
-    '.channel-main, .channel-btn, .footer-github, .back-top-btn'
+    'a.channel-main, .footer-github, .back-top-btn'
   ), markBaseline);
   return {section,items};
 });

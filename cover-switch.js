@@ -16,7 +16,6 @@ picker.addEventListener('click', event => {
   const change = () => {
     root.dataset.cover = choice;
     updatePicker();
-    try { localStorage.setItem('portfolio-cover', choice); } catch {}
     const url = new URL(location.href);
     url.searchParams.set('cover', choice);
     history.replaceState(history.state, '', url);

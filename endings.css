@@ -11,11 +11,16 @@
 #contact .channel-email {display:contents}
 #contact .channel-email a {grid-area:1/7/2/-1}
 #contact .channel-main {margin:0;font-size:min(4.1vw,62px);letter-spacing:-.042em}
-#contact .channel-btn {display:block;grid-area:2/7/3/9;justify-self:start;font-size:15px;color:#fff}
-#contact .channel-btn:hover {color:#ff765e}
-#contact .channel-btn::after {content:' ↗';color:var(--fire)}
-#contact .channel-wechat {grid-area:2/9/3/-1;margin:0}
-#contact .channel-wechat button {font:500 15px/32px var(--sans);letter-spacing:0}
+#contact .contact-actions {
+  grid-area:2/7/3/-1;
+  display:flex;align-items:center;gap:clamp(24px,4vw,64px);
+}
+#contact .contact-actions > * {
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;
+  font:500 15px/32px var(--sans);color:inherit;white-space:nowrap;
+}
+#contact .channel-icon {width:19px;height:19px;flex:none;color:var(--fire)}
+#contact .channel-wechat .channel-icon {width:22px;height:22px}
 #contact .footer {align-items:center;row-gap:0}
 #contact .footer-bottom {grid-column:10/-1;align-self:center;margin:0}
 #contact .footer-github,#contact .back-top-btn {font:500 16px/40px var(--sans);width:fit-content}
@@ -42,9 +47,8 @@
 [data-ending=b] #contact :is(a,button) {pointer-events:auto}
 [data-ending=b] #contact .contact-title {font-size:min(6.7vw,98px)}
 [data-ending=b] #contact .contact-side {grid-column:1/6}
-[data-ending=b] #contact .channel-btn {grid-area:4/1/5/3}
+[data-ending=b] #contact .contact-actions {grid-area:4/1/5/7}
 [data-ending=b] #contact .channel-email a {grid-area:3/1/4/7;margin-top:4vh}
-[data-ending=b] #contact .channel-wechat {grid-area:4/3/5/6}
 [data-ending=b] #contact .footer {position:relative;z-index:2}
 [data-ending=c] .end-art {
   font:400 min(19vw,23svh,270px)/.72 var(--serif);
@@ -68,14 +72,13 @@
 [data-ending=c] .end-art a:is(:hover,:focus-visible) span {opacity:1}
 @media(max-width:800px) {
   #contact {padding-block:86px 16px;gap:30px}
-  [data-ending] #contact .contact {display:grid;grid-template-columns:repeat(3,1fr);gap:12px 0;align-items:baseline;margin:0}
+  [data-ending] #contact .contact {display:grid;grid-template-columns:max-content 1fr max-content;gap:12px 0;align-items:baseline;margin:0}
   [data-ending] #contact .contact-title {grid-area:1/1/2/-1;font-size:clamp(38px,10vw,62px)}
   [data-ending] #contact .contact-lede {font-size:14px;max-width:24em}
   [data-ending] #contact .contact-side {grid-area:2/1/3/-1}
   [data-ending] #contact .channel-email a {grid-area:3/1/4/-1;margin-top:14px}
-  [data-ending] #contact .channel-btn {grid-area:4/1/5/2}
+  [data-ending] #contact .contact-actions {grid-area:4/1/5/-1}
   #contact .channel-main {font-size:min(8.6vw,52px)}
-  [data-ending] #contact .channel-wechat {grid-area:4/2/5/-1;margin:0}
   #contact .footer {display:flex;justify-content:space-between}
   #contact .footer-github,#contact .back-top-btn {font-size:14px}
   [data-ending=b] #contact .end-art {
@@ -123,7 +126,6 @@ html[data-ending=f] {
   box-shadow:none;
 }
 [data-ending=f] #contact .contact-lede {color:var(--muted)}
-[data-ending=f] #contact .channel-btn {color:inherit}
 [data-ending=f] #contact :is(a,button):is(:focus-visible,:hover) {color:var(--accent)}
 [data-ending=f] #contact .end-art {
   width:100%;
