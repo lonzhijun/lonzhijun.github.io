@@ -24,7 +24,7 @@ for project, page, default in [
         block = re.sub(f'id="{tab}" aria-selected="(true|false)"', f'id="{tab}" aria-selected="{selected}"', block)
         key = f'id="{panel}" aria-labelledby="{tab}"'
         block = re.sub(key + '( hidden)?>', key + ('>' if i == default else ' hidden>'), block)
-    block = block.replace('data-step-counter>01 /', f'data-step-counter>{default:02} /')
+    block = re.sub(r'\n\n +<div class="stage-nav grid">.*?</div>', '', block, flags=re.S)
     marker = f'<!-- chapters:{project} -->'
     start = html.index(marker) + len(marker)
     end = html.index('<!-- /chapters -->', start)

@@ -5,38 +5,52 @@
   line-height:1.62;
   text-wrap:pretty;
 }
-.home .about {min-height:auto}
-.home .experience-kicker,.home .experience {grid-row:1}
-@media(max-width:720px) {
-  .home .about {row-gap:24px}
-  .home .experience {grid-row:2;margin-top:0}
+/* Work history: a stepped heading and two offset columns. */
+.home .about {
+  min-height:auto;
+  padding-block:clamp(96px,10vw,176px) clamp(48px,6vw,100px);
+  row-gap:clamp(32px,4vw,64px);
 }
-.experience h3 {font-size:clamp(23px,2.05vw,32px);margin-bottom:10px}
-.experience-links {margin-top:12px;align-content:start}
-.experience-links strong {font-size:clamp(22px,1.85vw,29px);letter-spacing:-.025em}
+.home .experience-kicker {
+  grid-area:1/1/2/5;
+  align-self:start;
+  display:grid;
+  grid-template-columns:subgrid;
+  font:500 min(7.15vw,118px)/1.08 var(--serif);
+  letter-spacing:-.06em;
+  margin-left:-.05em;
+}
+.experience-kicker .baseline-probe {position:absolute}
+.experience-kicker span:first-of-type {grid-area:1/1/2/-1}
+.experience-kicker span:last-child {grid-area:2/2/3/-1;color:var(--accent)}
+.home .experience {
+  grid-area:1/5/2/-1;
+  grid-template-rows:auto;
+  align-items:start;
+}
+.home .experience article {display:block;grid-row:1;grid-column:span 4}
+.home .experience article:last-child {margin-top:min(7.72vw,127px)}
+.experience h3 {font-size:clamp(23px,2vw,32px);line-height:1.35;margin-bottom:14px;text-wrap:balance}
+.experience-links {margin-top:16px;width:100%;align-content:start}
+.experience-links strong {font-size:clamp(20px,1.75vw,28px);letter-spacing:-.025em}
+.experience-links a {min-height:44px;flex-wrap:wrap}
 .experience-links a span {white-space:nowrap}
-@media(min-width:961px) {
-  .experience-links {width:min(100%,max(318px,80%))}
-}
 @media(max-width:960px) {
-  .work .proj.grid {padding-top:clamp(80px,10svh,104px);row-gap:clamp(18px,3vw,24px)}
-  .work .proj.grid>.proj-sub {max-width:31em}
-  .product-preview.talk-score {aspect-ratio:1.91}
-  .about {row-gap:36px}
-  .experience-links strong {font-size:clamp(20px,5.6vw,26px)}
-  .experience-links a {align-items:baseline;min-height:44px}
+  .home .experience-kicker {grid-column:1/-1;display:block;font-size:10vw}
+  .home .experience {grid-area:2/1/3/-1;margin-top:0}
+  .home .experience article {grid-column:span 6}
+  .home .experience article:last-child {margin-top:3rem}
+  .experience-links {margin-top:10px}
+  .experience-links strong {font-size:clamp(20px,5.6vw,25px)}
 }
 @media(max-width:720px) {
-  .experience {margin-top:-16px}
-  .experience h3 {font-size:clamp(20px,5.6vw,26px)}
-  .experience-links a {flex-wrap:wrap}
+  .home .about {padding-block:80px 36px}
+  .home .experience-kicker {font-size:14vw}
+  .home .experience article:first-child {grid-area:1/1/2/12}
+  .home .experience article:last-child {grid-area:2/2/3/-1;margin-top:0}
+  .experience h3 {font-size:clamp(21px,5.6vw,26px);margin-bottom:8px}
   .experience-links a span {padding-left:4px}
 }
-@media(hover:none) and (max-width:960px) {
-  .product-preview.talk-score {aspect-ratio:1.78}
-  .product-preview[data-view="rest"] .touch-hint {color:var(--accent-ink)}
-}
-
 /* Let chapter names act as navigation, with the active chapter in the foreground. */
 .live-dir {--chapter-idle:color-mix(in srgb,var(--ink) 65%,var(--paper))}
 .live-tab::before {background:var(--accent)}
@@ -48,21 +62,21 @@
   padding-block:0 16px;
 }
 .live-dir-heading > [aria-hidden] {font-size:1em;margin:0}
-.live-tab {font-size:clamp(25px,2.65vw,41px);padding-block:.24em}
-.stage-copy h2,.detail-card-head h2 {font-size:clamp(24px,2.25vw,36px);line-height:1.3}
+.live-tab {font-size:clamp(23px,2.16vw,32px);padding-block:.24em}
+.stage-copy h2,.detail-card-head h2 {font-size:clamp(28px,2.6vw,40px);line-height:1.3}
 .stage-copy p,.detail-card-body p {font-size:clamp(16px,1.2vw,18px);line-height:1.72}
 @media(max-width:720px) {
   .live-tab {font-size:clamp(17px,5vw,27px)}
   .live-dir-heading {padding-bottom:8px}
-  .stage-copy h2,.detail-card-head h2 {font-size:clamp(22px,5.8vw,30px)}
+  .stage-copy h2,.detail-card-head h2 {font-size:clamp(24px,6.45vw,30px)}
 }
 
 /* Chapters stay in the document flow below each cover. */
 .work .live-switcher {
   scroll-margin-top:var(--bar-height,80px);
-  padding-block:clamp(24px,3vw,48px);
+  padding-block:clamp(22px,2.6vw,40px);
 }
-.work .live-stage {margin-top:clamp(28px,3.4vw,60px)}
+.work .live-stage {margin-top:clamp(24px,3vw,48px)}
 .work .live-tab {scroll-margin-top:112px}
 
 /* The project lead and the synopsis share the cover's twelve columns. */
@@ -74,31 +88,42 @@
 .work .proj.grid .proj-sub p:last-child {
   grid-area:1/6/3/-1; max-width:none; align-self:center;
 }
-.work .proj.grid .proj-sub :is(.project-lead,p:nth-last-child(2)) {
-  grid-column:1/6; margin:0; text-wrap:balance;
+.work .proj.grid .project-lead {
+  grid-area:1/1/3/6; margin:0; text-wrap:balance;
 }
 .work .proj-sub > .baseline-probe {position:absolute}
-.work .proj.grid .kuplo-story p:first-of-type {grid-area:1/1/2/6;margin-bottom:8px}
-.work .proj.grid .kuplo-story p:nth-of-type(2) {grid-row:2}
-.work .proj.grid .kuplo-story p:last-child {margin-top:0}
-.work .proj.grid .project-lead {grid-row:1}
 .work .proj.grid > .proj-actions {grid-area:2/11/3/-1;justify-self:end}
 .work .proj.grid.proj-flip > .proj-sub {grid-area:1/1/2/7;align-self:end;row-gap:1.25rem}
+.work .proj.grid.proj-flip .project-lead {grid-row:1}
 .work .proj.grid.proj-flip .proj-sub p:last-child {grid-area:2/1/3/6}
-.work .proj.grid.proj-flip>.proj-num {grid-area:1/6/2/7;justify-self:end}
+.work .proj.grid.proj-flip>.proj-num {grid-area:1/12/2/-1;justify-self:end;align-self:start}
 .work .proj.grid.proj-flip {grid-template-rows:auto}
 @media(max-width:960px) {
-  .work .proj.grid[id] {grid-template-rows:auto;row-gap:20px}
+  .work .proj.grid[id] {grid-template-rows:auto;row-gap:18px;padding-top:clamp(80px,10svh,104px)}
   .work .proj.grid[id] > .proj-sub {grid-area:2/1/3/-1}
-  .work .proj.grid[id] .proj-sub p:last-child {grid-area:1/6/3/-1}
+  .work .proj.grid[id] .project-lead {font-size:clamp(22px,3.15vw,30px);grid-area:1/1/2/6}
+  .work .proj.grid[id] .proj-sub p:last-child {grid-area:1/6/2/-1}
   .work .proj.grid[id] > .proj-actions {grid-area:3/1/4/-1;justify-self:start}
-  .work .proj.grid.proj-flip>.proj-num {grid-area:1/12/2/-1}
   .work .proj.grid.proj-flip>h3 {grid-area:1/1/2/12;font-size:10vw}
+  .live-panel > :is(.stage-visual,.browser-shell) {order:-1}
+  .live-panel {row-gap:clamp(24px,4vw,36px)}
+  .live-panel :is(.stage-copy,.detail-green-card) {gap:14px;max-width:38em}
+  .live-panel .detail-card-body {gap:14px}
+}
+@media(min-width:721px) and (max-width:960px) {
+  .work #project-kuplo.grid .project-lead {grid-column:1/7}
+  .work #project-kuplo.grid .proj-sub p:last-child {grid-column:7/-1}
 }
 @media(max-width:720px) {
+  .work .proj.grid[id] {row-gap:14px}
   .work .proj.grid[id] > .proj-sub {display:block;grid-column:2/-1}
-  .work .proj.grid[id] .proj-sub p:last-child {margin-top:14px}
+  .work .proj.grid[id] .project-lead {font-size:clamp(22px,6.2vw,32px)}
+  .work .proj.grid[id] .proj-sub p:last-child {margin-top:12px}
   .work .proj.grid[id] > .proj-actions {grid-column:2/-1}
+  .work .proj-actions a {min-height:44px;line-height:44px}
+  .work .live-switcher {padding-block:16px 24px;scroll-margin-top:64px}
+  .work .live-stage {margin-top:22px}
+  .stage-step-btn {min-height:44px}
 }
 
 /* One printed backdrop per project, shared by its four panels. */
@@ -119,7 +144,9 @@ button.print-mount {cursor:zoom-in}
   box-shadow:0 1.5cqw 3.2cqw -.9cqw #100d0952,0 .2cqw .6cqw #14100c24,0 0 0 .1cqw #8884;
 }
 .print-mount > svg:not(.print-layer) {background:#faf9f6;font-family:var(--sans)}
-[id^=co-panel] .print-mount {--print-size:74%}
+[id^=co-panel] .print-mount {--print-size:72%;--offset:-4cqw}
+[id^=inv-panel] .print-mount {--print-size:70%;--offset:5cqw}
+.print-mount > :is(button,img,svg:not(.print-layer)) {translate:var(--offset,0) 0}
 [id^=tk-panel] .print-mount {--print-size:63%;padding-top:1%}
 /* Dual-display schematic: the real recorder floats on the pointer's screen. */
 .screen-pair {
@@ -144,7 +171,8 @@ button.print-mount {cursor:zoom-in}
 }
 #inv-panel-2 .print-mount img {aspect-ratio:2.45;object-fit:cover;object-position:top}
 @media(max-width:600px) {
-  .live-panel .print-mount {--print-size:80%}
+  [id^=co-panel] .print-mount {--print-size:78%;--offset:-3cqw}
+  [id^=inv-panel] .print-mount {--print-size:74%;--offset:4cqw}
   [id^=tk-panel] .print-mount {--print-size:68%}
 }
 

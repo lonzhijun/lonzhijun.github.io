@@ -25,7 +25,7 @@
     })();
   </script>
   <link rel="stylesheet" href="endings.css?v=contact-4">
-  <script defer src="endings.js?v=quiet-1"></script>
+  <script defer src="endings.js?v=solid-mobile-1"></script>
   <script src="ascii-controller.js?v=footer-1" defer></script>
   <script src="motion.js?v=print-focus-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
@@ -41,7 +41,7 @@
     document.documentElement.dataset.cover = ['d', 'a', 'c'].includes(coverChoice) ? coverChoice : 'c';
   </script>
   <script type="module" src="cover-switch.js?v=frames-1"></script>
-  <link rel="stylesheet" href="typography.css?v=print-focus-1">
+  <link rel="stylesheet" href="typography.css?v=editorial-2">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -92,9 +92,8 @@
       <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work">
         <span class="proj-num">01</span>
         <h3><a href="#kuplo-chapters">Kuplo Agent</a></h3>
-        <div class="proj-sub kuplo-story">
-          <p>全流程红人营销 Agent</p>
-          <p>从一条英文私信开始，<br>到完整的<span class="nw">红人合作 Agent</span></p>
+        <div class="proj-sub">
+          <p class="project-lead">从一条英文私信开始，<br>到完整的<span class="nw">红人合作 Agent</span></p>
           <p>我把真实的运营规则写进知识库和合作 Playbook，明确哪一步交给 AI、哪一步由人工接手，在一个工作台里跑通从找博主、邀约、排期到原片交付的全流程。</p>
         </div>
         <div class="proj-actions">
@@ -132,7 +131,6 @@
         <div class="live-stage">
           <article class="live-panel grid" role="tabpanel" id="co-panel-1" aria-labelledby="co-tab-1" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">01</span>
               <h2>先帮我写好一条回复。</h2>
               <p>在 Yuki House 做红人营销时，我每月跟进约 20 条博主内容。回复 Instagram 私信时，经常要查门店的预约规则和拍摄要求。</p>
               <p>基于这段真实工作流，我用 Codex 和 Claude 做了一个跟着聊天窗口走的助手。我把门店资料整理成知识库，助手结合资料和对话起草英文回复，由我确认发送。</p>
@@ -147,7 +145,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="co-panel-2" aria-labelledby="co-tab-2" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">02</span>
               <h2>同一段对话，为什么要读两遍？</h2>
               <p>测试第一版时，助手写好了回复，我还得翻回聊天记录，手动更新看板。</p>
               <p>我让 AI 在起草回复的同时更新博主档案。谁在等门店确认时间，谁已经发了视频、还没交原片，打开档案就能看见。</p>
@@ -162,7 +159,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="co-panel-3" aria-labelledby="co-tab-3">
             <div class="stage-copy">
-              <span class="stage-chapter-num">03</span>
               <h2>下一步怎么做，由运营来定。</h2>
               <p>每个品牌对邀约、拍摄和交付的要求都不同。我设计了合作剧本（Playbook），让运营人员按自己的规则写流程，也可以和 AI 一起写。</p>
               <p>每一步都能指定哪些事交给 AI，哪些要等人确认。博主说周二能来，Kuplo 可以先记下时间，等门店确认有空位再答复。</p>
@@ -177,7 +173,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="co-panel-4" aria-labelledby="co-tab-4" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">04</span>
               <h2>从找博主到收原片。</h2>
               <p>有了剧本，我把 Kuplo 的工作往前推到了第一条私信发出之前。运营人员说清想找什么样的博主，确认候选名单后，Kuplo 就按剧本发出邀约、协调到店时间。</p>
               <p>拍摄结束后，Kuplo 继续跟进内容是否发布、原片是否交齐。遇到需要人判断的事，运营人员可以从待办回到原对话接手。</p>
@@ -218,12 +213,6 @@
               </div>
             </section>
           </article>
-
-          <div class="stage-nav grid">
-            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
-            <span class="stage-counter mono" data-step-counter>03 / 04</span>
-            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
-          </div>
         </div>
       </section>
       <!-- /chapters -->
@@ -238,15 +227,15 @@
       <!-- chapters:inventory -->
       <section class="live-switcher" id="inventory-chapters" data-case-switcher data-snap-node data-nav-target="#work" aria-label="库存查询系统项目经历">
         <svg class="print-source" width="0" height="0" aria-hidden="true">
-          <defs><g id="inventory-print"><g style="font:500 212px var(--sans);letter-spacing:-.065em">
-            <text x="-8" y="157">VIC</text><text x="0" y="358">#9</text>
-            <text x="-6" y="550" fill="var(--accent)">QLD</text>
+          <defs><g id="inventory-print"><g style="font:500 154px var(--sans);letter-spacing:-.065em">
+            <text x="-3" y="133" textLength="165" lengthAdjust="spacingAndGlyphs">VIC</text><text x="0" y="345" textLength="155" lengthAdjust="spacingAndGlyphs">#9</text>
+            <text x="-4" y="547" textLength="165" lengthAdjust="spacingAndGlyphs" fill="var(--accent)">QLD</text>
           </g>
-          <g font-size="236" letter-spacing="-13" text-anchor="end">
-            <text x="980" y="162">03</text><text x="980" y="383">02</text>
-            <text x="980" y="617" fill="var(--accent)">00</text>
+          <g font-size="192" letter-spacing="-10" text-anchor="end">
+            <text x="988" y="135">03</text><text x="988" y="370">02</text>
+            <text x="988" y="636" fill="var(--accent)">00</text>
           </g>
-          <g class="barcode" style="--beat:2" transform="translate(0 591)">
+          <g class="barcode" style="--beat:2" transform="translate(0 592)">
                 <path d="M0 15H142" stroke="currentColor" stroke-width="30"
                       stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
                 <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
@@ -265,7 +254,6 @@
           <article class="live-panel grid" role="tabpanel" id="inv-panel-1" aria-labelledby="inv-tab-1" hidden>
             <aside class="detail-green-card">
               <div class="detail-card-head">
-                <span class="stage-chapter-num">01</span>
                 <h2>网店有货，订单为什么发不出？</h2>
               </div>
               <div class="detail-card-body">
@@ -299,7 +287,6 @@
           <article class="live-panel grid" role="tabpanel" id="inv-panel-2" aria-labelledby="inv-tab-2" hidden>
             <aside class="detail-green-card">
               <div class="detail-card-head">
-                <span class="stage-chapter-num">02</span>
                 <h2>从订单号查起。</h2>
               </div>
               <div class="detail-card-body">
@@ -317,7 +304,6 @@
           <article class="live-panel grid" role="tabpanel" id="inv-panel-3" aria-labelledby="inv-tab-3" hidden>
             <aside class="detail-green-card">
               <div class="detail-card-head">
-                <span class="stage-chapter-num">03</span>
                 <h2>查到的数量准确吗？</h2>
               </div>
               <div class="detail-card-body">
@@ -348,7 +334,6 @@
           <article class="live-panel grid" role="tabpanel" id="inv-panel-4" aria-labelledby="inv-tab-4">
             <aside class="detail-green-card">
               <div class="detail-card-head">
-                <span class="stage-chapter-num">04</span>
                 <h2>同事能自己查到什么？</h2>
               </div>
               <div class="detail-card-body">
@@ -385,12 +370,6 @@
               </div>
             </section>
           </article>
-
-          <div class="stage-nav grid">
-            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
-            <span class="stage-counter mono" data-step-counter>04 / 04</span>
-            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
-          </div>
         </div>
       </section>
       <!-- /chapters -->
@@ -399,7 +378,7 @@
         <span class="proj-num">03</span>
         <h3><a href="#talkwtf-chapters">TalkWTF</a></h3>
         <div class="proj-sub"><p class="project-lead">按住说话，<br>给 AI 派任务。</p>
-          <p>开源 Mac 本地听写与 AI 派单工具。支持按分工把语音指令直接发给 Codex、Claude Code 等不同的 Agent。</p>
+          <p>开源 Mac 本地听写与 AI 派单工具。支持按分工把语音指令直接发给 Codex、<span class="nw" lang="en">Claude Code</span> 等不同的 Agent。</p>
         </div>
         <div class="proj-actions">
           <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -433,7 +412,6 @@
         <div class="live-stage">
           <article class="live-panel grid" role="tabpanel" id="tk-panel-1" aria-labelledby="tk-tab-1" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">01</span>
               <h2>在 Mac 上直接听写。</h2>
               <p>原来用的工具每周有听写字数上限。我不想为此订阅，就把语音识别放在本机运行。</p>
               <p>我选了 Handy 做本地识别，让 OpenCode 把 OpenTypeless 的部分润色和词典功能接进来。只有需要云端润色时，才把文字发给自己选的模型。</p>
@@ -448,7 +426,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="tk-panel-2" aria-labelledby="tk-tab-2" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">02</span>
               <h2>录音时，光标留在原处。</h2>
               <p>我常用两块屏幕。如果录音小窗总在主屏幕上，写文档时就得来回看。</p>
               <p>我给录音窗口定了两条规则。鼠标在哪块屏幕，录音小窗就出现在哪块屏幕，文字仍然输入原来的窗口。</p>
@@ -470,7 +447,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" hidden>
             <div class="stage-copy">
-              <span class="stage-chapter-num">03</span>
               <h2>改一个词，词典该记住什么？</h2>
               <p>比如把「Swift UI」改成「SwiftUI」，我希望下次听写就能写对。可在一次真机测试里，词典试着记录了 56 次，只存下 5 条，其中两条还只记了半个词。</p>
               <p>测试时我发现，程序有时读了整个窗口，有时我还没改完它就记了。我让 AI 调整了记录方式，只看光标附近的文字，等我停下来再判断是不是纠错。调整后再试，改起词来顺手多了。</p>
@@ -485,7 +461,6 @@
 
           <article class="live-panel grid" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4">
             <div class="stage-copy">
-              <span class="stage-chapter-num">04</span>
               <h2>用语音选助手。</h2>
               <p>起初，我给每段对话绑定一个快捷键。按下就选定了助手，即使中途切换窗口，指令也会发到原来的对话。</p>
               <p>对话多了，快捷键记不住。我就给每段对话取了别名，写明各自的分工。现在说「帮我改一下作品集排版」，TalkWTF 就能按分工选择助手。拿不准时，它会让我选。</p>
@@ -500,12 +475,6 @@
               </button>
             </figure>
           </article>
-
-          <div class="stage-nav grid">
-            <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
-            <span class="stage-counter mono" data-step-counter>04 / 04</span>
-            <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
-          </div>
         </div>
       </section>
       <!-- /chapters -->
@@ -513,7 +482,7 @@
 
     <!-- About and experience -->
     <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about" aria-label="关于">
-      <h2 class="experience-kicker mono" id="approach">工作经历</h2>
+      <h2 class="experience-kicker" id="approach"><span>工作</span><span>经历</span></h2>
       <div class="experience" id="experience">
         <article>
           <h3>跨境电商与独立站运营</h3>

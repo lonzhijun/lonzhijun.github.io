@@ -171,6 +171,8 @@
     art.replaceChildren(canvas);
     let width, height, step, points, frame, start, visible = false;
     let mouse = null;
+    // Keep the solid lettering on small screens and touch-only devices.
+    const solid = single ? matchMedia('(max-width: 800px), (hover: none) and (pointer: coarse)') : null;
     const glyphs = magic ? phrase.replace(/[ .]/g, '') + '01+@#%' : 'LONGZHIJUN01+/=@#%';
     function layout() {
       width = art.clientWidth;
@@ -185,6 +187,11 @@
       ctx.scale(ratio,ratio);
       if (magic) paintMagic(ctx,width,height,step);
       else ctx.drawImage(img,0,0,width,height);
+      if (solid?.matches) {
+        points = mouse = null;
+        canvas.dataset.phase = 'solid';
+        return;
+      }
       const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
       ctx.font = 'bold '+step*1.4+'px monospace';
       ctx.textBaseline = 'middle';
@@ -208,7 +215,7 @@
       draw(performance.now());
     }
     function wake() {
-      if (!frame && visible && !document.hidden) frame=requestAnimationFrame(t=>{frame=0;draw(t)});
+      if (points && !frame && visible && !document.hidden) frame=requestAnimationFrame(t=>{frame=0;draw(t)});
     }
     function draw(now) {
       if (!points) return;
@@ -233,6 +240,7 @@
       canvas.dataset.phase = elapsed < 1800 ? 'assembling' : 'ready';
       if (moving) wake();
     }
+    if (solid) solid.addEventListener('change',layout);
     new ResizeObserver(layout).observe(art);
     // Deep links can cross several thresholds while the page and fonts settle.
     const lead = single ? 320 : 0;
@@ -243,7 +251,7 @@
     }
     new IntersectionObserver(syncVisibility,{rootMargin:`0px 0px ${lead}px 0px`,threshold:[0,.15]}).observe(art);
     art.addEventListener('pointermove',e=>{
-      if(reduce.matches) return;
+      if(!points || reduce.matches) return;
       const r=canvas.getBoundingClientRect();
       mouse={x:e.clientX-r.left,y:e.clientY-r.top};wake();
     });
