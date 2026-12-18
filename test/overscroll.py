@@ -9,6 +9,40 @@ url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8272'
 white, black = (255, 255, 255), (17, 17, 19)
 
 
+def check_reveal(page):
+    page.goto(f'{url}/index.html', wait_until='domcontentloaded')
+    canvas = page.locator('.end-art canvas')
+    canvas.wait_for(state='attached')
+    assert page.evaluate('getComputedStyle(document.documentElement).overscrollBehaviorY') == 'auto'
+    page.mouse.move(300, 200)
+    page.mouse.wheel(0, -180)
+    page.wait_for_timeout(50)
+    assert page.locator('main').evaluate("el => getComputedStyle(el).transform") == 'none'
+    page.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+    page.wait_for_function("document.querySelector('.end-art canvas').dataset.phase === 'ready'")
+    def pinned():
+        box = canvas.bounding_box()
+        assert abs(box['y'] + box['height'] - page.viewport_size['height']) < 1
+        assert page.locator('main').evaluate("el => getComputedStyle(el).transform") == 'none'
+    pinned()
+    for dy in (180, 120, 60):
+        page.mouse.wheel(0, dy)
+        page.wait_for_timeout(30)
+        pinned()
+    # Simulate the paper moving past its resting position. Browser automation
+    # cannot generate macOS trackpad momentum or expose compositor overscroll.
+    page.locator('#contact').evaluate("el => el.style.top = '-48px'")
+    pinned()
+    image = Image.open(BytesIO(page.screenshot()))
+    strip = image.crop((0, image.height - 32, image.width, image.height)).convert('L')
+    assert strip.getextrema()[0] < 20 and strip.getextrema()[1] > 170, strip.getextrema()
+    page.locator('#contact').evaluate("el => el.style.top = ''")
+    page.emulate_media(reduced_motion='reduce')
+    assert page.evaluate('getComputedStyle(document.documentElement).overscrollBehaviorY') == 'none'
+    page.emulate_media(reduced_motion='no-preference')
+    print('index native edges OK')
+
+
 def check(page, name):
     page.goto(f'{url}/{name}.html', wait_until='domcontentloaded')
     page.evaluate('document.fonts.ready')
@@ -88,6 +122,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={'width': 1280, 'height': 800}, color_scheme='light')
     page.route('https://**', lambda route: route.abort())
-    for name in ('creator-ops', 'inventory', 'talkwtf', 'index'):
+    check_reveal(page)
+    for name in ('creator-ops', 'inventory', 'talkwtf'):
         check(page, name)
     browser.close()

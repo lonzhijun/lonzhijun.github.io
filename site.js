@@ -833,6 +833,9 @@ if (workCards.length) {
 // Only the page content follows an edge pull. Scroll position, fixed controls,
 // dialogs and page colors stay under browser control.
 (() => {
+  // A transformed main would capture the fixed footer and drag it offscreen.
+  // Let the platform handle both edges on the reveal layout.
+  if (document.querySelector('.closing [data-reveal]')) return;
   const content = document.querySelectorAll('body > :is(.case-hero, main, .case-next)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const limit = 56; // smaller than the 64px edge extensions in site.css

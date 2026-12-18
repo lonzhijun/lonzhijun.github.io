@@ -109,8 +109,14 @@
   max-height:min(62vw,760px);
 }
 
-/* The paper scrolls away from the foot of the stationary artwork. */
+/* Native rubber-banding moves the paper over a stationary black canvas. */
+html[data-ending=f] {
+  --art-paper:#09090a;
+  overscroll-behavior-y:auto;
+  background:linear-gradient(var(--paper) 50%,var(--art-paper) 50%);
+}
 [data-ending=f] #contact {
+  overflow:visible;
   background:var(--paper);
   color:var(--ink);
   padding-bottom:0;
@@ -122,16 +128,22 @@
 [data-ending=f] #contact .end-art {
   width:100%;
   max-height:none;
-  background:#09090a;
+  background:var(--art-paper);
   color:white;
-  clip-path:inset(0);
+  /* Only the top edge should mask the fixed canvas during a bottom pull. */
+  clip-path:inset(0 0 -100vh);
   flex:1 0 min(34.8vw,58svh);
 }
-[data-ending=f] #contact .end-art canvas {position:fixed;inset:auto 0 0}
+[data-ending=f] #contact .end-art canvas {
+  position:fixed;
+  inset:auto 0 0;
+  background:var(--art-paper);
+}
 @media(max-width:800px) {
   [data-ending=f] #contact .footer {margin-top:auto}
   [data-ending=f] #contact .end-art {flex:0 0 min(81vw,52svh)}
 }
 @media(prefers-reduced-motion:reduce) {
+  html[data-ending=f] {overscroll-behavior-y:none}
   [data-ending=f] #contact .end-art canvas {position:absolute}
 }

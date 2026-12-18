@@ -1,0 +1,57 @@
+/* Keep project artwork and titles independent of the reading measure. */
+.proj .proj-sub p:last-child,
+.method-item p, .experience p {
+  font-size:clamp(16px,1.24vw,19px);
+  line-height:1.62;
+  text-wrap:pretty;
+}
+.method-item h3 {margin-bottom:12px}
+.method-item p {max-width:22em;text-wrap:balance}
+.experience h3 {font-size:clamp(23px,2.05vw,32px);margin-bottom:10px}
+.experience-links {margin-top:12px;align-content:start}
+.experience-links strong {font-size:clamp(22px,1.85vw,29px);letter-spacing:-.025em}
+.experience-links a span {white-space:nowrap}
+@media(min-width:961px) {
+  .experience-links {width:min(100%,max(318px,80%))}
+}
+@media(max-width:960px) {
+  .work .proj.grid {padding-top:clamp(80px,10svh,104px);row-gap:clamp(18px,3vw,24px)}
+  .work .proj.grid>.proj-sub {max-width:31em}
+  .product-preview.talk-score {aspect-ratio:1.91}
+  .about {row-gap:36px}
+  .method-triad {row-gap:24px}
+  .method-item h3 {font-size:clamp(30px,6.2vw,40px);margin:0 0 10px}
+  .method-item p {text-wrap:pretty}
+  .experience-links strong {font-size:clamp(20px,5.6vw,26px)}
+  .experience-links a {align-items:baseline;min-height:44px}
+}
+@media(max-width:720px) {
+  .experience {margin-top:-16px}
+  .experience h3 {font-size:clamp(20px,5.6vw,26px)}
+  .experience-links a {flex-wrap:wrap}
+  .experience-links a span {padding-left:4px}
+}
+@media(hover:none) and (max-width:960px) {
+  .product-preview.talk-score {aspect-ratio:1.78}
+  .product-preview[data-view="rest"] .touch-hint {color:var(--accent-ink)}
+}
+
+/* Let chapter names act as navigation, with the active chapter in the foreground. */
+.live-dir {--chapter-idle:color-mix(in srgb,var(--ink) 65%,var(--paper))}
+.live-tab::before {background:var(--accent)}
+.live-tab:hover {color:var(--ink)}
+.live-dir-heading {
+  font:500 clamp(16px,1.45vw,22px)/1.4 var(--sans);
+  letter-spacing:.04em;
+  color:var(--accent-ink);
+  padding-block:0 16px;
+}
+.live-dir-heading > [aria-hidden] {font-size:1em;margin:0}
+.live-tab {font-size:clamp(25px,2.65vw,41px);padding-block:.24em}
+.stage-copy h2,.detail-card-head h2 {font-size:clamp(24px,2.25vw,36px);line-height:1.3}
+.stage-copy p,.detail-card-body p {font-size:clamp(16px,1.2vw,18px);line-height:1.72}
+@media(max-width:720px) {
+  .live-tab {font-size:clamp(17px,5vw,27px)}
+  .live-dir-heading {padding-bottom:8px}
+  .stage-copy h2,.detail-card-head h2 {font-size:clamp(22px,5.8vw,30px)}
+}
