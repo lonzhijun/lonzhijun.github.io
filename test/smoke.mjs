@@ -63,7 +63,7 @@ assert.ok(home.includes('assets/resume.pdf'), 'Missing Resume PDF entry on homep
 assert.ok(home.includes('https://github.com/lonzhijun/TalkWTF'), 'Missing TalkWTF GitHub link on homepage');
 
 // Case study checks: Ableton Live-style GenRyu Moon switcher + in-page lightbox
-const expectedTabs = { 'inventory': 6, 'creator-ops': 6, 'talkwtf': 4 };
+const expectedTabs = { 'inventory': 4, 'creator-ops': 4, 'talkwtf': 4 };
 for (const name of ['inventory', 'creator-ops', 'talkwtf']) {
   const html = read(`${name}.html`);
   assert.ok(html.includes('data-case-switcher'), `${name}: missing interactive directory switcher`);

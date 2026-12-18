@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TalkWTF · 龙致君作品集</title>
-  <meta name="description" content="我最初只想给自己做一款不用订阅的 Mac 听写工具。后来，我开始用它给电脑上分工不同的 AI 助手派任务。现在我还在用它，也把它开源了。">
+  <meta name="description" content="我借助 AI 编程工具，为自己做了一款开源 Mac 听写工具。我用它把语音转成文字，也用它给不同的 AI 助手派任务。">
   <meta property="og:title" content="TalkWTF · 龙致君作品集">
   <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
@@ -12,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
-  <link rel="preload" as="image" href="assets/opt/talk-dictation.webp" imagesrcset="assets/opt/sm/talk-dictation.webp 760w, assets/opt/talk-dictation.webp 1400w" imagesizes="(max-width: 960px) 92vw, 64vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/opt/talk-engine.webp" imagesrcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" imagesizes="(max-width: 960px) 92vw, 64vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=10" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=11" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=10" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
-  <link rel="stylesheet" href="site.css?v=frames-1">
+  <link rel="stylesheet" href="site.css?v=chapters-2">
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=work-static" defer></script>
@@ -43,7 +43,7 @@
     <div class="case-hero-inner wrap grid">
       <div class="case-hero-main">
         <h1>TalkWTF</h1>
-        <p class="case-lede">我最初只想给自己做一款不用订阅的 Mac 听写工具。后来，我开始用它给电脑上分工不同的 AI 助手派任务。现在我还在用它，也把它开源了。</p>
+        <p class="case-lede">我借助 AI 编程工具，为自己做了一款开源 Mac 听写工具。我用它把语音转成文字，也用它给不同的 AI 助手派任务。</p>
       </div>
       <div class="case-meta">
         <span class="case-index">03 / 03</span>
@@ -59,13 +59,11 @@
     <section class="live-switcher" data-case-switcher aria-label="TalkWTF 项目经历">
       <div class="live-dir">
         <h2 class="live-dir-heading"><span aria-hidden="true">3.</span><span class="nw">章节目录</span></h2>
-        <div class="live-dir-list talk-chapters" role="tablist" aria-label="切换项目章节">
-          <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="true" aria-controls="tk-panel-1"><span class="live-tab-label">不想按月付费</span></button>
-          <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" aria-controls="tk-panel-2"><span class="live-tab-label">那就自己做</span></button>
-          <button type="button" class="live-tab" role="tab" id="tk-tab-3" aria-selected="false" aria-controls="tk-panel-3"><span class="live-tab-label">更像 Mac 一点</span></button>
-          <button type="button" class="live-tab" role="tab" id="tk-tab-4" aria-selected="false" aria-controls="tk-panel-4"><span class="live-tab-label">怎么又听错了</span></button>
-          <button type="button" class="live-tab" role="tab" id="tk-tab-5" aria-selected="false" aria-controls="tk-panel-5"><span class="live-tab-label">然后呢</span></button>
-          <button type="button" class="live-tab" role="tab" id="tk-tab-6" aria-selected="false" aria-controls="tk-panel-6"><span class="live-tab-label">说给 Agent 听</span></button>
+        <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
+          <button type="button" class="live-tab" role="tab" id="tk-tab-1" aria-selected="true" aria-controls="tk-panel-1"><span class="live-tab-label">本机听写</span></button>
+          <button type="button" class="live-tab" role="tab" id="tk-tab-2" aria-selected="false" aria-controls="tk-panel-2"><span class="live-tab-label">录音窗口</span></button>
+          <button type="button" class="live-tab" role="tab" id="tk-tab-3" aria-selected="false" aria-controls="tk-panel-3"><span class="live-tab-label">词典纠错</span></button>
+          <button type="button" class="live-tab" role="tab" id="tk-tab-4" aria-selected="false" aria-controls="tk-panel-4"><span class="live-tab-label">语音派任务</span></button>
         </div>
       </div>
 
@@ -73,13 +71,13 @@
         <article class="live-panel grid" role="tabpanel" id="tk-panel-1" aria-labelledby="tk-tab-1">
           <div class="stage-copy">
             <span class="stage-chapter-num">01</span>
-            <h2>我喜欢听写，不想按月付费。</h2>
-            <p>我喜欢 Typeless 把口语整理成文字的方式。它的免费版每周有字数限制，Pro 版按月付要 30 美元，按年付也要 144 美元。</p>
-            <p>我平时就在 Mac 上听写。如果把语音识别放在本机，需要润色时再接入自己选的模型，能不能给自己做一款不用订阅的工具？</p>
+            <h2>在 Mac 上直接听写。</h2>
+            <p>原来用的工具每周有听写字数上限。我不想为此订阅，就把语音识别放在本机运行。</p>
+            <p>我选了 Handy 做本地识别，让 OpenCode 把 OpenTypeless 的部分润色和词典功能接进来。只有需要云端润色时，才把文字发给自己选的模型。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-dictation" data-zoom-src="assets/opt/full/talk-dictation.webp" data-zoom-alt="TalkWTF 概览与本地听写波形" aria-label="放大查看TalkWTF 概览与本地听写波形">
-              <img class="voice-window" src="assets/opt/talk-dictation.webp" srcset="assets/opt/sm/talk-dictation.webp 760w, assets/opt/talk-dictation.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="TalkWTF 概览与本地听写波形" width="1400" height="994" decoding="async" loading="eager">
+            <button type="button" class="stage-plate voice-art voice-engine" data-zoom-src="assets/opt/full/talk-engine.webp" data-zoom-alt="Mac 上可选的本地语音转写模型" aria-label="放大查看Mac 上可选的本地语音转写模型">
+              <img class="voice-window" src="assets/opt/talk-engine.webp" srcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="Mac 上可选的本地语音转写模型" width="1400" height="994" decoding="async" fetchpriority="high">
             </button>
           </figure>
         </article>
@@ -87,23 +85,9 @@
         <article class="live-panel grid" role="tabpanel" id="tk-panel-2" aria-labelledby="tk-tab-2" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">02</span>
-            <h2>给自己做一个。</h2>
-            <p>我对比了两个开源项目。Handy 已经能在本机下载、管理和运行语音模型。OpenTypeless 的润色和个人词典更接近我想要的体验。</p>
-            <p>重做本地识别引擎的代价最大。我保留了 Handy 的识别引擎，借助 OpenCode，把 OpenTypeless 的部分润色和词典逻辑移了过来。需要云端润色时，填自己的 API 密钥就能直连模型服务。</p>
-          </div>
-          <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-engine" data-zoom-src="assets/opt/full/talk-engine.webp" data-zoom-alt="Mac 上可选的本地语音转写模型" aria-label="放大查看Mac 上可选的本地语音转写模型">
-              <img class="voice-window" src="assets/opt/talk-engine.webp" srcset="assets/opt/sm/talk-engine.webp 760w, assets/opt/talk-engine.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="Mac 上可选的本地语音转写模型" width="1400" height="994" decoding="async" loading="lazy">
-            </button>
-          </figure>
-        </article>
-
-        <article class="live-panel grid" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" hidden>
-          <div class="stage-copy">
-            <span class="stage-chapter-num">03</span>
-            <h2>它应该更像一款 Mac 软件。</h2>
-            <p>第一版沿用了 Handy 的跨平台界面。听写已经能用了，但我不喜欢它在 Mac 上的样子。于是我保留了 Rust 核心，用 SwiftUI 和 AppKit 重做了界面。</p>
-            <p>我最在意的是录音时浮出来的那个小窗。用两块屏幕时，它跟着鼠标出现在我正在看的那一块。小窗不抢焦点，光标留在原来的输入框里。</p>
+            <h2>录音时，光标留在原处。</h2>
+            <p>我常用两块屏幕。如果录音小窗总在主屏幕上，写文档时就得来回看。</p>
+            <p>我给录音窗口定了两条规则。鼠标在哪块屏幕，录音小窗就出现在哪块屏幕，文字仍然输入原来的窗口。</p>
           </div>
           <figure class="stage-visual">
             <button type="button" class="stage-plate voice-art voice-native" data-zoom-src="assets/opt/full/talk-native.webp" data-zoom-alt="TalkWTF 原生设置窗口和快捷键" aria-label="放大查看TalkWTF 原生设置窗口和快捷键">
@@ -113,12 +97,12 @@
           </figure>
         </article>
 
-        <article class="live-panel grid" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4" hidden>
+        <article class="live-panel grid" role="tabpanel" id="tk-panel-3" aria-labelledby="tk-tab-3" hidden>
           <div class="stage-copy">
-            <span class="stage-chapter-num">04</span>
-            <h2>一个词，为什么总是学不会？</h2>
-            <p>我希望听写把人名听错时，手动改一次，词典就能记住。真机测试里，56 次学习尝试只记下了 5 条，其中两条还只记了半个词。</p>
-            <p>查记录才发现，程序有时读了整个窗口，有时我还没打完，它就记下来了。我把读取范围缩到光标附近，等编辑停下来，再判断这次改动是在纠正识别错误，还是我临时换了个说法。</p>
+            <span class="stage-chapter-num">03</span>
+            <h2>改一个词，词典该记住什么？</h2>
+            <p>比如把「Swift UI」改成「SwiftUI」，我希望下次听写就能写对。可在一次真机测试里，词典试着记录了 56 次，只存下 5 条，其中两条还只记了半个词。</p>
+            <p>测试时我发现，程序有时读了整个窗口，有时我还没改完它就记了。我让 AI 调整了记录方式，只看光标附近的文字，等我停下来再判断是不是纠错。</p>
           </div>
           <figure class="stage-visual">
             <button type="button" class="stage-plate voice-art voice-words" data-zoom-src="assets/opt/full/talk-words.webp" data-zoom-alt="词典中 Swift UI 与 SwiftUI 的纠错规则" aria-label="放大查看词典中 Swift UI 与 SwiftUI 的纠错规则">
@@ -127,26 +111,12 @@
           </figure>
         </article>
 
-        <article class="live-panel grid" role="tabpanel" id="tk-panel-5" aria-labelledby="tk-tab-5" hidden>
+        <article class="live-panel grid" role="tabpanel" id="tk-panel-4" aria-labelledby="tk-tab-4" hidden>
           <div class="stage-copy">
-            <span class="stage-chapter-num">05</span>
-            <h2>然后呢？</h2>
-            <p>做到这里，我已经有了一款自己愿意用的听写工具。可类似的开源项目已经有不少了。再多做几个 Typeless 有的功能，能解决我工作里的什么问题？</p>
-            <p>当时，我的 Mac 上同时跑着好几个 AI 助手，各有分工。每次想到一件事，我都得先找到负责它的那段对话。哪怕听写一字不差，找窗口、切对话这几步还是得自己来。</p>
-          </div>
-          <figure class="stage-visual">
-            <button type="button" class="stage-plate voice-art voice-tasks" data-zoom-src="assets/opt/full/talk-tasks.webp" data-zoom-alt="资料库中的排版、文案和测试指令" aria-label="放大查看资料库中的排版、文案和测试指令">
-              <img class="voice-window" src="assets/opt/talk-tasks.webp" srcset="assets/opt/sm/talk-tasks.webp 760w, assets/opt/talk-tasks.webp 1400w" sizes="(max-width: 960px) 80vw, 54vw" alt="资料库中的排版、文案和测试指令" width="1400" height="994" decoding="async" loading="lazy">
-            </button>
-          </figure>
-        </article>
-
-        <article class="live-panel grid" role="tabpanel" id="tk-panel-6" aria-labelledby="tk-tab-6" hidden>
-          <div class="stage-copy">
-            <span class="stage-chapter-num">06</span>
-            <h2>让声音直接抵达 Agent。</h2>
-            <p>我给 TalkWTF 加了 Voice to Agent。给配对好的对话设一个快捷键，按下按键时就定好了发给谁。说到一半切换窗口，指令也会在后台送到原来的对话。</p>
-            <p>对话多了，快捷键也难记。我又给每段对话加了别名和职责，让 TalkWTF 根据我说的内容选出接手的助手。拿不准时，它会停下来让我选。</p>
+            <span class="stage-chapter-num">04</span>
+            <h2>用语音选助手。</h2>
+            <p>起初，我给每段对话绑定一个快捷键。按下就选定了助手，即使中途切换窗口，指令也会发到原来的对话。</p>
+            <p>对话多了，快捷键记不住。我就给每段对话取了别名，写明各自的分工。现在说「帮我改一下作品集排版」，TalkWTF 就能按分工选择助手。拿不准时，它会让我选。</p>
             <div class="stage-link-wrap">
               <a class="stage-ext-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">安装与源码 ↗</a>
             </div>
@@ -160,7 +130,7 @@
 
         <div class="stage-nav grid">
           <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
-          <span class="stage-counter mono" data-step-counter>01 / 06</span>
+          <span class="stage-counter mono" data-step-counter>01 / 04</span>
           <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
         </div>
       </div>

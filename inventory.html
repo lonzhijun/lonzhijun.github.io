@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>库存查询系统 · 龙致君作品集</title>
-  <meta name="description" content="在澳洲做家具电商时，我和 IT 同事一起搭建了内部库存查询系统。我负责梳理查询需求，核对 Shopify 和 Cin7 的库存差异，测试接口，并用实际商品和订单核对数据。">
+  <meta name="description" content="我在澳洲参与运营两家家具网店。网店显示有货，顾客下单后却不一定能发货。我查清了原因，和 IT 同事一起做了查询页。过去要在群里等仓库回复，现在运营同事输入订单号就能自己核对。">
   <meta property="og:title" content="库存查询系统 · 龙致君作品集">
   <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
@@ -12,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
-  <link rel="preload" as="image" href="assets/opt/inv-search.webp?v=20261218-original" imagesrcset="assets/opt/sm/inv-search.webp?v=20261218-original 760w, assets/opt/inv-search.webp?v=20261218-original 1400w" imagesizes="(max-width: 960px) 92vw, 64vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/opt/inv-result-capture.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=6" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=11" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=6" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
-  <link rel="stylesheet" href="site.css?v=frames-1">
+  <link rel="stylesheet" href="site.css?v=inventory-captures">
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=work-static" defer></script>
@@ -43,8 +43,8 @@
     <div class="case-hero-inner wrap grid">
       <div class="case-hero-main">
         <h1>库存查询系统</h1>
-        <p class="case-lede">在澳洲做家具电商时，我和 IT 同事一起搭建了内部库存查询系统。我负责梳理查询需求，核对 Shopify 和 Cin7 的库存差异，测试接口，并用实际商品和订单核对数据。</p>
-        <p class="inventory-note">为保护商业信息，部分界面已重绘，业务数据已脱敏。</p>
+        <p class="case-lede">我在澳洲参与运营两家家具网店。网店显示有货，顾客下单后却不一定能发货。我查清了原因，和 IT 同事一起做了查询页。过去要在群里等仓库回复，现在运营同事输入订单号就能自己核对。</p>
+        <p class="inventory-note">界面为实机截图，已隐去客户与订单明细。</p>
       </div>
       <div class="case-meta">
         <span class="case-index">02 / 03</span>
@@ -57,188 +57,123 @@
     <section class="live-switcher" data-case-switcher aria-label="库存查询系统项目经历">
       <div class="live-dir">
         <h2 class="live-dir-heading"><span aria-hidden="true">2.</span><span class="nw">章节目录</span></h2>
-        <div class="live-dir-list" role="tablist" aria-label="切换项目章节">
-          <button type="button" class="live-tab" role="tab" id="inv-tab-1" aria-selected="true" aria-controls="inv-panel-1"><span class="live-tab-label">业务现场</span></button>
-          <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" aria-controls="inv-panel-2"><span class="live-tab-label">订单分仓</span></button>
-          <button type="button" class="live-tab" role="tab" id="inv-tab-3" aria-selected="false" aria-controls="inv-panel-3"><span class="live-tab-label">库存排查</span></button>
-          <button type="button" class="live-tab" role="tab" id="inv-tab-4" aria-selected="false" aria-controls="inv-panel-4"><span class="live-tab-label">接口验证</span></button>
-          <button type="button" class="live-tab" role="tab" id="inv-tab-5" aria-selected="false" aria-controls="inv-panel-5"><span class="live-tab-label">与 IT 协作</span></button>
-          <button type="button" class="live-tab" role="tab" id="inv-tab-6" aria-selected="false" aria-controls="inv-panel-6"><span class="live-tab-label">日常使用</span></button>
+        <div class="live-dir-list compact-chapters" role="tablist" aria-label="切换项目章节">
+          <button type="button" class="live-tab" role="tab" id="inv-tab-1" aria-selected="true" aria-controls="inv-panel-1"><span class="live-tab-label">原来的问题</span></button>
+          <button type="button" class="live-tab" role="tab" id="inv-tab-2" aria-selected="false" aria-controls="inv-panel-2"><span class="live-tab-label">查询设计</span></button>
+          <button type="button" class="live-tab" role="tab" id="inv-tab-3" aria-selected="false" aria-controls="inv-panel-3"><span class="live-tab-label">数据核对</span></button>
+          <button type="button" class="live-tab" role="tab" id="inv-tab-4" aria-selected="false" aria-controls="inv-panel-4"><span class="live-tab-label">使用结果</span></button>
         </div>
       </div>
 
       <div class="live-stage">
-        <!-- Chapter 01 -->
         <article class="live-panel grid" role="tabpanel" id="inv-panel-1" aria-labelledby="inv-tab-1">
           <aside class="detail-green-card">
             <div class="detail-card-head">
               <span class="stage-chapter-num">01</span>
-              <h2>顾客买了一张餐桌，哪座仓库能发货？</h2>
+              <h2>网店有货，订单为什么发不出？</h2>
             </div>
             <div class="detail-card-body">
-              <p>我在澳洲参与运营两家 Shopify 家具网店。公司有三座仓库，用 Cin7 管理每座仓库的库存和订单。</p>
-              <p>同一款餐桌，有的仓库还有现货，有的已经卖完了。顾客下单后，运营同事常在微信工作群里请人帮忙确认哪座仓库能发货。</p>
-              <p>我记下这些反复出现的问题，发现运营查货时手里有订单号，仓库同事有箱标。我就和 IT 同事商量，能不能直接用订单号或箱标，查到三座仓库各有多少现货？</p>
+              <p>两家网店共用三座仓库。网店把各仓库的库存加在一起显示，顾客看到有货就能下单。</p>
+              <p>我对照实际订单，向库存系统的技术支持确认了发货规则。每笔订单只分给一座仓库。如果这座仓库缺货，即使其他仓库有货，系统也不会自动换仓。</p>
             </div>
           </aside>
 
-          <figure class="browser-shell inv-poster inv-route" aria-label="网店收到餐桌订单，需查询三座仓库的可用库存">
-            <svg viewBox="0 0 800 500" aria-hidden="true">
-              <defs>
-                <g id="storehouse" stroke="#171717" stroke-width="2.5" stroke-linejoin="round">
-                  <path fill="#fff" d="M-52 0v-60l52-30 52 30V0Z"/>
-                  <path fill="#171717" d="M-31 0v-44h62V0"/>
-                  <path d="M-31-34h62M-31-23h62M-31-12h62" stroke="#f4f3ef" stroke-width="2"/>
-                  <circle cy="-61" r="5" fill="#d9381e" stroke="none"/>
-                </g>
-              </defs>
-              <g fill="none" stroke="#88857e" stroke-width="1.8" stroke-dasharray="6 6">
-                <path d="M400 181V295M144 295v-36h512v36"/>
+          <figure class="browser-shell inv-poster inv-route" aria-label="网店合计三座仓库的库存，订单只看指定仓库有没有货。">
+            <svg viewBox="0 0 800 500" aria-hidden="true" text-anchor="middle">
+              <g fill="#171717" font-size="34">
+                <text x="400" y="74">网店显示三座仓库的总数</text>
+                <text x="400" y="454" fill="#c4341c">订单只能从指定仓库发货</text>
               </g>
-              <g fill="#d9381e"><circle cx="144" cy="303" r="7"/><circle cx="400" cy="303" r="7"/><circle cx="656" cy="303" r="7"/></g>
-              <g fill="#191918"><path d="M248 109v66l13 6v-67M395 165v68l13-5v-68M542 102v71l-13 6v-72M380 94v66h12V94"/></g>
-              <path fill="#992916" d="M228 105v14l172 72v-15Z"/><path fill="#bb361f" d="M400 176v15l172-75v-14Z"/>
-              <path fill="#df381e" d="m228 105 170-73 174 70-172 74Z"/>
-              <use href="#storehouse" x="144" y="424"/><use href="#storehouse" x="400" y="424"/><use href="#storehouse" x="656" y="424"/>
-              <g text-anchor="middle" font-size="30"><text x="144" y="468">VIC</text><text x="400" y="468">#9</text><text x="656" y="468">QLD</text></g>
+              <path d="M144 169V126H656V169M400 169V100" fill="none" stroke="#171717" stroke-width="3"/>
+              <g fill="none" stroke="currentColor" stroke-width="4">
+                <g id="warehouse-shape">
+                  <path d="M-70 0V-76L0-113L70-76V0Z"/>
+                  <path d="M-38 0V-60H38V0M-38-40H38M-38-20H38"/>
+                </g>
+                <use href="#warehouse-shape" x="144" y="312" color="#171717"/>
+                <use href="#warehouse-shape" x="400" y="312" color="#c4341c"/>
+                <use href="#warehouse-shape" x="656" y="312" color="#171717"/>
+              </g>
+              <path d="M400 340V394M388 380L400 394L412 380" fill="none" stroke="#c4341c" stroke-width="4"/>
             </svg>
           </figure>
         </article>
 
-        <!-- Chapter 02 -->
         <article class="live-panel grid" role="tabpanel" id="inv-panel-2" aria-labelledby="inv-tab-2" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
               <span class="stage-chapter-num">02</span>
-              <h2>全仓有货，这一单就能发吗？</h2>
+              <h2>从订单号查起。</h2>
             </div>
             <div class="detail-card-body">
-              <p>同事希望网店能按三个仓库的库存总量卖货。我向 Cin7 技术支持确认了怎么汇总库存，又追问了一步。顾客下单后，系统会自动从有货的仓库分配库存吗？</p>
-              <p>工单已经自动关闭，我重新联系了技术支持。对方确认，在我们当时的配置下，订单只会从它所属的仓库分配库存。</p>
-              <p>这就解释了为什么查询页要分仓显示。即使全澳洲还有库存，分到这笔订单的仓库也可能一件都没有。</p>
+              <p>运营同事接到订单时，最方便拿到的就是订单号。我提出用它直接查询，结果页按仓库列出每件商品的可用数量。</p>
+              <p>我向技术支持确认了怎样读取各仓库的数据，把接口文档交给 IT 同事，再一起用实际订单核对查询结果。</p>
             </div>
           </aside>
 
-          <section class="browser-shell inv-poster stock-lab" aria-label="模拟订单分仓">
-            <div class="stock-top"><span>餐桌订单 · 1 张</span></div>
-            <div class="stock-total">全仓可用 <strong>5</strong> 张</div>
-            <div class="stock-choices" role="group" aria-label="选择订单所属仓库">
-              <button type="button" aria-pressed="false" data-branch="VIC" data-qty="3">VIC <b>3</b></button>
-              <button type="button" aria-pressed="false" data-branch="#9" data-qty="2">#9 <b>2</b></button>
-              <button type="button" aria-pressed="true" data-branch="QLD" data-qty="0">QLD <b>0</b></button>
-            </div>
-            <div class="stock-bottom"><span>点选发货仓</span><output aria-live="polite">QLD 可用 0 张，无法发货</output></div>
-          </section>
+          <div class="browser-shell"><button type="button" class="browser-viewport" data-zoom-src="assets/opt/inv-result-capture.webp" data-zoom-alt="商品库存查询结果" data-zoom-caption="按商品查询，查看库存合计和各仓库明细。" aria-label="放大查看商品库存查询结果">
+                <img src="assets/opt/inv-result-capture.webp" alt="商品库存查询结果" width="1458" height="858" loading="lazy" decoding="async">
+              </button></div>
         </article>
 
-        <!-- Chapter 03 -->
         <article class="live-panel grid" role="tabpanel" id="inv-panel-3" aria-labelledby="inv-tab-3" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
               <span class="stage-chapter-num">03</span>
-              <h2>仓库有货，网店却显示零。</h2>
+              <h2>查到的数量准确吗？</h2>
             </div>
             <div class="detail-card-body">
-              <p>另一次，我在 Cin7 里看得到库存，Shopify 上的同一件商品却显示售罄。重新同步了全部库存，数字还是零。</p>
-              <p>我把库存截图发给 Cin7，说明另一个仓库仍在使用，Shopify 里也有对应的地点。技术支持查到，两边都有这个仓库，但同步设置里漏了它们的对应关系。</p>
-              <p>我补上仓库映射，重新同步，确认网店恢复了库存显示。</p>
+              <p>核对数据时，我还发现了相反的情况。同一件商品，库存系统里有货，网店却显示售罄。</p>
+              <p>我把两边的库存截图发给技术支持。对方查到，两个系统都登记了同一座仓库，但两条记录没有关联。我补上关联，重新同步后，网店就能显示这座仓库的库存了。</p>
             </div>
           </aside>
 
-          <figure class="browser-shell inv-poster inv-map" aria-label="映射示意图。两个系统都有同一座仓库，补上对应关系后库存才恢复同步。">
+          <figure class="browser-shell inv-poster inv-map" aria-label="两个系统都有同一座仓库，补上对应关系后库存才恢复同步。">
             <svg viewBox="0 0 800 500" aria-hidden="true">
               <g font-size="37"><text x="60" y="84">Cin7</text><text x="586" y="84">Shopify</text></g>
               <g font-size="23" fill="#575753">
-                <text x="60" y="122">仓库</text><text x="586" y="122">网店地点</text>
-                <text x="60" y="218">仓库 A</text><text x="586" y="218">地点 A</text>
-                <text x="60" y="312">仓库 B</text><text x="586" y="312">地点 B</text>
-                <text x="60" y="406">仓库 C</text><text x="586" y="406">地点 C</text>
+                <text x="60" y="122">库存系统</text><text x="586" y="122">网店</text>
+                <text x="60" y="218">仓库 A</text><text x="586" y="218">仓库 A</text>
+                <text x="60" y="312">仓库 B</text><text x="586" y="312">仓库 B</text>
+                <text x="60" y="406">仓库 C</text><text x="586" y="406">仓库 C</text>
               </g>
               <g stroke="#151515" stroke-width="2" fill="none"><path d="M185 209H540m-14-10 14 10-14 10M185 397H540m-14-10 14 10-14 10"/></g>
               <path d="M185 303H286M441 303H540" stroke="#d9381e" stroke-width="3" stroke-dasharray="6 7"/>
               <g fill="#c4341c"><circle cx="185" cy="303" r="7"/><circle cx="540" cy="303" r="7"/>
-                <text x="364" text-anchor="middle" y="312" font-size="25">缺少映射</text>
+                <text x="364" text-anchor="middle" y="312" font-size="25">未关联</text>
               </g>
             </svg>
           </figure>
         </article>
 
-        <!-- Chapter 04 -->
         <article class="live-panel grid" role="tabpanel" id="inv-panel-4" aria-labelledby="inv-tab-4" hidden>
           <aside class="detail-green-card">
             <div class="detail-card-head">
               <span class="stage-chapter-num">04</span>
-              <h2>写入 1，读回来却是 0。</h2>
+              <h2>同事能自己查到什么？</h2>
             </div>
             <div class="detail-card-body">
-              <p>货从一个仓库发出，还没到另一个仓库，这段时间该怎么记录？我测试了 Cin7 的库存调整接口，试着把在途数量 <code>holdingQty</code> 设为 <code>1</code>。</p>
-              <p>接口返回成功，调整单也建好了。我用单号把这条记录查回来，字段值却是 <code>0</code>。</p>
-              <p>我把请求和读回结果交给 Cin7 核对。技术支持确认，这个字段在接口里只读。要让库存转为在途，需要先建仓间调货单，再登记发运。</p>
-            </div>
-          </aside>
-
-          <figure class="browser-shell inv-poster inv-api" aria-label="库存调整接口返回 HTTP 200，holdingQty 提交值为 1，读回值为 0。">
-            <div><span>holdingQty</span><span>HTTP 200</span></div>
-            <div class="api-numbers" aria-hidden="true"><span>1</span><span>→</span><span>0</span></div>
-            <div><span>POST　提交</span><span>GET　读回</span></div>
-          </figure>
-        </article>
-
-        <!-- Chapter 05 -->
-        <article class="live-panel grid" role="tabpanel" id="inv-panel-5" aria-labelledby="inv-tab-5" hidden>
-          <aside class="detail-green-card">
-            <div class="detail-card-head">
-              <span class="stage-chapter-num">05</span>
-              <h2>查到一个数字，怎么知道它对？</h2>
-            </div>
-            <div class="detail-card-body">
-              <p>为了让查询页能分仓显示库存，我向 Cin7 确认可以通过哪些接口读取各仓数据，把接口文档转给 IT 同事，一起核对查询逻辑。</p>
-              <p>核对结果时，我会拿同一件商品，对照 Shopify 和 Cin7 两边的数量，检查商品和仓库有没有对应上、最近一次同步有没有完成。</p>
-              <p>团队做出的查询页支持商品编号、商品名、订单号和箱标。查一件商品，就能并排看到 VIC、#9 和 QLD 三个仓库各有多少可用库存。</p>
-            </div>
-          </aside>
-
-          <div class="browser-shell"><button type="button" class="browser-viewport inventory-capture" data-zoom-src="assets/opt/full/inv-search.webp?v=20261218-original" data-zoom-alt="分仓库存查询" data-zoom-caption="按商品、订单号或箱标查询各仓库存。" aria-label="放大查看分仓库存查询">
-                <img src="assets/opt/inv-search.webp?v=20261218-original" srcset="assets/opt/sm/inv-search.webp?v=20261218-original 760w, assets/opt/inv-search.webp?v=20261218-original 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="分仓库存查询" width="1400" height="875" loading="lazy" decoding="async">
-              </button></div>
-        </article>
-
-        <!-- Chapter 06 -->
-        <article class="live-panel grid" role="tabpanel" id="inv-panel-6" aria-labelledby="inv-tab-6" hidden>
-          <aside class="detail-green-card">
-            <div class="detail-card-head">
-              <span class="stage-chapter-num">06</span>
-              <h2>同一张桌子，导购和仓库各查什么？</h2>
-            </div>
-            <div class="detail-card-body">
-              <p>在布里斯班展厅，顾客看中一张桌子，导购可以直接在平面图上点选样品，看本地有没有货，还是只有外州有货。</p>
-              <p>到了仓库，一张桌子可能分装在几个箱子里。同事可以先查分箱表，装车时再按车次扫描箱标，核对还有哪些订单没扫到。</p>
-              <p>以前群里那句“这件货在哪儿”，现在同事们可以从眼前的样品、订单或箱标直接查起。</p>
+              <p>运营同事输入订单号，就能核对负责发货的仓库还有多少货，不用再等群里回复。</p>
+              <p>公司还有线下展厅。导购在平面图上点选样品，就能查看哪里有货。仓库同事装车时逐箱扫码，还能核对每笔订单有没有装齐。</p>
             </div>
           </aside>
 
           <section class="browser-shell inventory-tour" aria-label="仓库与展厅功能导览" aria-roledescription="轮播">
             <div class="tour-screen">
-              <button class="inventory-capture" type="button" data-zoom-src="assets/opt/full/inv-box.webp?v=20261218-original" data-zoom-alt="分箱尺寸" data-zoom-caption="核对每款家具的箱数、尺寸和包装体积。" aria-label="放大查看分箱尺寸">
+              <button type="button" data-zoom-src="assets/opt/inv-map-capture.webp" data-zoom-alt="展厅地图" data-zoom-caption="按样品位置查看本地和外州的库存。" aria-label="放大查看展厅地图">
+                <img src="assets/opt/inv-map-capture.webp" alt="展厅地图" width="1458" height="870" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/full/inv-box.webp?v=20261218-original" data-zoom-alt="分箱尺寸" data-zoom-caption="核对每款家具的箱数、尺寸和包装体积。" aria-label="放大查看分箱尺寸" hidden>
                 <img src="assets/opt/inv-box.webp?v=20261218-original" srcset="assets/opt/sm/inv-box.webp?v=20261218-original 760w, assets/opt/inv-box.webp?v=20261218-original 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="分箱尺寸" width="1400" height="875" loading="lazy" decoding="async">
               </button>
-              <button type="button" data-zoom-src="assets/opt/full/inv-showroom.webp?v=20261218-clean" data-zoom-alt="展厅地图" data-zoom-caption="按样品位置查看本地和外州的库存。" aria-label="放大查看展厅地图" hidden>
-                <img src="assets/opt/inv-showroom.webp?v=20261218-clean" srcset="assets/opt/sm/inv-showroom.webp?v=20261218-clean 760w, assets/opt/inv-showroom.webp?v=20261218-clean 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="展厅地图" width="1400" height="875" loading="lazy" decoding="async">
-              </button>
-              <button type="button" data-zoom-src="assets/opt/full/inv-loading.webp?v=20261218-clean" data-zoom-alt="扫码装车" data-zoom-caption="核对每张订单应装和已扫的箱数。" aria-label="放大查看扫码装车" hidden>
-                <img src="assets/opt/inv-loading.webp?v=20261218-clean" srcset="assets/opt/sm/inv-loading.webp?v=20261218-clean 760w, assets/opt/inv-loading.webp?v=20261218-clean 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="扫码装车" width="1400" height="875" loading="lazy" decoding="async">
-              </button>
-              <button class="inventory-capture" type="button" data-zoom-src="assets/opt/full/inv-aging.webp?v=20261218-original" data-zoom-alt="库龄报告" data-zoom-caption="按存放天数查找积压的商品。" aria-label="放大查看库龄报告" hidden>
-                <img src="assets/opt/inv-aging.webp?v=20261218-original" srcset="assets/opt/sm/inv-aging.webp?v=20261218-original 760w, assets/opt/inv-aging.webp?v=20261218-original 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="库龄报告" width="1400" height="875" loading="lazy" decoding="async">
-              </button>
-              <button type="button" data-zoom-src="assets/opt/full/inv-pricing.webp?v=20261218-clean" data-zoom-alt="体积定价" data-zoom-caption="根据包装体积分摊海运费。" aria-label="放大查看体积定价" hidden>
-                <img src="assets/opt/inv-pricing.webp?v=20261218-clean" srcset="assets/opt/sm/inv-pricing.webp?v=20261218-clean 760w, assets/opt/inv-pricing.webp?v=20261218-clean 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="体积定价" width="1400" height="875" loading="lazy" decoding="async">
+              <button type="button" data-zoom-src="assets/opt/inv-trucks-capture.webp" data-zoom-alt="装车列表" data-zoom-caption="按仓库和车次查看装车进度。" aria-label="放大查看装车列表" hidden>
+                <img src="assets/opt/inv-trucks-capture.webp" alt="装车列表" width="1458" height="702" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="tour-bar">
               <div class="tour-info" aria-live="polite" aria-atomic="true">
-                <span class="tour-count mono">01 / 05</span>
-                <strong>分箱尺寸</strong>
+                <span class="tour-count mono">01 / 03</span>
+                <strong>展厅地图</strong>
               </div>
               <div class="tour-controls">
                 <button type="button" aria-label="上一张" data-tour-prev>←</button>
@@ -253,7 +188,7 @@
 
         <div class="stage-nav grid">
           <button type="button" class="stage-step-btn" data-step-prev>← 上一节</button>
-          <span class="stage-counter mono" data-step-counter>01 / 06</span>
+          <span class="stage-counter mono" data-step-counter>01 / 04</span>
           <button type="button" class="stage-step-btn" data-step-next>下一节 →</button>
         </div>
       </div>

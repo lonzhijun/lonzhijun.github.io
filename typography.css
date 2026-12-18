@@ -1,12 +1,108 @@
 /* Keep project artwork and titles independent of the reading measure. */
 .proj .proj-sub p:last-child,
-.method-item p, .experience p {
+.experience p {
   font-size:clamp(16px,1.24vw,19px);
   line-height:1.62;
   text-wrap:pretty;
 }
-.method-item h3 {margin-bottom:12px}
-.method-item p {max-width:22em;text-wrap:balance}
+/* About: headline, standfirst and both jobs share the same column starts. */
+.home .about {row-gap:clamp(64px,7vw,136px)}
+.home .experience-kicker,.home .experience {grid-row:2}
+.home .about-head {row-gap:clamp(16px,1.6vw,32px)}
+.home .about-kicker {grid-area:1/1/2/3}
+.home .about-lead {
+  grid-area:2/1/3/8;
+  margin:0;
+  font-size:6.65vw;
+  letter-spacing:-.065em;
+  align-self:center;
+}
+.home .about-lead .about-ai {
+  color:var(--accent);
+  font:500 1.57em/.68 var(--sans);
+  letter-spacing:-.07em;
+  vertical-align:-.03em;
+}
+.home .about-lead .verse {width:max-content;line-height:1.17;grid-column:3/-1;font-size:1.28em}
+.home .about-lead .verse:last-child {grid-column:1/-1;font-size:1em}
+.about-note {grid-area:2/8/3/-1;align-self:end;display:grid;grid-template-columns:subgrid;padding-bottom:.3em}
+.about-note p:first-child {
+  grid-column:1/-1;
+  font:500 clamp(23px,2.15vw,36px)/1.4 var(--serif);
+  letter-spacing:-.035em;
+  text-wrap:pretty;
+}
+.about-note p+p {
+  margin:clamp(20px,2.2vw,36px) 0 0 auto;
+  grid-column:2/-1;
+  font:400 clamp(16px,1.24vw,19px)/1.62 var(--sans);
+  color:var(--muted);
+  text-wrap:pretty;
+}
+@media(max-width:960px) {
+  .home .about {row-gap:56px}
+  .home .about-lead {grid-column:1/-1;font-size:11.65vw}
+  .home .about-lead .verse {grid-column:4/-1}
+  .about-note {grid-area:3/4/4/-1;padding:0;margin-top:14px}
+}
+@media(max-width:720px) {
+  .home .about-kicker {grid-column:1/-1}
+  .home .experience {grid-row:3;margin-top:-32px}
+  .home .about-lead {font-size:11.75vw}
+  .about-note {grid-column:1/-1}
+  .about-note p:first-child {font-size:clamp(19px,5.3vw,28px)}
+  .about-note p+p {margin-top:16px}
+}
+/* An open question stays in place while its answer unfolds. */
+.thoughts {
+  grid-area:1/1/2/-1;display:grid;grid-template-columns:subgrid;
+  align-items:baseline;row-gap:clamp(26px,3.2vw,56px);
+  scroll-margin-top:clamp(80px,10vh,112px);
+}
+.thoughts #thoughts-title {
+  grid-column:1/8;padding:0;margin-left:-.04em;
+  font:500 min(8.6vw,148px)/1.06 var(--serif);letter-spacing:-.07em;
+}
+#thoughts-title span {color:var(--accent)}
+.thought-signature {
+  grid-column:8/-1;font:400 clamp(24px,2.65vw,46px)/1 var(--serif);
+  letter-spacing:-.045em;white-space:nowrap;
+}
+.thought-list {grid-row:2;grid-column:3/-1;--indent:calc(10% + clamp(16px,2vw,32px) / 10)}
+.thought-list summary {
+  display:grid;grid-template-columns:var(--indent) 1fr auto;
+  align-items:center;min-height:48px;padding-block:.43em;
+  list-style:none;cursor:pointer;font:500 clamp(23px,2.18vw,38px)/1.28 var(--serif);
+  letter-spacing:-.04em;
+}
+.thought-list summary::-webkit-details-marker {display:none}
+.thought-list summary span:first-child {font:400 .7em/1 var(--serif);color:var(--accent-ink)}
+.thought-list summary i {width:.58em;display:grid;place-items:center}
+.thought-list summary i::before,.thought-list summary i::after {
+  content:"";grid-area:1/1;width:100%;height:2px;background:currentColor;
+}
+.thought-list summary i::after {transform:rotate(90deg)}
+.thought-list details[open] i::after {display:none}
+.thought-list details[open] summary,.thought-list summary:focus-visible {color:var(--accent-ink)}
+@media(hover:hover){.thought-list summary:hover {color:var(--accent-ink)}}
+.thought-body {
+  margin:.6em 1.5em 1.6em var(--indent);max-width:32em;
+  font:400 clamp(16px,1.24vw,19px)/1.7 var(--sans);color:var(--muted);
+}
+.thought-body p+p {margin-top:.75em}
+.thought-list summary span:nth-child(2) {text-wrap:balance;padding-right:.5em}
+.thought-list summary:focus-visible {outline:2px solid var(--accent-ink);outline-offset:3px}
+@media(max-width:960px) {
+  .thought-list {grid-column:1/-1;--indent:44px}
+  .thought-list summary {font-size:clamp(18px,2.75vw,26px)}
+}
+@media(max-width:720px) {
+  .thoughts #thoughts-title {font-size:11vw}
+  .thought-list {--indent:8.333vw}
+  .thought-signature {font-size:5.3vw;justify-self:end}
+  .thought-list summary {font-size:clamp(18px,4.9vw,23px);padding-block:.66em}
+  .thought-body {margin-top:.25em;margin-right:0}
+}
 .experience h3 {font-size:clamp(23px,2.05vw,32px);margin-bottom:10px}
 .experience-links {margin-top:12px;align-content:start}
 .experience-links strong {font-size:clamp(22px,1.85vw,29px);letter-spacing:-.025em}
@@ -19,9 +115,6 @@
   .work .proj.grid>.proj-sub {max-width:31em}
   .product-preview.talk-score {aspect-ratio:1.91}
   .about {row-gap:36px}
-  .method-triad {row-gap:24px}
-  .method-item h3 {font-size:clamp(30px,6.2vw,40px);margin:0 0 10px}
-  .method-item p {text-wrap:pretty}
   .experience-links strong {font-size:clamp(20px,5.6vw,26px)}
   .experience-links a {align-items:baseline;min-height:44px}
 }

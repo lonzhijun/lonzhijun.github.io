@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
   <link rel="stylesheet" href="product-preview.css?v=work-static">
   <script type="module" src="product-preview.js?v=work-static"></script>
-  <link rel="stylesheet" href="typography.css?v=1">
+  <link rel="stylesheet" href="typography.css?v=thoughts-3">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -55,7 +55,7 @@
       <nav class="bar-nav" aria-label="主导航">
         <a href="#intro">总览</a>
         <a href="#work">作品</a>
-        <a href="#about">方法</a>
+        <a href="#about">关于</a>
         <a href="#contact">联系</a>
         <button type="button" data-resume-link="assets/resume.pdf" aria-label="查看简历 PDF">简历</button>
       </nav>
@@ -92,13 +92,13 @@
     <section class="work wrap" id="work" aria-label="代表作品">
       <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
 
-      <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/kuplo-archive.webp">
+      <article class="proj grid" id="project-kuplo" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/kuplo-knowledge.webp">
         <span class="proj-num">01</span>
         <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
         <div class="proj-sub kuplo-story">
-          <p>AI 红人营销工作台</p>
-          <p>你确认博主名单，<br>它负责邀约和跟进。</p>
-          <p>我做了 Kuplo Agent，帮人手有限的小商家跟进每一次合作。它根据营销目标筛选博主，按你设定的规则发出邀约，遇到需要你拍板的事再交给你。</p>
+          <p>全流程红人营销 Agent</p>
+          <p>从一条私信，<br>到一次完整的合作。</p>
+          <p>我最初只想让 AI 帮我写英文回复。后来，我把筛选博主、发送邀约、协调到店和跟进发布做进了同一个工作台。</p>
         </div>
         <div class="proj-actions">
           <a class="read-case" href="creator-ops.html" aria-label="点击查看详情：Kuplo Agent">点击查看详情 <span aria-hidden="true">↗</span></a>
@@ -127,11 +127,11 @@
         </a>
       </article>
 
-      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
+      <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-result-capture.webp">
         <span class="proj-num">02</span>
         <h3 class="inventory-arc"><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
         <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
-          <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
+          <p>运营同事常在群里问一笔订单能不能发货。我和 IT 同事把三座仓库的库存放在同一页，输入订单号就能自己核对。</p>
         </div>
         <div class="proj-actions">
           <a class="read-case" href="inventory.html" aria-label="点击查看详情：库存查询系统">点击查看详情 <span aria-hidden="true">↗</span></a>
@@ -162,11 +162,11 @@
         </a>
       </article>
 
-      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/talk-dictation.webp">
+      <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/talk-engine.webp">
         <span class="proj-num">03</span>
         <h3><a href="talkwtf.html">TalkWTF</a></h3>
         <div class="proj-sub"><p class="project-lead">按住说话，<br>给 AI 派任务。</p>
-          <p>我给自己做了一款开源听写工具。后来又加了一个快捷键，让我能用语音给不同的 AI 助手派任务。</p>
+          <p>我在 Mac 上用 TalkWTF 听写，也用它给不同的 AI 助手发指令。说到一半切换窗口，指令仍会发到选好的对话里。</p>
         </div>
         <div class="proj-actions">
           <a class="read-case" href="talkwtf.html" aria-label="点击查看详情：TalkWTF">点击查看详情 <span aria-hidden="true">↗</span></a>
@@ -205,26 +205,54 @@
       </article>
     </section>
 
-    <!-- ============ ROOM 04 · MASTER KEY (3-Layer Method + Frontline Experience) ============ -->
-    <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about">
-      <div class="about-head">
-        <span class="about-kicker mono">工作方法</span>
-        <h2 class="about-lead" id="approach"><span class="verse">我做过一线运营，</span><span class="verse">也为运营团队<em>开发工具</em>。</span></h2>
-      </div>
-      <div class="method-triad" aria-label="代码、AI 和人的分工">
-        <article class="method-item">
-          <h3>交给代码</h3>
-          <p>我把规则明确的操作写进程序。运营同事输入订单号，就能核对三座仓库的可用库存。</p>
-        </article>
-        <article class="method-item">
-          <h3>交给 AI</h3>
-          <p>我先用真实案例测试 AI 能否读懂上下文。博主问门店地址，AI 就能根据门店资料直接回复。</p>
-        </article>
-        <article class="method-item">
-          <h3>留给人</h3>
-          <p>博主想改期，已付的押金怎么办？系统会暂停回复，把相关对话和待确认的问题交给负责人判断。</p>
-        </article>
-      </div>
+    <!-- About and experience -->
+    <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about" aria-label="关于">
+      <section class="thoughts" id="thoughts" aria-labelledby="thoughts-title">
+        <h2 id="thoughts-title"><span id="approach"></span>我还在想<span>。</span></h2>
+        <span lang="en" class="thought-signature">Magic I Want U</span>
+        <div class="thought-list">
+          <details>
+            <summary><span aria-hidden="true">01</span><span>为什么一件简单的事，需要这么多人参与？</span><i aria-hidden="true"></i></summary>
+            <div class="thought-body">
+              <p>远程做家具电商时，群里常有人问「今天这单能发吗？」有时，回答这个问题只差一个数字。负责发货的仓库还剩几件？</p>
+              <p>后来，我和 IT 同事把三座仓库的库存放在同一页。运营输入订单号，自己就能查。</p>
+              <p>现在遇到一件要等人回复的事，我会先想，我需要的是他的判断，还是只有他才看得到的信息？</p>
+            </div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">02</span><span>如果从一开始就有 AI，工作流程会有什么不同？</span><i aria-hidden="true"></i></summary>
+            <div class="thought-body">
+              <p>以前跟进博主合作，我把私信截图拼在一起，提醒自己下一步该找谁。做 Kuplo 的第一版时，我让 AI 帮我拟回复，却给自己留了一份老差事，读完对话再更新进度。</p>
+              <p>后来我才想到，AI 为了写这条回复，已经把对话读了一遍。为什么不让它同时记下谈妥了什么、还在等谁？</p>
+              <p>现在再看那张进度表，我会先问，哪些信息只有人知道，哪些其实已经写在对话里了？</p>
+            </div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">03</span><span>业务人员也能做工具了，IT 团队的角色会怎么变？</span><i aria-hidden="true"></i></summary>
+            <div class="thought-body">
+              <p>做库存系统时，我向技术支持核实了发货规则，把读取库存的接口文档交给 IT 同事，再一起拿实际订单核对结果。</p>
+              <p>后来做 TalkWTF，我不会写代码，也能把需求讲给 AI，在自己的 Mac 上反复试，直到用得顺手。</p>
+              <p>下次和 IT 同事合作，我想带着一个能试的版本去讨论。哪些地方可以先由我试出来，哪些决定需要他们从第一天就参与？</p>
+            </div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">04</span><span>一个人的工具，如何成为一群人的工具？</span><i aria-hidden="true"></i></summary>
+            <div class="thought-body">
+              <p>我知道博主说「周二能来」以后，还得问门店有没有空位。换一个人接手，光看最后几句私信，他能知道这一步做过没有吗？</p>
+              <p>我给 Kuplo 设计了合作剧本，让运营人员写下自己的规则。但 Kuplo 是我离职后做的，还没在真实的博主合作中用过。</p>
+              <p>我想请另一位运营接手一段模拟合作。我先不解释，只让他看剧本和档案。他知道下一步该找谁吗？他还得回来问我什么？</p>
+            </div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">05</span><span>当实现越来越容易，怎么判断什么值得做？</span><i aria-hidden="true"></i></summary>
+            <div class="thought-body">
+              <p>做 TalkWTF，起初我只想把说的话变成字。用久了才发现，给几个 AI 助手派任务时，最打断思路的往往是找窗口、翻对话。</p>
+              <p>我给常用对话绑了快捷键。后来对话多了，快捷键又记不住。于是我给每个助手写明分工，让 TalkWTF 根据任务选择助手。</p>
+              <p>对我来说，第一个检验很简单。等新鲜劲过去，下次碰到同样的事，我还会主动用它吗？</p>
+            </div>
+          </details>
+        </div>
+      </section>
 
       <span class="experience-kicker mono">工作经历</span>
       <div class="experience" id="experience">
@@ -253,7 +281,7 @@
       <section class="contact wrap grid" aria-label="联系方式">
         <h2 class="contact-title">一起做点什么？</h2>
         <div class="contact-side">
-          <p class="contact-lede">我在寻找 AI 应用落地、业务系统实施和 FDE 相关岗位。</p>
+          <p class="contact-lede">我在寻找 AI BP、AI 业务运营和企业 AI 应用落地相关岗位。</p>
         </div>
 
         <div class="channel channel-email">
