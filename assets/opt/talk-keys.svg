@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <defs>
+    <linearGradient id="porcelain">
+      <stop stop-color="#c5bfb1"/><stop offset=".045" stop-color="#ede9de"/><stop offset=".14" stop-color="#b6ad9c"/>
+      <stop offset=".72" stop-color="#b2a78f"/><stop offset=".9" stop-color="#a69b89"/><stop offset=".98" stop-color="#857760"/><stop offset="1" stop-color="#988e79"/>
+    </linearGradient>
+    <radialGradient id="ivory" cx=".29" cy=".23" r=".84">
+      <stop stop-color="#e8e6df"/><stop offset=".7" stop-color="#f4f2ea"/><stop offset="1" stop-color="#fffdf5"/>
+    </radialGradient>
+    <linearGradient id="graphite">
+      <stop stop-color="#262623"/><stop offset=".06" stop-color="#444442"/><stop offset=".18" stop-color="#1c1c19"/>
+      <stop offset=".75" stop-color="#10100d"/><stop offset=".91" stop-color="#13130e"/><stop offset=".97" stop-color="#060603"/><stop offset="1" stop-color="#191912"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".45" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".4" stop-color="#faf9f2"/><stop offset="1" stop-color="#bab4a7"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".28" y2="1">
+      <stop stop-color="#6c6d6b"/><stop offset=".42" stop-color="#3a3a38"/><stop offset="1" stop-color="#171715"/>
+    </linearGradient>
+    <radialGradient id="carbon" cx=".42" cy=".62" r=".72">
+      <stop stop-color="#242423"/><stop offset=".74" stop-color="#313130"/><stop offset="1" stop-color="#474746"/>
+    </radialGradient>
+    <filter id="shadow" x="-60%" y="-60%" width="240%" height="260%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="contact" x="-40%" y="-40%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="cap" d="M32 0H176Q204 0 207 29L216 175Q218 211 184 212H34Q-1 212 0 178L3 29Q4 0 32 0"/>
+    <g id="shade" fill="#4b2600">
+      <use href="#cap" transform="translate(17 27)" filter="url(#shadow)" opacity=".45"/>
+      <use href="#cap" transform="translate(3 5)" filter="url(#contact)" opacity=".56"/>
+    </g>
+  </defs>
+  <g transform="translate(87 299) rotate(-12 108 106)">
+    <use href="#shade"/>
+    <use href="#cap" fill="url(#porcelain)"/>
+    <rect x="3" y="-2" width="203" height="188" rx="30" fill="url(#rim)"/>
+    <rect x="6" y="1" width="197" height="181" rx="28" fill="url(#ivory)"/>
+    <path d="M56 62H84L122 121H153M121 62H153" fill="none" stroke="#202020" stroke-width="10"/>
+  </g>
+  <g transform="translate(282 103) rotate(10 108 106) scale(.94)">
+    <use href="#shade"/>
+    <use href="#cap" fill="url(#graphite)"/>
+    <rect x="3" y="-2" width="203" height="188" rx="30" fill="url(#edge)"/>
+    <rect x="6" y="1" width="197" height="181" rx="28" fill="url(#carbon)"/>
+    <path d="M66 132L98 49H111L143 132H131L122 108H86L78 132ZM90 98H119L104 59Z" fill="#f8f7f2" fill-rule="evenodd"/>
+  </g>
+</svg>

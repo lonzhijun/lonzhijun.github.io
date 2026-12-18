@@ -1,6 +1,6 @@
 // Zero-height inline blocks mark the alphabetic baseline across typefaces.
 const cover = document.querySelector('.intro');
-const fields = ['line-1','line-2','line-3','sig','note > span','note p','p1','p2'];
+const fields = ['line-1','line-2','line-3','sig','p1','p2'];
 function markBaseline(el) {
   const probe = document.createElement('i');
   probe.className = 'baseline-probe';
@@ -16,7 +16,6 @@ cover.classList.toggle('show-grid',preview);
 function snapCover() {
   const style = getComputedStyle(cover);
   const beat = parseFloat(style.getPropertyValue('--beat'));
-  const leading = parseFloat(style.getPropertyValue('--leading'));
   const phone = matchMedia('(max-width:720px)').matches;
   const sideBySide = !phone && matchMedia('(min-aspect-ratio:1/1)').matches;
   const origin = cover.getBoundingClientRect().top;
@@ -30,20 +29,14 @@ function snapCover() {
   });
   const target = measured.map(y => Math.round(y / beat) * beat);
   if (sideBySide) target[3] = target[2];
-  // The final line of the note meets the title on wide screens. On phones
-  // its first line shares the signature baseline instead.
-  if (phone) target[4] = target[3];
-  else if (target[1]-target[0] >= 72) target[4] = target[0] - 56;
-  target[5] = target[4] + 32;
-  if (!phone) target[7] = target[6] + 2 * leading;
-  alignLines(cover, lines, measured, target, [target[5]+24]);
+  alignLines(cover, lines, measured, target);
 }
 
-function alignLines(section, items, measured, target, extra = []) {
+function alignLines(section, items, measured, target) {
   items.forEach(({el},i) => el.style.setProperty('--adjust',(target[i]-measured[i])+'px'));
   if (!preview) return;
   section.querySelectorAll('.baseline-guide').forEach(line=>line.remove());
-  for (const y of new Set([...target,...extra])) {
+  for (const y of new Set(target)) {
     const rule = document.createElement('div');
     rule.className = 'baseline-guide';
     rule.style.top = y+'px';
@@ -55,10 +48,10 @@ function alignLines(section, items, measured, target, extra = []) {
 const spreads = Array.from(document.querySelectorAll('.proj, .about, .closing'), section => {
   section.classList.toggle('show-grid',preview);
   const items = Array.from(section.querySelectorAll(
-    '.proj-num, .proj-role, h3, .proj-sub, .proj-proof, .proj-actions a, ' +
-    '.verse, .about-kicker, .about-focus > span, .about p, .method-num, .method-proof, ' +
-    '.experience-kicker, .experience article > span, .contact-kicker, .contact-lede, ' +
-    '.channel > .mono, .channel-main, .channel-btn, .channel-note, .footer li, .footer p, .back-top-btn'
+    '.proj-num, h3, .proj-sub, .proj-actions a, ' +
+    '.verse, .about-kicker, .about p, ' +
+    '.experience-kicker, .experience-links a, .contact-lede, ' +
+    '.channel-main, .channel-btn, .footer-github, .back-top-btn'
   ), markBaseline);
   return {section,items};
 });

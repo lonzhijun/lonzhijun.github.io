@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2=".28" y2="1">
+      <stop stop-color="#090d26"/><stop offset=".47" stop-color="#182a77"/><stop offset=".8" stop-color="#556dff"/><stop offset="1" stop-color="#bccaff"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#fffdeb"/><stop offset=".18" stop-color="#ffdfb1"/><stop offset=".38" stop-color="#ffab8a" stop-opacity=".94"/><stop offset="1" stop-color="#ee8dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#06091f"/><stop offset=".74" stop-color="#101955"/><stop offset=".94" stop-color="#345cff"/><stop offset=".99" stop-color="#94cfff"/><stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#fff" stop-opacity=".14"/><stop offset=".35" stop-color="#fffdf9"/><stop offset=".76" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#8ebeff" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="dust" width="373" height="241" patternUnits="userSpaceOnUse" fill="#fff">
+      <path d="M61 94h3v3h-3zM221 186h2v2h-2zM174 9h1v1h-1zM349 68h2v2h-2zM255 44h2v2h-2z"/>
+      <path opacity=".45" d="M6 133h2v2H6zM113 49h2v2h-2zM171 85h3v3h-3zM230 97h2v2h-2zM301 145h2v2h-2zM68 169h2v2h-2zM86 231h2v2h-2zM132 156h2v2h-2zM326 216h3v3h-3zM22 52h2v2h-2z"/>
+    </pattern>
+    <path id="star" d="M0-30Q1-2 22 0Q1 2 0 30Q-1 2-22 0Q-1-2 0-30" fill="#fff9dd"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#dust)" d="M0 0h1600v1000H0z"/>
+  <ellipse cx="310" cy="830" rx="800" ry="384" fill="url(#dawn)"/>
+  <ellipse cx="835" cy="1304" rx="1332" ry="491" transform="rotate(7 835 1304)" fill="url(#planet)"/>
+  <g transform="rotate(-27 800 500)" fill="none" stroke="url(#trail)">
+    <ellipse cx="800" cy="500" rx="1000" ry="305" stroke-width="2"/>
+    <ellipse cx="800" cy="500" rx="1040" ry="335" opacity=".6"/>
+    <ellipse cx="800" cy="500" rx="1100" ry="403" opacity=".45"/>
+  </g>
+  <use href="#star" transform="translate(160 287) scale(.76)"/>
+  <use href="#star" transform="translate(124 321) scale(.34)"/>
+  <use href="#star" transform="translate(1494 425) scale(.9)"/>
+  <use href="#star" transform="translate(1188 56) scale(.46)"/>
+  <use href="#star" transform="translate(131 586) scale(1.16)"/>
+</svg>

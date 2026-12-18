@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kuplo Agent · 龙致君作品集</title>
-  <meta name="description" content="我在墨尔本一家门店负责邀请海外博主来店拍内容，每天被重复的私信和来回传话占满。于是我把合作规则写成文档，做了一个工作台：自动查看私信、按规则回复常见问题，难办的事留给我决定。">
+  <meta name="description" content="在墨尔本做红人营销时，我每天都在博主和门店之间来回传话。我借助 AI 做了 Kuplo，一款帮我筛选博主、发送邀约和跟进发布的开源 Mac 工作台。">
   <meta property="og:title" content="Kuplo Agent · 龙致君作品集">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="shortcut icon" href="favicon.ico?v=2">
+  <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
   <meta name="theme-color" content="#111113">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
-  <link rel="preload" as="image" href="assets/opt/creator-home.webp?v=20261201-2" imagesrcset="assets/opt/sm/creator-home.webp?v=20261201-2 760w, assets/opt/creator-home.webp?v=20261201-2 1400w" imagesizes="(max-width: 960px) 92vw, 64vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/opt/kuplo-archive.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=6" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=6" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
-  <link rel="stylesheet" href="site.css?v=20261217-8">
+  <link rel="stylesheet" href="site.css?v=20261218-22">
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
-  <script src="site.js?v=20261217-8" defer></script>
+  <script src="site.js?v=20261218-9" defer></script>
 </head>
 <body class="case case-creator">
   <a class="skip" href="#main">跳到正文</a>
@@ -30,11 +30,9 @@
   <header class="case-hero">
     <div class="case-field" data-project-ascii="stars" aria-hidden="true"></div>
     <div class="bar wrap">
-      <a class="bar-id" href="index.html" aria-label="龙致君 首页">龙致君</a>
+      <a class="bar-id" href="index.html" aria-label="龙致君 首页"></a>
       <nav class="bar-nav" aria-label="主导航">
-        <a href="index.html#project-kuplo">← 作品</a>
-        <a href="assets/resume.pdf" data-resume-link>简历</a>
-        <a lang="en" href="https://github.com/lonzhijun" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="index.html#project-kuplo">← 返回作品</a>
       </nav>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg>
@@ -45,14 +43,12 @@
     <div class="case-hero-inner wrap grid">
       <div class="case-hero-main">
         <h1>Kuplo Agent</h1>
-        <p class="case-lede">把规则清晰的私信值班交给 AI，把关键判断留给自己。</p>
+        <p class="case-lede">在墨尔本做红人营销时，我每天都在博主和门店之间来回传话。我借助 AI 做了 Kuplo，一款帮我筛选博主、发送邀约和跟进发布的开源 Mac 工作台。</p>
       </div>
       <div class="case-meta">
         <span class="case-index">01 / 03</span>
-        <p class="case-context">墨尔本门店 · AI 边界与拟人运营</p>
-        <p class="case-scope mono">43 份规则文档 · 11 个任务模板 · 4 路并发值班</p>
         <div class="case-hero-links">
-          <a class="text-link" href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 kuplo.app <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://kuplo.app" target="_blank" rel="noopener noreferrer">kuplo.app <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -61,16 +57,16 @@
 
   <main id="main" class="wrap">
 
-    <section class="live-switcher" data-case-switcher aria-label="Kuplo Agent 功能模块">
+    <section class="live-switcher" data-case-switcher aria-label="Kuplo Agent 设计与开发过程">
       <div class="live-dir">
         <h2 class="live-dir-heading"><span aria-hidden="true">1.</span><span class="nw">章节目录</span></h2>
         <div class="live-dir-list" role="tablist" aria-label="切换项目章节">
-          <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="true" aria-controls="co-panel-1"><span class="live-tab-label">工作台总览</span></button>
-          <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" aria-controls="co-panel-2"><span class="live-tab-label">规则知识库</span></button>
-          <button type="button" class="live-tab" role="tab" id="co-tab-3" aria-selected="false" aria-controls="co-panel-3"><span class="live-tab-label">拟人化话术</span></button>
-          <button type="button" class="live-tab" role="tab" id="co-tab-4" aria-selected="false" aria-controls="co-panel-4"><span class="live-tab-label">私信自动值班</span></button>
-          <button type="button" class="live-tab" role="tab" id="co-tab-5" aria-selected="false" aria-controls="co-panel-5"><span class="live-tab-label">运营任务模板</span></button>
-          <button type="button" class="live-tab" role="tab" id="co-tab-6" aria-selected="false" aria-controls="co-panel-6"><span class="live-tab-label">人工介入边界</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-1" aria-selected="true" aria-controls="co-panel-1"><span class="live-tab-label">工作现场</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-2" aria-selected="false" aria-controls="co-panel-2"><span class="live-tab-label">从助手到 Agent</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-3" aria-selected="false" aria-controls="co-panel-3"><span class="live-tab-label">合作流程</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-4" aria-selected="false" aria-controls="co-panel-4"><span class="live-tab-label">与 AI 共建</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-5" aria-selected="false" aria-controls="co-panel-5"><span class="live-tab-label">试用与交付</span></button>
+          <button type="button" class="live-tab" role="tab" id="co-tab-6" aria-selected="false" aria-controls="co-panel-6"><span class="live-tab-label">产品导览</span></button>
         </div>
       </div>
 
@@ -78,13 +74,14 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-1" aria-labelledby="co-tab-1">
           <div class="stage-copy">
             <span class="stage-chapter-num">01</span>
-            <h2>谈合作不累，天天当传话筒才累。</h2>
-            <p>我在墨尔本的 Yuki House 门店，负责邀请海外博主来店里体验并拍摄内容。从挑选博主、发邀请、约时间、提醒到店，到最后收回素材、剪成短视频，整个流程都是我一个人做。每个月要发布 20 条左右博主内容，每周还要剪 3 条品牌视频。</p>
-            <p>最耗精力的是 Instagram 私信：同样的预约规则一天要解释好几遍，还要把博主的话转告客服，再把客服排好的时间转回给博主。聊天记录散在私信、群聊和表格里，我感觉自己快成了复读机。</p>
+            <h2>我曾靠拼截图跟进每一位博主。</h2>
+            <p>在 Yuki House，我每月要跟进约 20 条博主内容。博主在 Instagram 问档期，我去群里问门店。等门店回了，我再翻回那条私信。</p>
+            <p>为了记住谁还在等我，我把博主的名字和最后几句对话截图，拼在 Mac 的无边记里。可每次改期，截图就过时了。</p>
+            <p>那时我已经常用 AI 帮我写邮件。我想，能不能让它直接参与私信，帮我把这些合作跟下去？</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-home.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 工作台首页" data-zoom-caption="Kuplo 首页：值班状态、卡住等我决定的事、知识库和浏览器是否就绪，一眼都能看到；也可以直接布置新任务。">
-              <img src="assets/opt/creator-home.webp?v=20261201-2" srcset="assets/opt/sm/creator-home.webp?v=20261201-2 760w, assets/opt/creator-home.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 工作台首页" width="1400" height="732" decoding="async" fetchpriority="high">
+            <button type="button" class="stage-plate kuplo-art art-archive" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 私信档案" data-zoom-caption="谁在等门店确认，谁还没交原片，都记在各自的对话里。（演示数据）">
+              <span class="kuplo-window"><img src="assets/opt/kuplo-archive.webp" alt="Kuplo · 私信档案。谁在等门店确认，谁还没交原片，都记在各自的对话里。" width="2320" height="1408" decoding="async" fetchpriority="high"></span>
             </button>
           </figure>
         </article>
@@ -92,13 +89,14 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-2" aria-labelledby="co-tab-2" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">02</span>
-            <h2>规则只记在脑子里，就没人能帮你。</h2>
-            <p>在让程序自动回私信之前，我先把平时靠记忆的合作规则，拆成一份份清楚的文档：通用规则、怎么判断对方想问什么、可以预约的时间、拍摄要交付什么、有哪些服务项目、改期和退款怎么处理。随着业务变化，文档陆续增加到了 43 份。</p>
-            <p>像“能约哪家店”“什么时候收押金”“要发什么内容”这些规则写清楚以后，修改会马上生效，下一条私信就会按新规则回复。</p>
+            <h2>回复写好了，下一步还得我来。</h2>
+            <p>受 NotebookLM 启发，我把合作规则和常用回复整理成知识库，让 AI 有据可查。起初我想让它自动跟进，但当时的接口限制了回复时间，我先做了一个跟随聊天窗口的 Copilot。</p>
+            <p>点开博主的对话，它就能结合上下文拟好英文回复，由我确认发送。可回到看板，我还得手动标记合作进度。</p>
+            <p>既然 AI 已经读完对话，为什么还要我再读一次？我决定让它判断合作到了哪一步、接下来该等谁回复。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-scenarios.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 场景剧本列表" data-zoom-caption="场景剧本：问合作形式、推荐项目、预约到店、发布与素材、改期取消、付费报价，各写成一份大白话文件，改完下一条私信就生效。">
-              <img src="assets/opt/creator-scenarios.webp?v=20261201-2" srcset="assets/opt/sm/creator-scenarios.webp?v=20261201-2 760w, assets/opt/creator-scenarios.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 场景剧本列表" width="1400" height="732" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate kuplo-art art-knowledge" data-zoom-src="assets/opt/kuplo-knowledge.webp" data-zoom-alt="Kuplo · 知识库" data-zoom-caption="把门店资料、预约规则和拍摄要求整理成回复依据。（演示数据）">
+              <span class="kuplo-window"><img src="assets/opt/kuplo-knowledge.webp" alt="Kuplo · 知识库。把门店资料、预约规则和拍摄要求整理成回复依据。" width="2320" height="1408" decoding="async" loading="lazy"></span>
             </button>
           </figure>
         </article>
@@ -106,13 +104,14 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-3" aria-labelledby="co-tab-3" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">03</span>
-            <h2>自动回复最怕有机器味，要像一个靠谱的熟人在聊天。</h2>
-            <p>很多自动回复一眼就能被看出来：要么太长，像在发公告；要么答非所问。所以我在工作台里做了一个“说话风格”设置页：左边选身份、称呼、语言、语气和每条消息最多几句话，右边自动生成一份清单，每次发消息前都要按它检查一遍。</p>
-            <p>清单里写的，都是我自己回私信的经验：先回应对方刚说的话，再往下推进；能短就短；内容多就拆成两三条短消息；对方不高兴时，不乱发表情。</p>
+            <h2>博主说周二有空，门店呢？</h2>
+            <p>博主愿意来，门店还有空位，双方确认预约。这三件事，我过去都得从聊天记录里逐一核对。</p>
+            <p>我把门店资料和合作条款放进知识库，把何时询问档期、何时停下来等人确认写进剧本。每位博主都有独立档案，记录已确认的事实和下一步。</p>
+            <p>运营人员可以自己修改知识库和剧本。换一个品牌，也能按自己的目标筛选博主，确认名单后再交给 Kuplo 邀约和跟进。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-tone.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 说话风格与图灵测试规则" data-zoom-caption="说话风格：左边设置身份、自称、称呼和语气，右边自动生成助手读到的回复规则。">
-              <img src="assets/opt/creator-tone.webp?v=20261201-2" srcset="assets/opt/sm/creator-tone.webp?v=20261201-2 760w, assets/opt/creator-tone.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 说话风格与图灵测试规则" width="1400" height="732" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate kuplo-art art-stages" data-zoom-src="assets/opt/kuplo-stages.webp" data-zoom-alt="Kuplo · 合作剧本" data-zoom-caption="等门店确认空位，再回复博主。（演示数据）">
+              <span class="kuplo-window"><img src="assets/opt/kuplo-stages.webp" alt="Kuplo · 合作剧本。等门店确认空位，再回复博主。" width="2320" height="1408" decoding="async" loading="lazy"></span>
             </button>
           </figure>
         </article>
@@ -120,13 +119,14 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-4" aria-labelledby="co-tab-4" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">04</span>
-            <h2>用不了官方接口，就让程序在浏览器里查看私信。</h2>
-            <p>Instagram 很少开放私信的官方接口，正常途径用不了。所以我让程序直接操作我电脑上的 Chrome 浏览器，做了一个“值班”面板：一个总调度（值班长）带着 4 个可以同时工作的窗口，定时查看收件箱、读取最新聊天，按规则文档起草英文回复，并把每一步记录下来。</p>
-            <p>分工很清楚：定时查看、同时处理几个对话、避免重复回复、读写网页，这些固定步骤交给普通程序；只有读懂博主发来的长段英文、按文档写回复、判断对方有没有特殊要求，才交给 AI。</p>
+            <h2>每回一条私信，都要读完整本剧本吗？</h2>
+            <p>我借助 Codex 和 Claude，在 DeepSeek Harness 上搭起了值班系统。多个工位可以同时拟稿，再由一个浏览器依次发送。</p>
+            <p>用起来我发现，哪怕博主只问个地址，每开一段会话也要重复加载大量规则。我和 Codex 研究了 LangBot 处理对话历史的方式，给日常私信加了一条更轻的处理路径。</p>
+            <p>Bot 读取近期消息、联系人档案和相关规则，保留所有还没回复的消息。遇到退款、投诉等复杂情况，再交回完整的 Agent 处理。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-duty.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 私信值班台" data-zoom-caption="私信值班台：值班长盯着 Instagram 和 TikTok 收件箱并负责发送，3 个工位各自在想怎么回一段对话；待发回复排队发出，随时可以取消。">
-              <img src="assets/opt/creator-duty.webp?v=20261201-2" srcset="assets/opt/sm/creator-duty.webp?v=20261201-2 760w, assets/opt/creator-duty.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 私信值班台" width="1400" height="896" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate kuplo-art art-desks" data-zoom-src="assets/opt/kuplo-desks.webp" data-zoom-alt="Kuplo · 私信值班台" data-zoom-caption="四个回复工位与两个收件箱 Bot，当前处于休息状态。（演示数据）">
+              <span class="kuplo-window"><img src="assets/opt/kuplo-desks.webp" alt="Kuplo · 私信值班台。四个回复工位与两个收件箱 Bot，当前处于休息状态。" width="2320" height="1530" decoding="async" loading="lazy"></span>
             </button>
           </figure>
         </article>
@@ -134,13 +134,14 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-5" aria-labelledby="co-tab-5" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">05</span>
-            <h2>不只回私信，每天重复的运营工作也能一键开始。</h2>
-            <p>私信这部分稳定以后，我把每天都要做的运营工作也整理成了 11 个任务模板：按城市和领域找博主、评估是否适合合作、起草邀请私信、整理没回复的跟进名单、核对合作规则、回顾当天的工作。</p>
-            <p>每次开始工作，不用再从头写一大段要求，点开对应的模板，交给助手去做就行。</p>
+            <h2>“需要你处理。”我该去哪儿接手？</h2>
+            <p>每做完一版，我都会亲自用。早期有些常规问题也要我逐条确认。我就用具体的例子跟 AI 说清楚权限。问地址可以按资料答，付了押金又要临时改期，就留给我判断。</p>
+            <p>有一次，Kuplo 提醒我处理网页验证，我却找不到那个页面。我让 Codex 逐个检查接管入口。现在点开待办就能回到原网页，接手期间，后台也不会切走。</p>
+            <p>我把 Kuplo 免费提供给了 Yuki House 使用，也开放了项目源码。</p>
           </div>
           <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-templates.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 11 个日常运营任务模板" data-zoom-caption="任务模板：找博主、评估是否合适、写邀请、跟进和每日回顾，做成 11 张可以一键开始的卡片。">
-              <img src="assets/opt/creator-templates.webp?v=20261201-2" srcset="assets/opt/sm/creator-templates.webp?v=20261201-2 760w, assets/opt/creator-templates.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 11 个日常运营任务模板" width="1400" height="732" decoding="async" loading="lazy">
+            <button type="button" class="stage-plate kuplo-art art-handoff" data-zoom-src="assets/opt/kuplo-handoff.webp" data-zoom-alt="Kuplo · 人工接管" data-zoom-caption="博主已付押金，想把预约改到周五。Kuplo 留给我确认。（演示数据）">
+              <span class="kuplo-window"><img src="assets/opt/kuplo-handoff.webp" alt="Kuplo · 人工接管。博主已付押金，想把预约改到周五。Kuplo 留给我确认。" width="2320" height="1480" decoding="async" loading="lazy"></span>
             </button>
           </figure>
         </article>
@@ -148,15 +149,53 @@
         <article class="live-panel grid" role="tabpanel" id="co-panel-6" aria-labelledby="co-tab-6" hidden>
           <div class="stage-copy">
             <span class="stage-chapter-num">06</span>
-            <h2>常见问题交给工具，超出范围的事一定留给人。</h2>
-            <p>我从一开始就定好了边界：遇到网站的安全验证、对方只发了图片或视频没有文字，或者涉及退押金、临时改期、特殊条件，助手一律不自己回复。</p>
-            <p>它会把原因和之前的对话整理成一条“需要你处理”的待办。我点开看一眼就能决定，不用再一个个翻几十个聊天窗口。</p>
+            <h2>认识 Kuplo Agent</h2>
+            <p>Kuplo 是我为小团队做的开源 AI 红人营销工作台，运行在 Mac 上。</p>
+            <p>说说想找什么样的博主，Kuplo 会先整理一份候选名单。你确认后，它就按你的知识库和剧本发出邀约，记住每位博主的进度，到时间再跟进。</p>
+            <p>哪几位还没回信？谁在等门店确认？直接问负责这个收件箱的 Bot。碰到临时改期，你可以随时接手。</p>
           </div>
-          <figure class="stage-visual">
-            <button type="button" class="stage-plate" data-zoom-src="assets/opt/full/creator-handoff.webp?v=20261201-2" data-zoom-alt="Kuplo Agent 需要你处理页面" data-zoom-caption="需要你处理：要求延期发布、只发了分享没有文字、问孕期能不能做护理，这类超出规则的事集中列出等我决定，处理完交还助手；右边是值班日志。">
-              <img src="assets/opt/creator-handoff.webp?v=20261201-2" srcset="assets/opt/sm/creator-handoff.webp?v=20261201-2 760w, assets/opt/creator-handoff.webp?v=20261201-2 1400w" sizes="(max-width: 960px) 92vw, 64vw" alt="Kuplo Agent 需要你处理页面" width="1400" height="800" decoding="async" loading="lazy">
-            </button>
-          </figure>
+          <section class="stage-visual kuplo-tour" aria-label="Kuplo 功能" aria-roledescription="轮播">
+            <div class="tour-screen">
+              <button type="button" data-zoom-src="assets/opt/kuplo-tour-lucy.webp" data-zoom-alt="Kuplo · 对话助手" data-zoom-caption="问 Lucy，谁还在等门店确认档期。（演示数据）" aria-label="放大查看对话助手">
+                <img src="assets/opt/kuplo-tour-lucy.webp" alt="对话助手" width="2320" height="1408" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-tour-discovery.webp" data-zoom-alt="Kuplo · 发现博主" data-zoom-caption="用一句话说明地区、内容方向和粉丝量，先筛选，再联系。（演示数据）" aria-label="放大查看发现博主" hidden>
+                <img src="assets/opt/kuplo-tour-discovery.webp" alt="发现博主" width="2320" height="1530" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-tour-rules.webp" data-zoom-alt="Kuplo · 知识库" data-zoom-caption="把预约、改期和押金规则写进知识库，供助手查阅。（演示数据）" aria-label="放大查看知识库" hidden>
+                <img src="assets/opt/kuplo-tour-rules.webp" alt="知识库" width="2320" height="1408" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-tour-playbook.webp" data-zoom-alt="Kuplo · 合作剧本" data-zoom-caption="设定合作目标、推进顺序，以及什么时候交给人。（演示数据）" aria-label="放大查看合作剧本" hidden>
+                <img src="assets/opt/kuplo-tour-playbook.webp" alt="合作剧本" width="2320" height="1408" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-tour-bot.webp" data-zoom-alt="Kuplo · Bot 设置" data-zoom-caption="给每个收件箱设定回复身份和长期指令。（演示数据）" aria-label="放大查看Bot 设置" hidden>
+                <img src="assets/opt/kuplo-tour-bot.webp" alt="Bot 设置" width="2320" height="1480" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-desks.webp" data-zoom-alt="Kuplo · 私信值班" data-zoom-caption="多个工位同时拟稿，消息按顺序发出。（演示数据）" aria-label="放大查看私信值班" hidden>
+                <img src="assets/opt/kuplo-desks.webp" alt="私信值班" width="2320" height="1530" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-archive.webp" data-zoom-alt="Kuplo · 私信档案" data-zoom-caption="随时查看每位博主的合作进度和待办事项。（演示数据）" aria-label="放大查看私信档案" hidden>
+                <img src="assets/opt/kuplo-archive.webp" alt="私信档案" width="2320" height="1408" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-zoom-src="assets/opt/kuplo-handoff.webp" data-zoom-alt="Kuplo · 人工接手" data-zoom-caption="遇到例外，先看对方原话，再决定怎么回。（演示数据）" aria-label="放大查看人工接手" hidden>
+                <img src="assets/opt/kuplo-handoff.webp" alt="人工接手" width="2320" height="1480" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="tour-bar">
+              <div class="tour-info" aria-live="polite" aria-atomic="true">
+                <span class="tour-count mono">01 / 08</span>
+                <strong>对话助手</strong>
+                <p>问 Lucy，谁还在等门店确认档期。</p>
+              </div>
+              <div class="tour-controls">
+                <button type="button" aria-label="上一张" data-tour-prev>←</button>
+                <button type="button" aria-label="播放轮播" data-tour-play>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg>
+                </button>
+                <button type="button" aria-label="下一张" data-tour-next>→</button>
+              </div>
+            </div>
+          </section>
         </article>
 
         <div class="stage-nav grid">
@@ -168,15 +207,11 @@
     </section>
   </main>
 
-  <nav class="case-next" aria-label="关联项目">
+  <nav class="case-next" aria-label="下一个作品">
     <div class="case-next-inner wrap grid">
-      <div class="case-rel-meta">
-        <span class="label-next mono">项目关联 · 01 → 02</span>
-        <p class="case-rel-note">把零散经验写成 43 份规则文档的做法，源自我在跨州电商查清库存与分仓口径的实战。</p>
-        <a class="text-link case-rel-other" href="talkwtf.html">或看 03 · TalkWTF（原生语音与 AI 路由）↗</a>
-      </div>
+      <div class="case-rel-meta"><span class="label-next mono">下一个作品</span></div>
       <a class="case-next-link" href="inventory.html">
-        <strong class="case-next-title">多仓库存查询系统</strong>
+        <strong class="case-next-title">多仓库存与履约系统</strong>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>

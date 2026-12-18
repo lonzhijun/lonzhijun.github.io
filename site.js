@@ -226,76 +226,42 @@ if (tocWrap) {
 
 // Homepage expanded horizontal top bar contrast polarity (zero-reflow via cached blue section offsets)
 const homeBar = document.querySelector("[data-home-bar]");
-let syncHomeBarPolarityAt = null;
 if (homeBar) {
-  const blueSections = [...document.querySelectorAll(".hero, .closing")];
-  let barMidOffset = 38;
-  let blueRanges = [];
+  const closing = document.querySelector(".closing");
   let barRaf = 0;
 
-  const measureBlueRanges = () => {
-    const sy = window.scrollY;
-    const barRect = homeBar.getBoundingClientRect();
-    barMidOffset = barRect.top + barRect.height * 0.5;
-    blueRanges = blueSections.map((sec) => {
-      const r = sec.getBoundingClientRect();
-      return { top: sy + r.top, bottom: sy + r.bottom };
-    });
+  // Use the live boundary as the responsive grid settles after a resize.
+  const updateBar = () => {
+    barRaf = 0;
+    const bar = homeBar.getBoundingClientRect();
+    const onPaper = !closing || closing.getBoundingClientRect().top > bar.top + bar.height / 2;
+    homeBar.classList.toggle("is-on-paper", onPaper);
+  };
+  const scheduleBar = () => {
+    if (!barRaf) barRaf = requestAnimationFrame(updateBar);
   };
 
-  syncHomeBarPolarityAt = (scrollY) => {
-    const sampleY = scrollY + barMidOffset;
-    let overBlue = false;
-    for (let i = 0; i < blueRanges.length; i++) {
-      if (sampleY >= blueRanges[i].top && sampleY <= blueRanges[i].bottom) {
-        overBlue = true;
-        break;
-      }
-    }
-    homeBar.classList.toggle("is-on-paper", !overBlue);
-  };
-
-  const scheduleBarPolarity = () => {
-    if (!barRaf) {
-      barRaf = requestAnimationFrame(() => {
-        barRaf = 0;
-        syncHomeBarPolarityAt(window.scrollY);
-      });
-    }
-  };
-
-  const remeasureBar = () => {
-    measureBlueRanges();
-    syncHomeBarPolarityAt(window.scrollY);
-  };
-
-  window.addEventListener("scroll", scheduleBarPolarity, { passive: true });
-  window.addEventListener("resize", remeasureBar, { passive: true });
-  window.addEventListener("load", remeasureBar, { once: true });
-  document.fonts?.ready?.then(remeasureBar);
-  remeasureBar();
+  window.addEventListener("scroll", scheduleBar, { passive: true });
+  window.addEventListener("resize", scheduleBar, { passive: true });
+  new ResizeObserver(scheduleBar).observe(document.body);
+  updateBar();
 }
 
-// Homepage passive active-nav tracking + room compass + smooth anchor / back-to-top actions
+// Homepage passive active-nav tracking + smooth anchor / back-to-top actions
 const snapNodes = [...document.querySelectorAll("[data-snap-node]")];
 if (snapNodes.length) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const navLinks = [...document.querySelectorAll('.home-bar .bar-nav a[href^="#"]')];
-  const roomStatus = document.querySelector("[data-room-status]");
   const closingNode = document.querySelector(".closing[data-snap-node]");
   const backTopBtns = [...document.querySelectorAll("[data-back-to-top]")];
 
   const setActiveNode = (node) => {
     const target = node?.getAttribute("data-nav-target") || "";
-    const roomLabel = node?.getAttribute("data-room-label") || "";
     for (const link of navLinks) {
       const active = Boolean(target) && link.hash === target;
       link.classList.toggle("active-nav", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
-    }
-    if (roomStatus && roomLabel) {
-      roomStatus.textContent = roomLabel;
     }
   };
 
@@ -383,7 +349,88 @@ for (const switcher of document.querySelectorAll("[data-case-switcher]")) {
 
   if (prevBtn) prevBtn.addEventListener("click", () => activate(activeIndex - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => activate(activeIndex + 1));
-  activate(activeIndex);
+  const linkedTab = tabs.findIndex(tab => tab.id && location.hash === "#" + tab.id);
+  activate(linkedTab >= 0 ? linkedTab : activeIndex);
+}
+
+// Selecting a branch changes allocation only. These values are illustrative.
+for (const lab of document.querySelectorAll(".stock-lab")) {
+  const options = [...lab.querySelectorAll("[data-branch]")];
+  const total = options.reduce((sum, el) => sum + Number(el.dataset.qty), 0);
+  lab.querySelector("strong").textContent = total;
+  for (const option of options) {
+    option.addEventListener("click", () => {
+      for (const button of options) button.setAttribute("aria-pressed", String(button === option));
+      const { branch, qty } = option.dataset;
+      lab.querySelector("output").textContent =
+        `${branch} 可用 ${qty} 张，${Number(qty) >= 1 ? "可以发货" : "无法发货"}`;
+    });
+  }
+}
+
+// Product tour. Playback is opt-in and stops when the reader leaves the chapter.
+for (const tour of document.querySelectorAll(".kuplo-tour, .inventory-tour")) {
+  const screen = tour.querySelector(".tour-screen");
+  const slides = [...screen.querySelectorAll("[data-zoom-src]")];
+  const info = tour.querySelector(".tour-info");
+  const play = tour.querySelector("[data-tour-play]");
+  let current = 0;
+  let timer = null;
+
+  function showSlide(step) {
+    const focused = document.activeElement === slides[current];
+    slides[current].hidden = true;
+    current = (current + step + slides.length) % slides.length;
+    const slide = slides[current];
+    slide.hidden = false;
+    if (focused) slide.focus({preventScroll:true});
+    const pad = n => String(n).padStart(2, "0");
+    info.querySelector(".tour-count").textContent = pad(current + 1) + " / " + pad(slides.length);
+    info.querySelector("strong").textContent = slide.querySelector("img").alt;
+    const description = info.querySelector("p");
+    if (description) description.textContent = slide.dataset.zoomCaption;
+  }
+  function setPlaying(on) {
+    clearInterval(timer);
+    timer = on ? setInterval(() => showSlide(1), 5000) : null;
+    info.setAttribute("aria-live", on ? "off" : "polite");
+    play.setAttribute("aria-label", on ? "暂停轮播" : "播放轮播");
+    play.querySelector("path").setAttribute("d", on ? "M3 2h4v12H3zM9 2h4v12H9z" : "M4 2L14 8L4 14Z");
+  }
+  function move(step) {
+    setPlaying(false);
+    showSlide(step);
+  }
+  play.addEventListener("click", () => setPlaying(timer === null));
+  tour.querySelector("[data-tour-prev]").addEventListener("click", () => move(-1));
+  tour.querySelector("[data-tour-next]").addEventListener("click", () => move(1));
+  tour.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  screen.addEventListener("focusin", () => setPlaying(false));
+  screen.addEventListener("click", () => setPlaying(false));
+  let start;
+  screen.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  screen.addEventListener("touchend", event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+      if (event.cancelable) event.preventDefault();
+      move(dx < 0 ? 1 : -1);
+    }
+    start = null;
+  }, {passive:false});
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) setPlaying(false);
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) setPlaying(false);
+  }).observe(screen);
 }
 
 // Image cache warmer with decode() so switching tabs or opening lightbox never flickers

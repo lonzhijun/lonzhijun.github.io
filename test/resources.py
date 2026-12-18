@@ -14,7 +14,12 @@ class Document(HTMLParser):
         if 'id' in attrs:
             assert attrs['id'] not in self.ids, f'duplicate id: {self.path}: {attrs["id"]}'
             self.ids.add(attrs['id'])
-        for attr in ['href', 'src', 'aria-controls']:
+        # Lightbox content is filled from the selected zoom trigger at runtime.
+        if tag == 'img' and 'data-lightbox-img' in attrs and not attrs.get('src'):
+            return
+        if 'data-zoom-src' in attrs:
+            assert attrs.get('data-zoom-alt'), f'missing zoom description in {self.path}'
+        for attr in ['href', 'src', 'data-zoom-src', 'aria-controls']:
             if attr in attrs:
                 self.refs.append((attr, attrs[attr]))
         if tag == 'img':
@@ -30,6 +35,8 @@ for path, doc in docs.items():
             assert ref in doc.ids, f'missing controlled panel: {ref}'
             continue
         url = urlsplit(ref)
+        if attr == "href" and url.scheme == "mailto" and not url.netloc and "@" in url.path:
+            continue
         if url.scheme or url.netloc:
             assert url.scheme == 'https', f'insecure external reference: {ref}'
             continue
