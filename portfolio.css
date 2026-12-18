@@ -78,6 +78,10 @@
 .proj-flip.grid>.proj-stage {grid-area:1/1/4/8;align-self:end;aspect-ratio:1.48;margin-top:72px}
 .proj-flip.grid>.proj-sub {grid-area:2/9/3/-1}
 .proj-flip.grid>.proj-actions {grid-area:3/9/4/-1}
+.inventory-stamp {color:var(--ink)}
+.inventory-stamp svg {display:block;width:100%;fill:currentColor;font:500 22px var(--sans);letter-spacing:0}
+.inventory-stamp .display {font-family:var(--serif);font-weight:400;letter-spacing:-.06em}
+.inventory-stamp .red {fill:var(--accent)}
 .proj .inventory-capture img {top:11%;left:0;width:95%;box-shadow:none}
 .proj .stock-barcode {height:11%}
 

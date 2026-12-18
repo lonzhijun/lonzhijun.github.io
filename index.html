@@ -22,8 +22,10 @@
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=20261218-2" defer></script>
   <script src="cover-grid.js?v=contents-1" type="module"></script>
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=20261218-stamp">
   <link rel="stylesheet" href="contents-study.css?v=4">
+  <link rel="stylesheet" href="kuplo-overprint.css">
+  <script type="module" src="kuplo-overprint.js"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -79,25 +81,50 @@
           <a href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="proj-stage project-visual kuplo-cover" href="creator-ops.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/opt/kuplo-discovery.webp" alt="Kuplo Agent 创作者搜索窗口，按地区、内容方向和粉丝量筛选博主" width="2320" height="1530" loading="lazy" decoding="async">
-        </a>
+        <div class="proj-stage project-visual kuplo-cover">
+          <button class="plate" id="overprint" type="button" aria-label="展开 Kuplo 私信名单" aria-description="五条演示私信中，Ivy Chen 的改期和押金问题需要你确认。" aria-pressed="false">
+            <span class="names" aria-hidden="true">
+              <span class="entry"><b>@Nora Lane</b><small>等待门店确认</small><time>05:40</time></span>
+              <span class="entry"><b>@Ivy Chen</b><small>需要你处理 ↘</small><time>05:28</time></span>
+              <span class="entry"><b>@Ella West</b><small>等待发布 Reel</small><time>05:16</time></span>
+              <span class="entry"><b>@Maya Li</b><small>咨询合作项目</small><time>05:04</time></span>
+              <span class="entry"><b>@June Bell</b><small>等待交付原片</small><time>04:52</time></span>
+            </span>
+            <span class="note" aria-hidden="true" lang="en">
+              <q><span>Could we</span><span>move my</span><span>booking to</span><span><em>Friday?</em> I’ve</span><span>already paid</span><span>the deposit.</span></q>
+            </span>
+            <span class="decision"><img src="assets/opt/kuplo-handoff.webp" alt="Kuplo 把改期和保留押金的决定交给人，演示数据" width="2320" height="1480" loading="lazy" decoding="async"></span>
+          </button>
+        </div>
       </article>
 
       <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
         <span class="proj-num">02</span>
-        <h3><a href="inventory.html">多仓库存<span class="inventory-line">与履约系统</span></a></h3>
+        <h3><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
         <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
           <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
         </div>
         <div class="proj-actions">
           <a class="read-case" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="proj-stage project-visual inventory-capture" href="inventory.html" tabindex="-1" aria-hidden="true">
-          <svg class="stock-barcode" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 100H320" stroke="#c2d6ff" stroke-width="200" stroke-dasharray="2 3 1 8 5 2 1 1 2 4 9 2 3 7 2 1 2 6 11 3 1 2 4 8 2 2 3 1 1 4 6 3 2 12 1 2 7 1 1 5 3 2 2 7 13 2 1 2 3 4 6 2 1 4 3 9 2 1 6 2 1 3 5 1 3 9 1 2 2 5 8 3"/>
+        <a class="proj-stage inventory-stamp" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张">
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <g style="font-size:184px;letter-spacing:-.07em">
+              <text x="-6" y="140">VIC</text>
+              <text x="202" y="295">#9</text>
+              <text x="-6" y="450" class="red">QLD</text>
+            </g>
+            <g class="display" text-anchor="end" style="font-size:189px">
+              <text x="772" y="140">03</text>
+              <text x="772" y="295">02</text>
+              <text x="772" y="450" class="red">00</text>
+            </g>
+            <g transform="translate(0 488)">
+              <path d="M0 15H142" stroke="currentColor" stroke-width="30"
+                    stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
+              <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
+            </g>
           </svg>
-          <img src="assets/opt/inv-aging.webp?v=20261218-original" srcset="assets/opt/sm/inv-aging.webp?v=20261218-original 760w, assets/opt/inv-aging.webp?v=20261218-original 1400w" sizes="(max-width: 960px) 92vw, 68vw" alt="多仓库存与履约系统，按仓库和库位查看库龄（实机截图，演示数据）" width="1400" height="875" loading="lazy" decoding="async">
         </a>
       </article>
 

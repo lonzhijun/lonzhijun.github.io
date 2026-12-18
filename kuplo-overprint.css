@@ -1,0 +1,85 @@
+.kuplo-cover .plate {position:absolute;inset:0;overflow:hidden}
+#project-kuplo .kuplo-cover .plate[hidden] {display:none}
+.proj .kuplo-cover:has(.plate:not([hidden]):not(#original)) {background:none}
+.kuplo-cover .plate:not(#original) img {border-radius:0;max-width:none;box-shadow:none;outline:0;transition:none;filter:none}
+/* B — typeset five entries from Kuplo's demo inbox. */
+:is(#archive, #overprint .names) {display:grid;grid-template-rows:repeat(5,1fr);color:var(--ink);font:500 2.1cqw/1.25 var(--sans)}
+:is(#archive, #overprint .names) .entry {display:grid;grid-template-columns:51.6% 32% 1fr;align-items:baseline;align-content:center}
+.kuplo-cover .entry b {font:400 7.65cqw/.98 var(--serif);letter-spacing:-.055em;white-space:nowrap}
+.kuplo-cover .entry small {font-size:1em;white-space:nowrap}
+.kuplo-cover .entry time {justify-self:end;font:400 2.6cqw/1 var(--sans);font-variant-numeric:tabular-nums}
+.kuplo-cover .entry:nth-child(2) {color:var(--accent)}
+.kuplo-cover .entry:nth-child(2) b {padding-left:10cqw}
+.kuplo-cover .entry:nth-child(2) small {font-size:2.65cqw}
+.kuplo-cover .entry:nth-child(2) time {font-size:3.1cqw}
+/* C — the incoming message faces the exact decision screen. */
+:is(#handoff,#overprint) {display:grid;grid-template-columns:35.5% 1fr;gap:3.2%;align-items:stretch}
+:is(#handoff,#overprint) .note {display:flex;flex-direction:column;justify-content:space-between;padding-block:1cqw;font:500 2.25cqw/1.2 var(--sans)}
+.kuplo-cover .note q {font:400 6.1cqw/.98 var(--serif);letter-spacing:-.04em;quotes:none}
+.kuplo-cover .note em {font-style:normal;color:var(--accent)}
+:is(#handoff,#overprint) .decision {position:relative;overflow:hidden}
+@media(max-width:960px){
+  :is(#archive, #overprint .names) .entry {grid-template-columns:62% 1fr}
+  .kuplo-cover .entry b {font-size:9.3cqw}
+  .kuplo-cover .entry small,.kuplo-cover .entry:nth-child(2) small {font-size:max(12px,3cqw);justify-self:end}
+  .kuplo-cover .entry time {display:none}
+}
+/* D — the rows stay mounted throughout, including on a mid-motion reversal. */
+#overprint {
+  --settle:cubic-bezier(.22,.68,.19,1);
+  width:100%;height:100%;text-align:left;color:var(--ink);
+  outline-offset:-2px;touch-action:manipulation;
+}
+#overprint .names {position:absolute;inset:0}
+#overprint .entry:nth-child(1) {--row:0;--x:0cqw;--y:.8cqw}
+#overprint .entry:nth-child(2) {--row:1;--x:2.5cqw;--y:.4cqw}
+#overprint .entry:nth-child(3) {--row:2;--x:1cqw;--y:-.5cqw}
+#overprint .entry:nth-child(4) {--row:3;--x:0cqw;--y:-1cqw}
+#overprint .entry:nth-child(5) {--row:4;--x:.5cqw;--y:-1.5cqw}
+#overprint b {
+  transform:translate(var(--x),var(--y));
+  transition:transform .95s var(--settle) calc((4 - var(--row)) * 38ms);
+}
+#overprint .entry :is(small,time) {
+  opacity:0;transform:translateX(-3cqw);
+  transition:opacity .24s,transform .36s;
+}
+#overprint .note {position:relative;justify-content:center;white-space:nowrap}
+#overprint q span {
+  display:block;
+  transition:transform .78s var(--settle),opacity .65s;
+  transition-delay:calc(.17s + var(--line) * 40ms);
+}
+#overprint q span:nth-child(1) {--line:0}
+#overprint q span:nth-child(2) {--line:1}
+#overprint q span:nth-child(3) {--line:2}
+#overprint q span:nth-child(4) {--line:3}
+#overprint q span:nth-child(5) {--line:4}
+#overprint q span:nth-child(6) {--line:5}
+/* Isolate the full decision panel and title, leaving the app sidebar and log outside. */
+#overprint .decision {
+  background:#191919;
+  transition:transform .84s var(--settle) .08s;
+}
+.kuplo-cover #overprint img {
+  width:164%;left:-49.5%;top:50%;transform:translateY(-48.6%);
+  clip-path:inset(0 0 10% 0);
+}
+#overprint[aria-pressed="true"] .decision {transform:translateX(101%);transition-delay:.14s}
+#overprint[aria-pressed="true"] b {transform:none;transition-delay:calc(.12s + var(--row) * 52ms)}
+#overprint[aria-pressed="true"] q span {
+  opacity:0;transform:translateX(15cqw);
+  transition-delay:calc(var(--line) * 48ms);
+}
+#overprint[aria-pressed="true"] .entry :is(small,time) {
+  opacity:1;transform:none;
+  transition:opacity .56s,transform .72s var(--settle);
+  transition-delay:calc(.43s + var(--row) * 65ms);
+}
+@media(max-width:960px){
+  #overprint .note q {font-size:6.25cqw}
+  #overprint b {transform-origin:left center;transform:translate(var(--x),var(--y)) scale(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  #overprint * {transition:none!important}
+}

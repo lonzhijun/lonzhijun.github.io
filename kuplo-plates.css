@@ -1,0 +1,32 @@
+/* Only the study changes the site navigation. */
+.home-bar .bar-nav {grid-column:5/12;gap:clamp(14px,2.4vw,36px)}
+.bar-nav a[aria-current] {color:var(--accent)}
+.bar-nav a {line-height:32px}
+.home-bar .bar-right {grid-column:12/-1}
+@media(max-width:720px){
+  .bar-nav span {display:none}
+  .home-bar .bar-nav {gap:clamp(10px,3vw,22px);font-size:16px}
+  .home-bar .bar-nav a {min-width:23px;text-align:center}
+}
+/* A — discard chrome, keep the search field, mascot and first prompts. */
+.kuplo-cover #search img {width:140%;left:-35%;top:-27%}
+html[data-theme="dark"] .proj .kuplo-cover #search img {filter:invert(1) hue-rotate(180deg)}
+.kuplo-cover #handoff img {width:157%;left:-45.5%;top:-8%}
+@media(max-width:960px){
+  .kuplo-cover #search img {width:149%;left:-40.5%;top:-22%}
+  #handoff .note {font-size:3cqw}
+  .note q {font-size:6.6cqw}
+  .kuplo-cover #handoff img {top:-2%}
+}
+.home-bar .bar-nav a::after {display:none}
+
+#archive a.entry:is(:hover,:focus-visible) b {transform:translateX(1.2cqw)}
+#archive a.entry:focus-visible {outline-offset:-2px}
+#handoff:focus-visible {outline-offset:-2px}
+
+@media(min-width:721px) and (max-width:960px){
+  .home-bar .bar-nav {gap:1.5vw;font-size:14px}
+}
+@media(max-width:370px){
+  .home-bar .bar-nav {gap:5px}
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN" class="poster">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>库存查询系统 · 配图试排</title>
+  <meta name="description" content="你好！我是龙致君，有跨境电商、独立站和海外 KOL 运营经验。目前，我专注于用 AI 优化业务流程，正在寻找 AI 应用落地或业务系统实施方向的工作机会。我从一线工作中反复出现的问题入手，拆解流程，找出最费时、最容易出错的环节，再把解决办法做成团队能直接用的工具。">
+  <meta property="og:title" content="龙致君作品集">
+  <meta property="og:description" content="让业务与 AI 迸发奇妙反应。">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rhymes-display-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/genryu-moon-site.woff2?v=11" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-book.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=11" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
+  <link rel="stylesheet" href="site.css?v=20261218-22">
+  <script src="ascii-controller.js?v=20261216-1" defer></script>
+  <script src="motion.js?v=20261129-2" defer></script>
+  <script src="project-ascii.js?v=worker-ascii-4" defer></script>
+  <script src="site.js?v=20261218-2" defer></script>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="contents-study.css?v=4">
+
+
+  <link rel="stylesheet" href="kuplo-plates.css?v=4">
+  <style>
+    .proof {position:relative;color:var(--ink)}
+    .proof svg {display:block;width:100%;fill:currentColor;font:500 22px var(--sans);letter-spacing:0}
+    .proof .display {font-family:var(--serif);font-weight:400;letter-spacing:-.06em}
+    .proof .red {color:var(--accent);fill:currentColor}
+    .proof .massive {font-size:556px}
+    .proof .slide {transition:transform 1.1s cubic-bezier(.22,.7,.15,1)}
+    .proof:is(:hover,:focus-visible) .five {transform:translateX(-24px)}
+    .proof:is(:hover,:focus-visible) .zero {transform:translateX(24px)}
+    .proof:is(:hover,:focus-visible) .barcode {transform:scaleY(.72)}
+    @media (max-width:960px) {
+      .home-bar .bar-nav {grid-column:4/12}
+      .bar-nav span {display:none}
+    }
+    .proof[hidden],.inventory-capture[hidden] {display:none}
+    @media(prefers-reduced-motion:reduce){.proof .slide{transition:none}}
+  </style>
+</head>
+<body class="home">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="home-bar is-on-paper" data-home-bar>
+    <div class="home-bar-inner wrap grid">
+      <a class="bar-id" href="index.html#intro" aria-label="龙致君作品集 首页"></a>
+      <nav class="bar-nav" aria-label="比较 库存 配图">
+        <a id="label" href="#label">A<span>　箱标</span></a>
+        <a id="zero" href="#zero">B<span>　落差</span></a>
+        <a id="depot" href="#depot">C<span>　分仓</span></a>
+        <a id="hybrid" href="#hybrid">D<span>　仓标</span></a>
+        <a id="stamp" href="#stamp">E<span>　角标</span></a>
+        <a id="original" href="#original">原图</a>
+      </nav>
+      <div class="bar-right">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+          <span class="theme-toggle-label" data-theme-label>深色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="work wrap" id="work" aria-label="代表作品">
+      <div class="work-field" data-project-ascii="stars" aria-hidden="true"></div>
+
+      <article class="proj proj-flip grid" id="project-inventory" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
+        <span class="proj-num">02</span>
+        <h3><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
+        <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
+          <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
+        </div>
+        <div class="proj-actions">
+          <a class="read-case" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="proj-stage proof" data-design="label" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张" hidden>
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <svg x="0" y="0" width="788" height="289" viewBox="0 0 320 200" preserveAspectRatio="none">
+              <path class="slide barcode" d="M0 100H320" stroke="currentColor" stroke-width="200" stroke-dasharray="2 3 1 8 5 2 1 1 2 4 9 2 3 7 2 1 2 6 11 3 1 2 4 8 2 2 3 1 1 4 6 3 2 12 1 2 7 1 1 5 3 2 2 7 13 2 1 2 3 4 6 2 1 4 3 9 2 1 6 2 1 3 5 1 3 9 1 2 2 5 8 3"/>
+            </svg>
+            <text y="322" textLength="786" lengthAdjust="spacing">D I N I N G　T A B L E　/　V I C　0 3　　# 9　0 2　　Q L D　0 0</text>
+            <text class="display" y="502" style="font-size:202px">Stock</text>
+            <text class="display red" x="493" y="502" style="font-size:202px">× 5</text>
+          </svg>
+        </a>
+        <a class="proj-stage proof" data-design="zero" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张" hidden>
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <text y="24">三仓合计</text>
+            <text y="24" x="786" text-anchor="end" class="red">订单所属仓 QLD</text>
+            <path d="M325 260h130m-52-52 52 52-52 52" fill="none" stroke="currentColor" stroke-width="11"/>
+            <g class="display massive">
+              <text x="18" y="448" class="slide five">5</text>
+              <text x="472" y="448" class="slide red zero">0</text>
+            </g>
+            <text y="532">VIC　03</text><text x="314" y="532">#9　02</text>
+            <text y="532" x="786" text-anchor="end" class="red">QLD　00</text>
+          </svg>
+        </a>
+        <a class="proj-stage proof" data-design="depot" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张" hidden>
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <g style="font-size:210px;letter-spacing:-.07em">
+              <text x="-6" y="159">VIC</text>
+              <text x="202" y="338">#9</text>
+              <text x="-6" y="512" class="red">QLD</text>
+            </g>
+            <g class="display" text-anchor="end" style="font-size:211px">
+              <text x="772" y="159">03</text>
+              <text x="772" y="338">02</text>
+              <text x="772" y="512" class="red">00</text>
+            </g>
+          </svg>
+        </a>
+        <a class="proj-stage proof" data-design="hybrid" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张" hidden>
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <!-- Three, two and zero label impressions, matching the demo stock. -->
+            <defs>
+              <path id="box-mark" d="M0 0H82" stroke="currentColor" stroke-width="142"
+                    stroke-dasharray="3 3 1 4 7 3 2 2 3 6 1 3 5 2 8 3 2 4 1 2 4 3 2 2 6 5"/>
+            </defs>
+            <g>
+              <use href="#box-mark" x="288" y="88"/>
+              <use href="#box-mark" x="384" y="88"/>
+              <use href="#box-mark" x="480" y="88"/>
+              <use href="#box-mark" x="384" y="267"/>
+              <use href="#box-mark" x="480" y="267"/>
+            </g>
+            <g style="font-size:210px;letter-spacing:-.07em">
+              <text x="-6" y="159">VIC</text>
+              <text x="108" y="338">#9</text>
+              <text x="-6" y="512" class="red">QLD</text>
+            </g>
+            <g class="display" text-anchor="end" style="font-size:211px">
+              <text x="772" y="159">03</text>
+              <text x="772" y="338">02</text>
+              <text x="772" y="512" class="red">00</text>
+            </g>
+          </svg>
+        </a>
+        <a class="proj-stage proof" data-design="stamp" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张" hidden>
+          <svg viewBox="0 0 800 540" aria-hidden="true">
+            <g style="font-size:184px;letter-spacing:-.07em">
+              <text x="-6" y="140">VIC</text>
+              <text x="202" y="295">#9</text>
+              <text x="-6" y="450" class="red">QLD</text>
+            </g>
+            <g class="display" text-anchor="end" style="font-size:189px">
+              <text x="772" y="140">03</text>
+              <text x="772" y="295">02</text>
+              <text x="772" y="450" class="red">00</text>
+            </g>
+            <g transform="translate(0 488)">
+              <path d="M0 15H142" stroke="currentColor" stroke-width="30"
+                    stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
+              <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
+            </g>
+          </svg>
+        </a>
+        <a hidden data-design="original" class="proj-stage project-visual inventory-capture" href="inventory.html" tabindex="-1" aria-hidden="true">
+          <svg class="stock-barcode" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 100H320" stroke="#c2d6ff" stroke-width="200" stroke-dasharray="2 3 1 8 5 2 1 1 2 4 9 2 3 7 2 1 2 6 11 3 1 2 4 8 2 2 3 1 1 4 6 3 2 12 1 2 7 1 1 5 3 2 2 7 13 2 1 2 3 4 6 2 1 4 3 9 2 1 6 2 1 3 5 1 3 9 1 2 2 5 8 3"/>
+          </svg>
+          <img src="assets/opt/inv-aging.webp?v=20261218-original" srcset="assets/opt/sm/inv-aging.webp?v=20261218-original 760w, assets/opt/inv-aging.webp?v=20261218-original 1400w" sizes="(max-width: 960px) 92vw, 68vw" alt="库存查询系统，按仓库和库位查看库龄（实机截图，演示数据）" width="1400" height="875" loading="lazy" decoding="async">
+        </a>
+      </article>
+    </section>
+  </main>
+  <script>
+    const choices = [...document.querySelectorAll('.bar-nav a')];
+    function showDesign() {
+      const choice = choices.find(a => a.hash === location.hash) || document.getElementById('stamp');
+      for (const link of choices) {
+        if (link === choice) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const panel of document.querySelectorAll('[data-design]')) {
+        panel.hidden = panel.dataset.design !== choice.hash.slice(1);
+      }
+    }
+    window.addEventListener('hashchange', showDesign);
+    showDesign();
+  </script>
+</body>
+</html>
