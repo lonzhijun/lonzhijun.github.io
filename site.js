@@ -227,7 +227,7 @@ if (tocWrap) {
 // Homepage expanded horizontal top bar contrast polarity (zero-reflow via cached blue section offsets)
 const homeBar = document.querySelector("[data-home-bar]");
 if (homeBar) {
-  const closing = document.querySelector(".closing");
+  const closing = document.querySelector(".closing [data-reveal]") || document.querySelector(".closing");
   let barRaf = 0;
 
   // Use the live boundary as the responsive grid settles after a resize.

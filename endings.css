@@ -1,0 +1,137 @@
+/* Contact band and colophon shared by the back covers. */
+#contact {
+  --fire:#f54a2c;
+  padding-block:clamp(96px,13svh,150px) 22px;
+  gap:clamp(16px,3svh,32px);
+}
+#contact .contact {row-gap:15px;align-items:baseline}
+#contact .contact-title {display:block;grid-area:1/1/2/7;font-size:min(5.5vw,80px);line-height:1.1}
+#contact .contact-side {grid-area:2/1/3/6;margin:0;max-width:none}
+#contact .contact-lede {font-size:clamp(14px,1.15vw,17px);text-wrap:pretty}
+#contact .channel-email {display:contents}
+#contact .channel-email a {grid-area:1/7/2/-1}
+#contact .channel-main {margin:0;font-size:min(4.1vw,62px);letter-spacing:-.042em}
+#contact .channel-btn {display:block;grid-area:2/7/3/9;justify-self:start;font-size:15px;color:#fff}
+#contact .channel-btn:hover {color:#ff765e}
+#contact .channel-btn::after {content:' ↗';color:var(--fire)}
+#contact .channel-wechat {grid-area:2/9/3/-1;margin:0}
+#contact .channel-wechat button {font:500 15px/32px var(--sans);letter-spacing:0}
+#contact .footer {align-items:center;row-gap:0}
+#contact .footer-bottom {grid-column:10/-1;align-self:center;margin:0}
+#contact .footer-github,#contact .back-top-btn {font:500 16px/40px var(--sans);width:fit-content}
+.end-art {position:relative;align-self:center}
+.end-art :is(img,svg,canvas) {display:block;width:100%;height:100%}
+:is([data-ending=a],[data-ending=d]) .end-art {
+  width:min(92vw,139svh,1440px);
+  aspect-ratio:2433/931;
+}
+[data-ending=a] .end-art svg {overflow:visible}
+[data-ending=a] #lettering>g {
+  color:white;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linejoin:round;
+  transition:color .2s,stroke-width .25s;
+}
+[data-ending=d] .end-art {overflow:hidden}
+[data-ending=d] .end-art canvas {position:absolute;inset:0}
+[data-ending=b] #contact .end-art {
+  position:absolute;inset:0 0 0 40%;align-self:stretch;
+  mask-image:linear-gradient(90deg,transparent,#000 23%);
+}
+[data-ending=b] #contact .contact {
+  position:relative;z-index:1;margin-block:auto;row-gap:24px;pointer-events:none;
+}
+[data-ending=b] #contact :is(a,button) {pointer-events:auto}
+[data-ending=b] #contact .contact-title {font-size:min(6.7vw,98px)}
+[data-ending=b] #contact .contact-side {grid-column:1/6}
+[data-ending=b] #contact .channel-btn {grid-area:4/1/5/3}
+[data-ending=b] #contact .channel-email a {grid-area:3/1/4/7;margin-top:4vh}
+[data-ending=b] #contact .channel-wechat {grid-area:4/3/5/6}
+[data-ending=b] #contact .footer {position:relative;z-index:2}
+[data-ending=c] .end-art {
+  font:400 min(19vw,23svh,270px)/.72 var(--serif);
+  letter-spacing:-.075em;width:100%;max-width:var(--max);
+  padding-inline:var(--gutter);margin-block:0 .18em;
+}
+[data-ending=c] .end-art>span {display:block}
+[data-ending=c] .end-art>span:nth-child(2) {margin-left:25.5%}
+[data-ending=c] .end-art>span:last-child {text-align:right;padding-right:.07em}
+[data-ending=c] .end-art a {
+  display:inline-grid;place-items:center;
+  background:var(--fire);border-radius:50%;width:.32em;height:.32em;
+  margin-left:.13em;vertical-align:bottom;transform:translateY(-.02em);
+  transition:transform .32s var(--ease)!important;
+}
+[data-ending=c] .end-art a span {
+  color:white;font:400 .21em/1 var(--sans);letter-spacing:0;
+  opacity:0;transition:opacity .2s;
+}
+[data-ending=c] .end-art a:is(:hover,:focus-visible) {transform:scale(1.32) translateY(-.03em)}
+[data-ending=c] .end-art a:is(:hover,:focus-visible) span {opacity:1}
+@media(max-width:800px) {
+  #contact {padding-block:86px 16px;gap:30px}
+  [data-ending] #contact .contact {display:grid;grid-template-columns:repeat(3,1fr);gap:12px 0;align-items:baseline;margin:0}
+  [data-ending] #contact .contact-title {grid-area:1/1/2/-1;font-size:clamp(38px,10vw,62px)}
+  [data-ending] #contact .contact-lede {font-size:14px;max-width:24em}
+  [data-ending] #contact .contact-side {grid-area:2/1/3/-1}
+  [data-ending] #contact .channel-email a {grid-area:3/1/4/-1;margin-top:14px}
+  [data-ending] #contact .channel-btn {grid-area:4/1/5/2}
+  #contact .channel-main {font-size:min(8.6vw,52px)}
+  [data-ending] #contact .channel-wechat {grid-area:4/2/5/-1;margin:0}
+  #contact .footer {display:flex;justify-content:space-between}
+  #contact .footer-github,#contact .back-top-btn {font-size:14px}
+  [data-ending=b] #contact .end-art {
+    position:relative;inset:auto;align-self:center;
+    width:100%;height:clamp(300px,44svh,520px);mask-image:linear-gradient(transparent,#000 15% 85%,transparent)
+  }
+  [data-ending=c] .end-art {font-size:26vw}
+  [data-ending=c] .end-art>span:nth-child(2) {margin-left:17%}
+}
+@media(hover:none) { [data-ending=c] .end-art a span {opacity:1} }
+@media(prefers-reduced-motion:reduce) {
+  #contact .end-art * {transition:none!important}
+}
+
+/* E — the closing line fills the remaining space below the contact band. */
+:is([data-ending=e],[data-ending=f]) .end-art {
+  width:min(94vw,1800px);
+  flex:1 0 min(29vw,44svh);
+  font:400 13vw/.94 var(--serif);
+  letter-spacing:-.06em;
+}
+:is([data-ending=e],[data-ending=f]) .end-art canvas {position:absolute;inset:0}
+@media(max-width:800px) {
+  [data-ending=e] .end-art {flex-basis:min(83vw,48svh);font-size:24vw}
+}
+[data-ending=f] .end-art {
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  font-weight:500;
+  letter-spacing:normal;
+  white-space:nowrap;
+  max-height:min(62vw,760px);
+}
+
+/* The paper scrolls away from the foot of the stationary artwork. */
+[data-ending=f] #contact {
+  background:var(--paper);
+  color:var(--ink);
+  padding-bottom:0;
+  box-shadow:none;
+}
+[data-ending=f] #contact .contact-lede {color:var(--muted)}
+[data-ending=f] #contact .channel-btn {color:inherit}
+[data-ending=f] #contact :is(a,button):is(:focus-visible,:hover) {color:var(--accent)}
+[data-ending=f] #contact .end-art {
+  width:100%;
+  max-height:none;
+  background:#09090a;
+  color:white;
+  clip-path:inset(0);
+  flex:1 0 min(34.8vw,58svh);
+}
+[data-ending=f] #contact .end-art canvas {position:fixed;inset:auto 0 0}
+@media(max-width:800px) {
+  [data-ending=f] #contact .footer {margin-top:auto}
+  [data-ending=f] #contact .end-art {flex:0 0 min(81vw,52svh)}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-ending=f] #contact .end-art canvas {position:absolute}
+}

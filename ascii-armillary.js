@@ -111,9 +111,10 @@ function createArmillary() {
     f.introActive = introActive;
 
     // fill the cover: starts oversized and sweeps/shrinks smoothly into its signature right-shifted crop
-    const baseR = narrow ? h * 0.4 : Math.max(w * 0.4, h * 0.62);
+    const baseR = f.fit ? Math.min(w,h) * .38 : (narrow ? h * 0.4 : Math.max(w * 0.4, h * 0.62));
     const R = baseR * (1 + 1.4 * introRem);
-    const cx = w * ((narrow ? 0.55 : 0.6) - 0.08 * introRem), cy = h * (narrow ? 0.52 : 0.5);
+    const cx = w * (f.fit ? .52 : (narrow ? .55 : .6) - .08 * introRem);
+    const cy = h * (f.fit ? .51 : (narrow ? .52 : .5));
     const P = f.pointer && f.pointer.active ? { x: (f.pointer.x - cx) / (R * 2.2), y: (f.pointer.y - cy) / (R * 2.2) } : null;
     // Ease the tilt and the light toward their targets (time-based, so entering or leaving the cover
     // glides instead of snapping). Leaving eases back to rest more slowly than following the cursor.

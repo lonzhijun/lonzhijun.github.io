@@ -1,0 +1,51 @@
+/* The English signature occupies the open second line of the headline. */
+.poster .contents {--cover-line:round(nearest,calc(var(--size) * 1.03),8px)}
+.poster .contents .intro-title {letter-spacing:-.057em;line-height:var(--cover-line)}
+.intro-title b,.profile-offset b {font:inherit}
+.intro-line-1 b {margin-left:-.045em;letter-spacing:-.035em}
+.intro-line-3 b {margin-left:-.16em}
+.poster .contents.grid>.intro-sig {
+  grid-area:1/1/2/5!important;
+  justify-self:start;
+  align-self:start;
+  margin-top:calc(1.5 * var(--cover-line) - .5em);
+  font-size:clamp(22px,2.65vw,40px);
+  letter-spacing:-.035em;
+}
+.poster .contents .profile-offset {
+  align-self:stretch;
+  grid-template-rows:auto 1fr auto;
+  padding:.55vw 0;
+}
+.poster .contents .profile-offset h2 {margin-bottom:clamp(16px,1.6vw,24px)}
+.poster .contents .profile-offset .intro-p1 {
+  align-self:center;
+  font-size:clamp(16px,1.35vw,20px);
+  line-height:1.58;
+  text-wrap:balance;
+}
+.intro-p1 b[lang] {font-size:1.075em;line-height:1}
+:is(.intro-p1,.intro-p2) > span + span {display:block}
+@media(min-width:1281px) {
+  .intro-p2 > span {margin-right:-.45em}
+}
+.poster .contents .profile-offset .intro-p2 {
+  align-self:end;
+  text-align:start;
+  text-wrap:balance;
+  line-height:1.68;
+  font-size:clamp(14px,1.07vw,16px);
+}
+@media(max-width:1280px) {
+  .poster .contents .profile-offset .intro-p2 {grid-column:1/-1;padding:0}
+  .intro-p2 > span + span {display:inline}
+}
+@media(max-width:1180px) {
+  .intro-p1 > span + span {display:inline}
+}
+@media(max-width:720px) {
+  .poster .contents.grid {grid-template-rows:auto auto;row-gap:36px}
+  .poster .contents.grid>.intro-sig {grid-column:1/7!important;font-size:5.8vw}
+  .poster .contents.grid>.profile-offset {grid-area:2/1/3/-1!important;padding:0}
+  .poster .contents .profile-offset .intro-p2 {grid-column:3/-1}
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="poster">
+<html lang="zh-CN" class="poster" data-ending="f">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,13 +17,36 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=11" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
   <link rel="stylesheet" href="site.css?v=20261218-22">
-  <script src="ascii-controller.js?v=20261216-1" defer></script>
+  <script>
+    // Keep archived footer studies accessible through their original preview URLs.
+    (() => {
+      const study = new URLSearchParams(location.search).get('footer');
+      if (['a','b','c','d','e'].includes(study)) document.documentElement.dataset.ending = study;
+    })();
+  </script>
+  <link rel="stylesheet" href="endings.css?v=final-1">
+  <script defer src="endings.js?v=final-1"></script>
+  <script src="ascii-controller.js?v=footer-1" defer></script>
   <script src="motion.js?v=20261129-2" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
-  <script src="site.js?v=20261218-2" defer></script>
+  <script src="site.js?v=reveal" defer></script>
   <script src="cover-grid.js?v=contents-1" type="module"></script>
-  <link rel="stylesheet" href="portfolio.css?v=20261218-methods2">
+  <link rel="stylesheet" href="portfolio.css?v=20261218-flat-glass">
   <link rel="stylesheet" href="contents-study.css?v=4">
+  <link rel="stylesheet" href="cover.css?v=1">
+  <link rel="stylesheet" href="cover-studies.css?v=bars">
+  <script>
+    // Resolve the cover before first paint. Shared links override this visit only.
+    (() => {
+      const covers = ['d', 'a', 'c'];
+      let choice = new URLSearchParams(location.search).get('cover');
+      if (!covers.includes(choice)) {
+        try { choice = localStorage.getItem('portfolio-cover'); } catch {}
+      }
+      document.documentElement.dataset.cover = covers.includes(choice) ? choice : covers[0];
+    })();
+  </script>
+  <script type="module" src="cover-switch.js?v=bars"></script>
   <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
   <link rel="stylesheet" href="product-preview.css?v=1">
   <script type="module" src="product-preview.js?v=1"></script>
@@ -53,15 +76,20 @@
   <main id="main">
     <section class="intro grid wrap contents" id="intro" data-snap-node data-nav-target="#intro" aria-label="总览">
       <h1 class="intro-title section-heading" aria-label="让业务与 AI 迸发奇妙反应。">
-        <span class="intro-line-1">让业务与 AI</span>
+        <span class="intro-line-1">让业务与 <b lang="en">AI</b></span>
         <span class="intro-line-2">迸发</span>
-        <span class="intro-line-3">奇妙<em>反应。</em></span>
+        <span class="intro-line-3">奇妙<em>反应<b>。</b></em></span>
       </h1>
       <span class="intro-sig" lang="en">we make magic.</span>
       <div class="profile profile-offset">
         <h2>你好！我是龙致君。</h2>
-        <p class="intro-p1">我做过跨境电商、独立站和海外 KOL 运营。目前专注于用 AI 优化业务流程，正在寻找 AI 应用落地或业务系统实施方向的工作机会。</p>
-        <p class="intro-p2">我从一线工作中反复出现的问题入手，拆解流程，找出最费时、最容易出错的环节，再把解决办法做成团队能直接用的工具。</p>
+        <p class="intro-p1"><span>我做过跨境电商、独立站和海外 <b lang="en">KOL</b> 运营。</span><span>目前专注于用 <b lang="en">AI</b> 优化业务流程，正在寻找</span> <span><b class="nw"><b lang="en">AI</b> 应用落地</b>或<b class="nw">业务系统实施</b>方向的工作机会。</span></p>
+        <p class="intro-p2"><span>我从一线工作中反复出现的问题入手，</span><span><b class="nw">拆解流程，</b>找出<b class="nw">最费时、</b>最容易出错的环节，</span><span>再把<b class="nw">解决办法</b>做成团队能直接用的工具。</span></p>
+      </div>
+      <div class="cover-picker" role="group" aria-label="切换首页封面" hidden>
+        <button type="button" data-choice="d" aria-label="封面 D，叠印"></button>
+        <button type="button" data-choice="a" aria-label="封面 A，错行"></button>
+        <button type="button" data-choice="c" aria-label="封面 C，竖排"></button>
       </div>
     </section>
 
@@ -221,7 +249,7 @@
       <div class="closing-field" data-project-ascii="stars" aria-hidden="true"></div>
 
       <section class="contact wrap grid" aria-label="联系方式">
-        <h2 class="contact-title"><span class="verse">有合适的岗位，</span><span class="verse">或者想一起做点什么？</span></h2>
+        <h2 class="contact-title">一起做点什么？</h2>
         <div class="contact-side">
           <p class="contact-lede">我在寻找 AI 应用落地、业务系统实施和 FDE 相关岗位。</p>
         </div>

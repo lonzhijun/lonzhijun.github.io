@@ -120,24 +120,39 @@
   .kuplo-cover img {width:122%;left:5%;top:9%}
 }
 
-/* The blur tapers off below the navigation without extending its hit area. */
-.home-bar {--nav-paper:var(--closing-bg)}
-.home-bar.is-on-paper {--nav-paper:var(--paper)}
-.home-bar::before {
-  content:"";position:absolute;z-index:-1;inset:0 0 -30px;pointer-events:none;
+/* Full-width glass follows the page surface, independent of the content grid. */
+.home-bar {
+  --nav-paper:var(--closing-bg);
   background:var(--nav-paper);
-  -webkit-mask-image:linear-gradient(#000 0%,#000 61%,transparent 100%);
-  mask-image:linear-gradient(#000 0%,#000 61%,transparent 100%);
 }
+.home-bar.is-on-paper {--nav-paper:var(--paper)}
+.home-bar-inner {text-shadow:none}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .home-bar::before {
-    background:linear-gradient(var(--nav-paper),color-mix(in srgb,var(--nav-paper) 91%,transparent) 59%,transparent 100%);
-    -webkit-backdrop-filter:blur(15px);
-    backdrop-filter:blur(15px);
+  .home-bar {
+    background:color-mix(in srgb,var(--nav-paper) 68%,transparent);
+    -webkit-backdrop-filter:blur(19px) saturate(165%);
+    backdrop-filter:blur(19px) saturate(165%);
   }
 }
-@media(max-width:720px){
-  .home-bar::before {bottom:-22px}
+.home-bar .bar-nav {
+  --item:clamp(60px,5.1vw,78px);
+  gap:0;
+  margin-left:calc(.5 * (2em - var(--item)));
+}
+.home-bar .bar-nav a {
+  display:grid;
+  place-items:center;
+  width:var(--item);
+  height:44px;
+}
+.home-bar .bar-nav a::after {display:none}
+.home-bar:not(.is-on-paper) .bar-nav a.active-nav {color:#ff7056}
+@media(max-width:720px) {
+  .home-bar .home-bar-inner {padding-inline:22px 14px;gap:2px}
+  .home-bar .bar-nav {--item:clamp(42px,12.5vw,58px);margin:0}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .home-bar {background:var(--nav-paper);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 /* Work and experience share the same editorial grid as the cover. */

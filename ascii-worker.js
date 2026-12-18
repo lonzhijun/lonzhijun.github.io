@@ -1,4 +1,4 @@
-importScripts('ascii-gpu.js?v=3','ascii-armillary.js?v=11');
+importScripts('ascii-gpu.js?v=3','ascii-armillary.js?v=12');
 /* Off-main-thread ASCII renderer: 3D armillary sculpture (hero) + twinkling starfield. */
 const fields=new Map();
 const atlasChars=[...new Set(' .·+'+(typeof ARM_CHARS==='string'?ARM_CHARS:''))].join('');
