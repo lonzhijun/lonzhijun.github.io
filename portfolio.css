@@ -1,3 +1,11 @@
+@font-face {font-family:"Inventory Arc";src:url("assets/fonts/inventory-arc.woff2?v=2") format("woff2");font-weight:700;font-display:swap}
+@font-face {
+  font-family:"MiSans Inventory";
+  src:url("assets/fonts/misans-heavy-inventory.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+.home-bar .bar-id::before {transform:translateX(clamp(2px,.36vw,6px))}
 .home-bar .bar-nav {font-family:var(--sans);letter-spacing:.04em}
 .intro-title {letter-spacing:-.05em}
 .intro-sig {font:400 min(4.6vw,72px)/1 var(--serif);letter-spacing:-.05em}
@@ -73,7 +81,8 @@
 /* 02 */
 .proj-flip.grid {grid-template-rows:auto auto 1fr}
 .proj-flip.grid>.proj-num {grid-area:1/1/2/2;justify-self:start}
-.proj-flip.grid>h3 {grid-area:1/8/2/-1;font-size:min(6.15vw,96px);line-height:1.08}
+.proj-flip.grid>h3 {grid-area:1/8/2/-1;font-family:"MiSans Inventory",var(--sans);font-weight:700;font-size:min(6.65vw,104px);line-height:1.08}
+.proj-flip.grid>h3.inventory-arc {font-family:"Inventory Arc",var(--sans);letter-spacing:.004em}
 .proj-flip.grid .inventory-line {margin-left:20%}
 .proj-flip.grid>.proj-stage {grid-area:1/1/4/8;align-self:end;aspect-ratio:1.48;margin-top:72px}
 .proj-flip.grid>.proj-sub {grid-area:2/9/3/-1}
@@ -93,14 +102,14 @@
 .proj-split.grid>.proj-sub {grid-area:2/1/3/5}
 .proj-split.grid>.proj-actions {grid-area:3/1/4/5}
 .talk-score {color:var(--ink)}
-.talk-score svg {display:block;width:100%;fill:currentColor;font:400 23px var(--serif);letter-spacing:0}
+.talk-score svg {transform:translateX(-.93%);display:block;width:100%;fill:currentColor;font:400 23px var(--serif);letter-spacing:0}
 .talk-score .serif {letter-spacing:-.065em}
 .talk-score .accent {fill:var(--accent)}
 .proj .talk-cover img {box-shadow:none}
 @media(max-width:960px){
   .work .proj.grid {grid-template-rows:repeat(4,auto);padding-bottom:24px}
   .work .proj.grid>h3 {grid-area:1/1/2/12;font-size:14vw}
-  .work .proj-flip.grid>h3 {font-size:10vw}
+  .work .proj-flip.grid>h3 {font-size:10.8vw}
   .work .proj.grid>.proj-num {grid-area:1/12/2/-1;justify-self:end}
   .work .proj.grid>.proj-stage {grid-area:2/1/3/-1;margin:0}
   .work .proj.grid>.proj-sub {grid-area:3/2/4/-1}

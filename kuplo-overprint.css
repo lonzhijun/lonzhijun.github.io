@@ -56,16 +56,18 @@
 #overprint q span:nth-child(4) {--line:3}
 #overprint q span:nth-child(5) {--line:4}
 #overprint q span:nth-child(6) {--line:5}
-/* Isolate the full decision panel and title, leaving the app sidebar and log outside. */
-#overprint .decision {
-  background:#191919;
-  transition:transform .84s var(--settle) .08s;
+#overprint[data-mode="mention"] .mention-mark {
+  display:block;position:absolute;right:1%;top:0;
+  font:400 65cqw/1 var(--serif);letter-spacing:-.04em;
+  transform:translateY(-10cqw);transition:transform .94s var(--settle),opacity .6s;
 }
-.kuplo-cover #overprint img {
-  width:164%;left:-49.5%;top:50%;transform:translateY(-48.6%);
-  clip-path:inset(0 0 10% 0);
+#overprint[data-mode="mention"] .mention-mark::before {
+  content:"";position:absolute;z-index:-1;top:10cqw;right:-1cqw;
+  width:42cqw;aspect-ratio:1;background:var(--accent);
 }
-#overprint[aria-pressed="true"] .decision {transform:translateX(101%);transition-delay:.14s}
+#overprint[data-mode="mention"][aria-pressed="true"] .mention-mark {
+  transform:translate(110%,-10cqw);opacity:0;
+}
 #overprint[aria-pressed="true"] b {transform:none;transition-delay:calc(.12s + var(--row) * 52ms)}
 #overprint[aria-pressed="true"] q span {
   opacity:0;transform:translateX(15cqw);

@@ -22,9 +22,9 @@
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=20261218-2" defer></script>
   <script src="cover-grid.js?v=contents-1" type="module"></script>
-  <link rel="stylesheet" href="portfolio.css?v=20261218-score">
+  <link rel="stylesheet" href="portfolio.css?v=20261218-arc">
   <link rel="stylesheet" href="contents-study.css?v=4">
-  <link rel="stylesheet" href="kuplo-overprint.css">
+  <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
   <script type="module" src="kuplo-overprint.js"></script>
 </head>
 <body class="home">
@@ -82,7 +82,7 @@
           <a href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div class="proj-stage project-visual kuplo-cover">
-          <button class="plate" id="overprint" type="button" aria-label="展开 Kuplo 私信名单" aria-description="五条演示私信中，Ivy Chen 的改期和押金问题需要你确认。" aria-pressed="false">
+          <button class="plate" id="overprint" data-mode="mention" type="button" aria-label="展开 Kuplo 私信名单" aria-description="五条演示私信中，Ivy Chen 的改期和押金问题需要你确认。" aria-pressed="false">
             <span class="names" aria-hidden="true">
               <span class="entry"><b>@Nora Lane</b><small>等待门店确认</small><time>05:40</time></span>
               <span class="entry"><b>@Ivy Chen</b><small>需要你处理 ↘</small><time>05:28</time></span>
@@ -93,14 +93,14 @@
             <span class="note" aria-hidden="true" lang="en">
               <q><span>Could we</span><span>move my</span><span>booking to</span><span><em>Friday?</em> I’ve</span><span>already paid</span><span>the deposit.</span></q>
             </span>
-            <span class="decision"><img src="assets/opt/kuplo-handoff.webp" alt="Kuplo 把改期和保留押金的决定交给人，演示数据" width="2320" height="1480" loading="lazy" decoding="async"></span>
+            <span class="mention-mark" aria-hidden="true">@</span>
           </button>
         </div>
       </article>
 
       <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
         <span class="proj-num">02</span>
-        <h3><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
+        <h3 class="inventory-arc"><a href="inventory.html">库存<span class="inventory-line">查询系统</span></a></h3>
         <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
           <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
         </div>

@@ -30,3 +30,39 @@ html[data-theme="dark"] .proj .kuplo-cover #search img {filter:invert(1) hue-rot
 @media(max-width:370px){
   .home-bar .bar-nav {gap:5px}
 }
+
+/* E and F share D's expandable inbox. */
+#overprint .mention-mark,
+#overprint:is([data-mode="mention"],[data-mode="inbox"]) .decision,
+#overprint[data-mode="inbox"] .note {display:none}
+/* Isolate the full decision panel and title, leaving the app sidebar and log outside. */
+#overprint .decision {
+  background:#191919;
+  transition:transform .84s var(--settle) .08s;
+}
+.kuplo-cover #overprint img {
+  width:164%;left:-49.5%;top:50%;transform:translateY(-48.6%);
+  clip-path:inset(0 0 10% 0);
+}
+#overprint[aria-pressed="true"] .decision {transform:translateX(101%);transition-delay:.14s}
+#overprint[data-mode="inbox"] b {transform-origin:left center}
+#overprint[data-mode="inbox"][aria-pressed="false"] b {
+  transform:translate(var(--offset),var(--shift)) scale(1.64);
+}
+#overprint[data-mode="inbox"] .entry:nth-child(1) {--offset:0cqw;--shift:1.2cqw}
+#overprint[data-mode="inbox"] .entry:nth-child(2) {--offset:25cqw;--shift:.4cqw;z-index:1}
+#overprint[data-mode="inbox"] .entry:nth-child(3) {--offset:1cqw;--shift:0cqw}
+#overprint[data-mode="inbox"] .entry:nth-child(4) {--offset:38cqw;--shift:-.3cqw}
+#overprint[data-mode="inbox"] .entry:nth-child(5) {--offset:10cqw;--shift:-1cqw}
+.home-bar .bar-id {grid-column:1/4}
+.home-bar .bar-nav {grid-column:4/12;gap:1.8vw}
+@media(max-width:960px){
+  .bar-nav span {display:none}
+  #overprint[data-mode="inbox"][aria-pressed="false"] b {transform:translate(var(--offset),var(--shift)) scale(1.35)}
+}
+@media(max-width:600px){
+  .home-bar .home-bar-inner {display:flex;gap:10px}
+  .home-bar .bar-id {width:21vw}
+  .home-bar .bar-nav {flex:1;gap:0;justify-content:space-between}
+  .home-bar .bar-nav a {min-width:0;padding-inline:2px;font-size:14px}
+}

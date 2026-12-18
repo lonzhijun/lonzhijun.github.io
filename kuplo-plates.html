@@ -23,9 +23,9 @@
   <script src="site.js?v=20261218-2" defer></script>
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="contents-study.css?v=4">
-  <link rel="stylesheet" href="kuplo-overprint.css">
+  <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
   <script type="module" src="kuplo-overprint.js"></script>
-  <link rel="stylesheet" href="kuplo-plates.css?v=4">
+  <link rel="stylesheet" href="kuplo-plates.css?v=8">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -34,11 +34,13 @@
     <div class="home-bar-inner wrap grid">
       <a class="bar-id" href="index.html#intro" aria-label="龙致君作品集 首页"></a>
       <nav class="bar-nav" aria-label="比较 Kuplo 配图">
-        <a href="#search" aria-label="A 创作者搜索">A<span>　搜索</span></a>
-        <a href="#archive" aria-label="B 私信档案">B<span>　档案</span></a>
-        <a href="#handoff" aria-label="C 人工接管">C<span>　接管</span></a>
-        <a href="#overprint" aria-label="D 叠印">D<span>　叠印</span></a>
-        <a href="#original">原图</a>
+        <a href="kuplo-plates.html#search" aria-label="A 创作者搜索">A<span>　搜索</span></a>
+        <a href="kuplo-plates.html#archive" aria-label="B 私信档案">B<span>　档案</span></a>
+        <a href="kuplo-plates.html#handoff" aria-label="C 人工接管">C<span>　接管</span></a>
+        <a href="kuplo-plates.html#overprint" aria-label="D 叠印">D<span>　叠印</span></a>
+        <a id="mention" href="kuplo-plates.html#mention">E<span>　提及</span></a>
+        <a id="inbox" href="kuplo-plates.html#inbox">F<span>　来信</span></a>
+        <a href="kuplo-plates.html#original">原图</a>
       </nav>
       <div class="bar-right">
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
@@ -91,6 +93,7 @@
               <q><span>Could we</span><span>move my</span><span>booking to</span><span><em>Friday?</em> I’ve</span><span>already paid</span><span>the deposit.</span></q>
             </span>
             <span class="decision"><img src="assets/opt/kuplo-handoff.webp" alt="Kuplo 把改期和保留押金的决定交给人，演示数据" width="2320" height="1480"></span>
+            <span class="mention-mark" aria-hidden="true">@</span>
           </button>
         </div>
       </article>
@@ -110,8 +113,12 @@
     function selectPlate() {
       printPlate.setAttribute("aria-pressed", "false");
       const selected = choices.find(link => link.hash === location.hash) || choices[1];
+      const mode = selected.hash.slice(1);
+      printPlate.dataset.mode = mode;
+      printPlate.hidden = !['overprint', 'mention', 'inbox'].includes(mode);
       for (const link of choices) {
-        document.getElementById(link.hash.slice(1)).hidden = link !== selected;
+        const panel = document.getElementById(link.hash.slice(1));
+        if (panel !== printPlate && panel.classList.contains('plate')) panel.hidden = link !== selected;
         if (link === selected) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       }
