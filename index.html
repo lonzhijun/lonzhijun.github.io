@@ -22,10 +22,11 @@
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=20261218-2" defer></script>
   <script src="cover-grid.js?v=contents-1" type="module"></script>
-  <link rel="stylesheet" href="portfolio.css?v=20261218-arc">
+  <link rel="stylesheet" href="portfolio.css?v=20261218-methods2">
   <link rel="stylesheet" href="contents-study.css?v=4">
   <link rel="stylesheet" href="kuplo-overprint.css?v=mention">
-  <script type="module" src="kuplo-overprint.js"></script>
+  <link rel="stylesheet" href="product-preview.css?v=1">
+  <script type="module" src="product-preview.js?v=1"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -77,25 +78,29 @@
           <p>我做了 Kuplo Agent，帮人手有限的小商家跟进每一次合作。它根据营销目标筛选博主，按你设定的规则发出邀约，遇到需要你拍板的事再交给你。</p>
         </div>
         <div class="proj-actions">
-          <a class="read-case" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
           <a href="https://kuplo.app" target="_blank" rel="noopener noreferrer">官网 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="proj-stage project-visual kuplo-cover">
-          <button class="plate" id="overprint" data-mode="mention" type="button" aria-label="展开 Kuplo 私信名单" aria-description="五条演示私信中，Ivy Chen 的改期和押金问题需要你确认。" aria-pressed="false">
+        <a class="proj-stage kuplo-cover product-preview" href="creator-ops.html" aria-label="查看 Kuplo 私信档案截图，阅读项目详情" data-view="rest">
+          <span class="plate" id="overprint" data-mode="mention" aria-hidden="true">
             <span class="names" aria-hidden="true">
-              <span class="entry"><b>@Nora Lane</b><small>等待门店确认</small><time>05:40</time></span>
-              <span class="entry"><b>@Ivy Chen</b><small>需要你处理 ↘</small><time>05:28</time></span>
-              <span class="entry"><b>@Ella West</b><small>等待发布 Reel</small><time>05:16</time></span>
-              <span class="entry"><b>@Maya Li</b><small>咨询合作项目</small><time>05:04</time></span>
-              <span class="entry"><b>@June Bell</b><small>等待交付原片</small><time>04:52</time></span>
+              <span class="entry"><b>@Nora Lane</b></span>
+              <span class="entry"><b>@Ivy Chen</b></span>
+              <span class="entry"><b>@Ella West</b></span>
+              <span class="entry"><b>@Maya Li</b></span>
+              <span class="entry"><b>@June Bell</b></span>
             </span>
             <span class="note" aria-hidden="true" lang="en">
               <q><span>Could we</span><span>move my</span><span>booking to</span><span><em>Friday?</em> I’ve</span><span>already paid</span><span>the deposit.</span></q>
             </span>
             <span class="mention-mark" aria-hidden="true">@</span>
-          </button>
-        </div>
+          </span>
+          <span class="product-frame">
+            <img src="assets/opt/kuplo-archive.webp" width="2320" height="1408" alt="Kuplo 私信档案，按博主查看合作进度和往来消息">
+          </span>
+          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
+          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
+        </a>
       </article>
 
       <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
@@ -104,27 +109,29 @@
         <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
           <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
         </div>
-        <div class="proj-actions">
-          <a class="read-case" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="proj-stage inventory-stamp" href="inventory.html" aria-label="查看分仓案例，三仓合计 5 张餐桌，发货仓 QLD 可用 0 张">
+        <a class="proj-stage inventory-stamp product-preview" data-view="rest" href="inventory.html" aria-label="查看分仓库存报告，阅读库存查询系统详情">
           <svg viewBox="0 0 800 540" aria-hidden="true">
             <g style="font-size:184px;letter-spacing:-.07em">
-              <text x="-6" y="140">VIC</text>
-              <text x="202" y="295">#9</text>
-              <text x="-6" y="450" class="red">QLD</text>
+              <text style="--beat:0" x="-6" y="140">VIC</text>
+              <text style="--beat:3" x="202" y="295">#9</text>
+              <text style="--beat:5" x="-6" y="450" class="red">QLD</text>
             </g>
             <g class="display" text-anchor="end" style="font-size:189px">
-              <text x="772" y="140">03</text>
-              <text x="772" y="295">02</text>
-              <text x="772" y="450" class="red">00</text>
+              <text style="--beat:1" x="772" y="140">03</text>
+              <text style="--beat:4" x="772" y="295">02</text>
+              <text style="--beat:6" x="772" y="450" class="red">00</text>
             </g>
-            <g transform="translate(0 488)">
+            <g class="barcode" style="--beat:2" transform="translate(0 488)">
               <path d="M0 15H142" stroke="currentColor" stroke-width="30"
                     stroke-dasharray="2 2 1 3 5 2 2 3 1 2 4 1 2 4 2 1 6 3 2 3 1 2 4 2 1 4 3 2 2 4 5 1 2 1 2 3 1 2 5 3 2 2 1 2 4 3 2 1 3 2 1 2 4 1 2 2 3 1 1 2"/>
               <text y="49" textLength="142" style="font-size:16px">0 3 0 2 0 0</text>
             </g>
           </svg>
+          <span class="product-frame">
+            <img src="assets/opt/inv-aging.webp" width="1400" height="875" alt="库龄报告，按仓库和库位查看商品数量及库龄（演示数据）" loading="lazy" decoding="async">
+          </span>
+          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
+          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
         </a>
       </article>
 
@@ -135,31 +142,35 @@
           <p>我给自己做了一款开源听写工具。后来又加了一个快捷键，让我能用语音给不同的 AI 助手派任务。</p>
         </div>
         <div class="proj-actions">
-          <a class="read-case" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="proj-stage talk-score" href="talkwtf.html" aria-label="Voice to Agent，查看 TalkWTF 详情">
+        <a class="proj-stage talk-score product-preview" data-view="rest" href="talkwtf.html" aria-label="查看语音路由，阅读 TalkWTF 详情">
           <svg viewBox="0 0 1000 464" aria-hidden="true">
             <g class="serif" style="font-size:182px">
-              <text x="0" y="139">Voice</text>
-              <text class="accent" x="420" y="278">to</text>
-              <text x="992" text-anchor="end" y="414">Agent</text>
+              <text style="--beat:0" x="0" y="139">Voice</text>
+              <text style="--beat:10" class="accent" x="420" y="278">to</text>
+              <text style="--beat:6" x="992" text-anchor="end" y="414">Agent</text>
             </g>
             <g class="echo" style="font-size:127px">
-              <text x="422" y="113">)</text>
-              <text x="486" y="113">)</text>
-              <text x="578" y="113">)</text>
-              <text x="711" y="113">)</text>
-              <text x="927" y="113">)</text>
-              <text class="accent" x="329" y="251">(</text>
-              <text class="accent" x="578" y="251">)</text>
-              <text x="-5" y="401">(</text>
-              <text x="197" y="401">(</text>
-              <text x="329" y="401">(</text>
-              <text x="420" y="401">(</text>
-              <text x="484" y="401">(</text>
+              <text style="--beat:1" x="422" y="113">)</text>
+              <text style="--beat:3" x="486" y="113">)</text>
+              <text style="--beat:5" x="578" y="113">)</text>
+              <text style="--beat:7" x="711" y="113">)</text>
+              <text style="--beat:9" x="927" y="113">)</text>
+              <text style="--beat:11" class="accent" x="329" y="251">(</text>
+              <text style="--beat:12" class="accent" x="578" y="251">)</text>
+              <text style="--beat:2" x="-5" y="401">(</text>
+              <text style="--beat:4" x="197" y="401">(</text>
+              <text style="--beat:8" x="329" y="401">(</text>
+              <text style="--beat:13" x="420" y="401">(</text>
+              <text style="--beat:14" x="484" y="401">(</text>
             </g>
           </svg>
+          <span class="product-frame">
+            <img src="assets/opt/talk-route.webp" width="1400" height="994" alt="Voice to Agent 将作品集排版指令交给 Codex" loading="lazy" decoding="async">
+          </span>
+          <span class="product-hint" aria-hidden="true">点击阅读详情 <i>↗</i></span>
+          <span class="touch-hint" aria-hidden="true">轻触预览 ↗</span>
         </a>
       </article>
     </section>
@@ -168,20 +179,20 @@
     <section class="about wrap grid" id="about" data-snap-node data-nav-target="#about">
       <div class="about-head">
         <span class="about-kicker mono">工作方法</span>
-        <h2 class="about-lead" id="approach"><span class="verse">在一线干过活，</span><span class="verse">所以知道系统差在哪。</span></h2>
+        <h2 class="about-lead" id="approach"><span class="verse">我做过一线运营，</span><span class="verse">也为运营团队<em>开发工具</em>。</span></h2>
       </div>
       <div class="method-triad" aria-label="代码、AI 和人的分工">
         <article class="method-item">
           <h3>交给代码</h3>
-          <p>我先把每天重复的操作拆开。凡是能写清规则、能核对结果的步骤，就写成程序。</p>
+          <p>我把规则明确的操作写进程序。运营同事输入订单号，就能核对三座仓库的可用库存。</p>
         </article>
         <article class="method-item">
           <h3>交给 AI</h3>
-          <p>需要理解语境、提取信息或起草文字时，我会先拿真实样本试一遍，看看 AI 容易在哪些地方出错。</p>
+          <p>我先用真实案例测试 AI 能否读懂上下文。博主问门店地址，AI 就能根据门店资料直接回复。</p>
         </article>
         <article class="method-item">
           <h3>留给人</h3>
-          <p>碰到规则没覆盖的情况，系统先停下来，把原因和相关记录放在一起，交给负责人判断。</p>
+          <p>博主想改期，已付的押金怎么办？系统会暂停回复，把相关对话和待确认的问题交给负责人判断。</p>
         </article>
       </div>
 
@@ -189,17 +200,17 @@
       <div class="experience" id="experience">
         <article>
           <h3>跨境电商与独立站运营</h3>
-          <p>我参与运营两家澳洲家具网店，做过商品评价整理，也和仓库同事一起排查过订单与库存差异。</p>
+          <p>我参与运营两家澳洲家具独立站，整理商品评价，和仓库同事排查订单与库存差异，并与 IT 同事一起搭建库存查询系统。</p>
           <div class="experience-links">
-            <a href="https://www.ozstudydesks.com.au/" target="_blank" rel="noopener noreferrer">OZ Study Desks <span aria-hidden="true">↗</span></a>
-            <a href="https://diamondshome.com.au/" target="_blank" rel="noopener noreferrer">Diamonds Home <span aria-hidden="true">↗</span></a>
+            <a href="https://www.ozstudydesks.com.au/" target="_blank" rel="noopener noreferrer"><strong lang="en">OZ Study Desks</strong><span>访问独立站 <i aria-hidden="true">↗</i></span></a>
+            <a href="https://diamondshome.com.au/" target="_blank" rel="noopener noreferrer"><strong lang="en">Diamonds Home</strong><span>访问独立站 <i aria-hidden="true">↗</i></span></a>
           </div>
         </article>
         <article>
-          <h3>海外博主合作与品牌内容运营</h3>
+          <h3>海外博主合作与内容运营</h3>
           <p>我在墨尔本的 Yuki House 负责博主邀约、拍摄排期和素材回收，每月发布约 20 条博主内容，每周剪辑 3 条品牌短视频。</p>
           <div class="experience-links">
-            <a href="https://www.instagram.com/yukihouse_australia/" target="_blank" rel="noopener noreferrer">Yuki House Instagram <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/yukihouse_australia/" target="_blank" rel="noopener noreferrer"><strong lang="en">Yuki House</strong><span>查看 Instagram <i aria-hidden="true">↗</i></span></a>
           </div>
         </article>
       </div>

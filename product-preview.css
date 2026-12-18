@@ -1,0 +1,106 @@
+.product-preview {
+  --ease-out:cubic-bezier(.2,.72,.19,1);
+  isolation:isolate;
+  outline-offset:4px;
+  touch-action:manipulation;
+}
+/* Break up the message first. The names linger, with Ivy leaving last. */
+.product-preview #overprint q span {
+  --start:calc(var(--line) * 32ms);
+  --travel:-33cqw;
+  --duration:380ms;
+}
+.product-preview #overprint q span:nth-child(even) {
+  --travel:-25cqw;
+  --duration:440ms;
+}
+.product-preview #overprint .entry {
+  --start:calc(105ms + var(--row) * 38ms);
+  --travel:-42cqw;
+  --duration:410ms;
+}
+.product-preview #overprint .entry:nth-child(2) {
+  --start:286ms;
+  --travel:-49cqw;
+}
+.product-preview #overprint .entry:nth-child(4) {
+  --start:72ms;
+  --duration:500ms;
+}
+/* Translate each glyph group without overwriting the SVG barcode's transform. */
+.product-preview:is(.inventory-stamp,.talk-score) {
+  position:relative;container-type:inline-size;
+  clip-path:inset(0 0 0 -1%);
+  --interval:42ms;
+}
+.product-preview.talk-score {--interval:19ms}
+.product-preview svg > g:not(.barcode) > text, .product-preview svg > .barcode {
+  --start:calc(var(--beat) * var(--interval));
+  --duration:420ms;
+  --travel:-24cqw;
+}
+.product-preview svg .display text {--travel:-41cqw}
+.product-preview svg .echo text:nth-child(even) {--duration:345ms;--travel:-16cqw}
+.product-preview svg .barcode {--duration:490ms;--travel:-31cqw}
+.product-preview :is(#overprint .entry,#overprint q span,svg > g:not(.barcode) > text,svg > .barcode) {
+  transition:translate .56s var(--ease-out),opacity .36s ease-out;
+  transition-delay:calc(286ms - var(--start));
+}
+.product-preview[data-view="full"] :is(#overprint .entry,#overprint q span,svg > g:not(.barcode) > text,svg > .barcode) {
+  translate:var(--travel) 0;
+  opacity:0;
+  transition:translate var(--duration) cubic-bezier(.43,0,.35,1),opacity var(--duration) ease-in;
+  transition-delay:var(--start);
+}
+.product-preview .product-frame {
+  position:absolute;inset:0 -2px 0 0;padding-right:2px;display:flex;justify-content:flex-end;align-items:center;
+  background:var(--paper);
+  transform:translateX(101%);
+  mask-image:linear-gradient(90deg,transparent,#000 12%);
+  mask-size:200% 100%;mask-position:left;
+  transition:transform .84s var(--ease-out),mask-position .42s ease-in;
+}
+.product-preview .product-frame img {
+  position:static;display:block;width:auto;height:100%;max-width:100%;object-fit:contain;
+  border-radius:0;outline:0;box-shadow:none;filter:none;
+}
+.inventory-stamp .product-frame img {max-width:92%}
+.product-preview[data-view="full"] .product-frame {
+  transform:translateX(0);mask-position:right;
+  /* Give the rows time to separate before the screenshot covers them. */
+  transition:transform .84s cubic-bezier(.54,0,.2,1),mask-position .42s ease-in .34s;
+}
+.product-preview .product-hint {
+  position:absolute;left:0;bottom:0;writing-mode:vertical-rl;
+  font:500 clamp(15px,2.35cqw,24px)/1.2 var(--sans);letter-spacing:.07em;
+  color:var(--ink);opacity:0;transition:opacity .15s;
+}
+.product-hint i {font:inherit;color:var(--accent);writing-mode:horizontal-tb;margin-top:.4em}
+.product-preview[data-view="full"][data-ready] .product-hint {opacity:1;transition-duration:.28s}
+.touch-hint {display:none}
+/* The voice window is taller than the score. Use the space before the next section. */
+@media(min-width:961px){
+  .product-preview.talk-score {clip-path:inset(-14px 0 -92px -1%)}
+  .talk-score .product-frame {top:-14px;bottom:-92px}
+  .talk-score .product-frame img {max-width:88%}
+}
+@media(max-width:960px){
+  .product-preview.talk-score {aspect-ratio:1.55}
+  .talk-score .product-frame {justify-content:center}
+
+  .inventory-stamp .product-frame img {max-width:100%}
+  .product-preview .product-hint {
+    writing-mode:horizontal-tb;background:var(--ink);color:var(--paper);
+    left:auto;right:0;padding:6px 10px;font-size:14px;letter-spacing:0;
+  }
+  .product-hint i {margin:0;color:inherit}
+}
+@media(hover:none){
+  .product-preview[data-view="rest"] .touch-hint {
+    position:absolute;display:block;bottom:0;right:0;color:var(--ink);
+    font:500 13px/1.2 var(--sans);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .product-preview * {transition:none!important}
+}
