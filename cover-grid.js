@@ -28,7 +28,7 @@ function snapCover() {
     return probe.getBoundingClientRect().top - origin - previous - (title.contains(el) ? reveal : 0);
   });
   const target = measured.map(y => Math.round(y / beat) * beat);
-  if (sideBySide) target[3] = target[2];
+  if (sideBySide && !cover.classList.contains("contents")) target[3] = target[2];
   alignLines(cover, lines, measured, target);
 }
 

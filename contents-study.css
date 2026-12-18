@@ -1,0 +1,115 @@
+/* A four-column masthead and two four-column reading tracks. */
+.contents.grid {
+  --size:min(5.7vw,84px);--pitch:1.12;--leading:28px;
+  padding-block:clamp(114px,16svh,180px) 12px;
+  grid-template-rows:auto auto;
+  row-gap:clamp(40px,6svh,80px);
+  align-items:start;
+}
+.contents .intro-title {
+  grid-area:1/1/3/5;
+  display:block;
+  line-height:round(up,1.08em,8px);
+}
+.contents .intro-title span {display:block}
+.contents .intro-title .intro-line-2 {margin-left:26%}
+.contents .intro-sig {grid-area:2/1/3/5;align-self:end;font-size:min(3.65vw,56px)}
+.contents :is(.profile,.contents-list) {
+  grid-column:5/-1;display:grid;grid-template-columns:subgrid;
+  align-items:start;
+}
+.profile {grid-row:1;padding-top:0}
+.contents h2 {grid-column:1/-1;font:500 clamp(26px,2.6vw,40px)/1.22 var(--serif);letter-spacing:-.04em;margin-bottom:20px}
+.contents .profile p {grid-row:auto;grid-column:span 4;align-self:start;text-wrap:pretty;margin:0;font:500 clamp(16px,1.32vw,20px)/var(--leading) var(--sans)}
+.contents-list {grid-row:2}
+.contents-list a {
+  grid-column:1/-1;display:grid;grid-template-columns:subgrid;
+  align-items:baseline;padding-block:10px;
+  font:500 clamp(18px,1.68vw,26px)/1.42 var(--sans);
+}
+.contents-list a span {grid-column:span 4}
+.contents-list a span+span {font-size:clamp(15px,1.28vw,19px);color:var(--muted)}
+.contents-list i {display:inline-block;width:2.1em;font:400 1em/1 var(--serif);letter-spacing:-.05em;color:var(--accent)}
+.contents-list a::after {content:"↘";justify-self:end;grid-area:1/8;align-self:center;color:var(--accent)}
+.contents-list a span+span {grid-area:1/5/2/-1}
+.contents-list a:is(:focus-visible,:hover) span {color:var(--accent)}
+.contents.show-grid::after {
+  content:"";position:absolute;inset:0 var(--gutter);pointer-events:none;
+  background:repeating-linear-gradient(to right,#1165bd66 0 1px,transparent 1px calc((100% + clamp(16px,2vw,32px))/12));
+}
+@media(max-width:960px){
+  .contents.grid {--leading:24px}
+  .contents-list a::after {display:none}
+}
+@media(max-width:720px){
+  .contents.grid {--size:8.8vw;padding-block:90px 0;grid-template-rows:auto auto auto;row-gap:32px}
+  .contents.grid>.intro-title {grid-area:1/1/2/-1!important}
+  .contents.grid>.intro-sig {grid-area:1/7/2/-1!important;align-self:end;font-size:7vw;justify-self:end}
+  .contents.grid>.profile {grid-area:2/1/3/-1!important;row-gap:12px}
+  .contents.grid>.contents-list {grid-area:3/1/4/-1!important}
+  .contents h2 {font-size:24px;margin:0 0 4px}
+  .contents .profile p {grid-column:1/-1;font-size:15px}
+  .contents-list a {font-size:16px;padding-block:8px}
+  .contents-list a span {grid-column:1/8}
+  .contents-list a span+span {grid-column:8/-1;font-size:13px;text-align:right}
+  .contents-list i {width:1.6em}
+  .contents.show-grid::after {background-size:calc(100% / 12) 100%;background-image:linear-gradient(to right,#1165bd66 1px,transparent 1px)}
+}
+@media(max-width:365px){
+  .contents-list a {font-size:14px}
+  .contents-list a span+span {font-size:12px}
+}
+
+/* Poster variant. The headline steps onto the same column as the navigation. */
+.poster .contents-list {display:none}
+@media(min-width:721px){
+  .poster .contents.grid {
+    --size:min(11.4vw,17.8svh,168px);
+    grid-template-rows:auto;
+    padding-block:clamp(108px,15svh,164px) 0;
+  }
+  .poster .contents .intro-title {
+    grid-area:1/1/2/9;display:grid;grid-template-columns:subgrid;grid-template-rows:repeat(3,auto);
+    line-height:round(up,1.015em,8px);
+  }
+  .poster .contents .intro-line-2 {grid-column:5/-1;margin-left:-.04em}
+  .poster .contents .intro-line-3 {grid-column:1/-1}
+  .poster .contents .profile {grid-area:1/9/2/-1;padding:8px 0 min(6vw,96px)}
+  .poster .contents .intro-sig {grid-area:1/9/2/-1;font-size:min(4.65vw,68px)}
+  .poster .contents .profile p {grid-column:1/-1}
+  .poster .contents .profile p+p {margin-top:var(--leading)}
+}
+@media(max-width:720px){
+  .poster .contents.grid {--size:min(15.8vw,96px);grid-template-rows:auto auto auto;row-gap:24px}
+  .poster .contents .intro-title .intro-line-2 {margin-left:49%}
+  .poster .contents.grid>.intro-sig {grid-area:2/1/3/-1!important;justify-self:start;font-size:9vw}
+  .poster .contents.grid>.profile {grid-area:3/1/4/-1!important}
+  .poster .contents .profile p {grid-column:3/-1}
+}
+
+/* Keep the inset paragraph on the outer edge of the profile grid. */
+@media(max-width:720px){
+  .poster .contents .profile-offset h2 {margin-bottom:18px}
+}
+.poster .contents .profile-offset .intro-p1 {
+  font-size:clamp(16px,1.47vw,22px);
+  line-height:1.55;
+}
+.poster .contents .profile-offset .intro-p2 {
+  grid-column:2/-1;
+  font:400 clamp(15px,1.2vw,18px)/1.62 var(--sans);
+  text-align:justify;
+  text-align-last:start;
+  margin-top:clamp(18px,1.85vw,28px);
+}
+@media(min-width:721px) {
+  .poster .contents .profile-offset {padding-bottom:calc(min(4.65vw,68px) + 36px)}
+}
+@media(min-width:721px) and (max-width:960px) {
+  .poster .contents .profile-offset .intro-p2 {grid-column:1/-1;padding-left:1.5em}
+}
+@media(max-width:720px){
+  .poster .contents.grid>.profile-offset {row-gap:0}
+  .poster .contents .profile-offset .intro-p1 {grid-column:1/-1}
+  .poster .contents .profile-offset .intro-p2 {grid-column:3/-1}
+}

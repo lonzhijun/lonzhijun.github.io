@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="poster">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,9 @@
   <script src="motion.js?v=20261129-2" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=20261218-2" defer></script>
-  <script src="cover-grid.js?v=20261218-3" type="module"></script>
+  <script src="cover-grid.js?v=contents-1" type="module"></script>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="contents-study.css?v=4">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -46,15 +48,18 @@
   </header>
 
   <main id="main">
-    <section class="intro grid wrap" id="intro" data-snap-node data-nav-target="#intro" aria-label="总览">
+    <section class="intro grid wrap contents" id="intro" data-snap-node data-nav-target="#intro" aria-label="总览">
       <h1 class="intro-title section-heading" aria-label="让业务与 AI 迸发奇妙反应。">
         <span class="intro-line-1">让业务与 AI</span>
         <span class="intro-line-2">迸发</span>
         <span class="intro-line-3">奇妙<em>反应。</em></span>
       </h1>
       <span class="intro-sig" lang="en">we make magic.</span>
-      <p class="intro-p1">你好！我是龙致君，有跨境电商、独立站和海外 KOL 运营经验。目前，我专注于用 AI 优化业务流程，正在寻找 AI 应用落地或业务系统实施方向的工作机会。</p>
-      <p class="intro-p2">我从一线工作中反复出现的问题入手，拆解流程，找出最费时、最容易出错的环节，再把解决办法做成团队能直接用的工具。</p>
+      <div class="profile profile-offset">
+        <h2>你好！我是龙致君。</h2>
+        <p class="intro-p1">我做过跨境电商、独立站和海外 KOL 运营。目前专注于用 AI 优化业务流程，正在寻找 AI 应用落地或业务系统实施方向的工作机会。</p>
+        <p class="intro-p2">我从一线工作中反复出现的问题入手，拆解流程，找出最费时、最容易出错的环节，再把解决办法做成团队能直接用的工具。</p>
+      </div>
     </section>
 
     <!-- ============ ROOMS 01–03 · CONNECTED PROJECT EXHIBITION ============ -->
@@ -65,8 +70,9 @@
         <span class="proj-num">01</span>
         <h3><a href="creator-ops.html">Kuplo Agent</a></h3>
         <div class="proj-sub kuplo-story">
-          <p>做红人营销，邀约博主、敲定档期、跟进发布都要反复沟通。小商家人手有限，很难抽出时间跟进每一次合作。</p>
-          <p>为此，我做了 AI 红人营销工作台 Kuplo Agent。它根据营销目标帮你制定计划、筛选博主。你确认名单后，它就按你设定的知识库规则和剧本发出邀约、持续跟进，遇到需要你拍板的事再交给你。</p>
+          <p>AI 红人营销工作台</p>
+          <p>你确认博主名单，<br>它负责邀约和跟进。</p>
+          <p>我做了 Kuplo Agent，帮人手有限的小商家跟进每一次合作。它根据营销目标筛选博主，按你设定的规则发出邀约，遇到需要你拍板的事再交给你。</p>
         </div>
         <div class="proj-actions">
           <a class="read-case" href="creator-ops.html">阅读详情 <span aria-hidden="true">↗</span></a>
@@ -80,8 +86,10 @@
 
       <article class="proj proj-flip grid" id="project-inventory" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/inv-search.webp?v=20261218-original">
         <span class="proj-num">02</span>
-        <h3><a href="inventory.html">多仓库存与<span class="inventory-line">履约系统</span></a></h3>
-        <p class="proj-sub">在澳洲做家具电商时，我发现网店显示有货，负责发货的仓库却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，让运营能按订单号核对。</p>
+        <h3><a href="inventory.html">多仓库存<span class="inventory-line">与履约系统</span></a></h3>
+        <div class="proj-sub"><p class="project-lead">三座仓库，<br>一张表查清库存。</p>
+          <p>在澳洲做家具电商时，我发现网店显示有货，发货仓却可能已经售罄。我和 IT 同事把三座仓库的可用库存放在同一页，运营可以直接按订单号核对。</p>
+        </div>
         <div class="proj-actions">
           <a class="read-case" href="inventory.html">阅读详情 <span aria-hidden="true">↗</span></a>
         </div>
@@ -96,7 +104,9 @@
       <article class="proj proj-split grid" id="project-talkwtf" data-snap-node data-nav-target="#work" data-prefetch-lead="assets/opt/talk-dictation.webp">
         <span class="proj-num">03</span>
         <h3><a href="talkwtf.html">TalkWTF</a></h3>
-        <p class="proj-sub">市面上有很多成熟的听写软件，但它们的定价策略……可能会给你的钱包添点不必要的负担。所以我就给自己做了一款，还把它开源了。后来，我又加了个快捷键，按住说句话，就能给不同的 AI 助手派任务。</p>
+        <div class="proj-sub"><p class="project-lead">按住说话，<br>给 AI 派任务。</p>
+          <p>我给自己做了一款开源听写工具。后来又加了一个快捷键，让我能用语音给不同的 AI 助手派任务。</p>
+        </div>
         <div class="proj-actions">
           <a class="read-case" href="talkwtf.html">阅读详情 <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -204,5 +214,18 @@
       </div>
     </div>
   </div>
+  <script type="module">
+    // Restore a deep link after layout and browser scroll restoration.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('[data-snap-node], #work')) {
+      window.addEventListener('pageshow', async () => {
+        await document.fonts.ready;
+        requestAnimationFrame(() => {
+          if (location.hash === '#' + target.id)
+            target.scrollIntoView({behavior:'instant'});
+        });
+      }, {once:true});
+    }
+  </script>
 </body>
 </html>
