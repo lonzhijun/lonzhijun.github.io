@@ -1,0 +1,82 @@
+.contact-dock {
+  --h: 50px;
+  --side: clamp(16px, 2.4vw, 36px);
+  --size: min(346px, calc(100vw - 2 * var(--side)));
+  position: fixed;
+  right: max(var(--side), env(safe-area-inset-right));
+  bottom: calc(var(--side) + env(safe-area-inset-bottom));
+  z-index: 74;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 3px 14px #39090020, inset 0 0 0 1px #fff2;
+  width: 110px;
+  height: var(--h);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font: 500 15px/1 var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition: width .28s cubic-bezier(.2,.8,.2,1), opacity .18s, transform .22s, visibility 0s .22s;
+}
+.contact-dock.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.contact-dock.is-open {width: var(--size)}
+.contact-dock :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  height: 100%;
+  border-radius: inherit;
+  touch-action: manipulation;
+}
+.contact-dock :focus-visible {outline: 2px solid white; outline-offset: -4px}
+.contact-dock-toggle {position: relative; flex: none; width: 100%; order: 2}
+.contact-dock.is-open .contact-dock-toggle {width: var(--h)}
+.contact-dock-x, .is-open .contact-dock-label, .is-open .contact-dock-chat {display: none}
+.is-open .contact-dock-x {display: block}
+.contact-dock-actions {
+  width: calc(var(--size) - var(--h));
+  display: grid;
+  grid-template-columns: 1.32fr 1fr 1fr;
+  position: absolute;
+  right: var(--h);
+  height: 100%;
+  padding-left: 4px;
+  border-radius: inherit;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s, visibility 0s;
+}
+.is-open .contact-dock-actions {opacity: 1; visibility: visible; transition-delay: .13s}
+.contact-dock-actions::after {
+  content: '';
+  position: absolute;
+  top: 31%; right: 0;
+  height: 38%;
+  border-right: 1px solid #ffffff66;
+}
+.contact-dock .channel-icon {height: 18px; width: 18px; flex: none}
+@media (hover:hover) {
+  .contact-dock :is(a,button):hover {background: rgb(0 0 0 / .12)}
+}
+@media (max-width: 560px) {
+  .contact-dock {--h: 46px; width: 100px; font-size: 14px}
+  .contact-dock :is(a,button) {gap: 5px}
+}
+@media (max-width: 355px) {
+  .contact-dock .channel-icon {display: none}
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dock, .contact-dock .contact-dock-actions {transition: none}
+}
+@media print {.contact-dock {display: none}}

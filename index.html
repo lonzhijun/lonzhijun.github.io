@@ -29,6 +29,8 @@
   <script src="ascii-controller.js?v=footer-1" defer></script>
   <script src="motion.js?v=print-focus-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
+  <link rel="stylesheet" href="contact-dock.css">
+  <script src="contact-dock.js" defer></script>
   <script src="site.js?v=inline-1" defer></script>
   <script src="cover-grid.js?v=resume-1" type="module"></script>
   <link rel="stylesheet" href="portfolio.css?v=resume-1">
@@ -54,7 +56,7 @@
         <a href="#work">作品</a>
         <a href="#about">关于</a>
         <a href="#contact">联系</a>
-        <a href="resume.html" target="_blank" rel="noopener" aria-label="查看简历（新标签页）">简历</a>
+        <a href="resume.html" aria-label="查看简历">简历</a>
       </nav>
       <div class="bar-right">
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
@@ -530,7 +532,7 @@
             </svg>
             微信
           </button>
-          <a class="channel-resume" href="resume.html" target="_blank" rel="noopener" aria-label="查看简历（新标签页）">
+          <a class="channel-resume" href="resume.html" aria-label="查看简历">
             <svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
               <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/>
             </svg>
@@ -547,6 +549,18 @@
       </footer>
     </div>
   </main>
+
+  <aside class="contact-dock" aria-label="快捷联系" inert>
+    <button type="button" class="contact-dock-toggle" aria-label="联系我" aria-controls="contact-shortcuts" aria-expanded="false">
+      <svg class="contact-dock-chat" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7">
+        <path d="M21.5 11.4c0 4.8-4.2 8.4-9.5 8.4-1.5 0-2.9-.2-4.2-.8L2.9 21l1.4-4.7a7.8 7.8 0 0 1-1.8-4.9C2.5 6.7 6.7 3 12 3s9.5 3.7 9.5 8.4Z"/>
+        <path stroke-linecap="round" stroke-width="2.3" d="M8 11.5h.01m4 0h.01m4 0h.01"/>
+      </svg>
+      <span class="contact-dock-label">联系我</span>
+      <svg class="contact-dock-x" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m4 4 12 12M16 4 4 16"/></svg>
+    </button>
+    <div class="contact-dock-actions" id="contact-shortcuts" inert></div>
+  </aside>
 
   <div class="qr-modal" id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" hidden>
     <div class="qr-modal-backdrop" data-close-qr></div>
