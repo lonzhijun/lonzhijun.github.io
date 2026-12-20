@@ -45,6 +45,57 @@
   </script>
   <script type="module" src="cover-switch.js?v=frames-1"></script>
   <link rel="stylesheet" href="typography.css?v=editorial-2">
+  <style id="press-stock">
+/* Uncoated stock. A small static tile sits underneath the page content. */
+@media screen and (forced-colors: none) {
+  html[data-theme="light"] { --paper:#fbfaf5; }
+  html[data-theme="dark"] { --paper:#131312; }
+  body.home {
+    --fibre:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMzg0Ij48ZmlsdGVyIGlkPSJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNDEgLjY3IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiBzZWVkPSIxNyIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4yNCAwIDAgMCAtMC4wOTgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiLz48L3N2Zz4=");
+    --chalk:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMzg0Ij48ZmlsdGVyIGlkPSJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNDEgLjY3IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiBzZWVkPSIxNyIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCAwIDEgMC4xOSAwIDAgMCAtMC4wOCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==");
+    --tooth:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMzg0Ij48ZmlsdGVyIGlkPSJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNDEgLjY3IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiBzZWVkPSIxNyIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC41OSAwIDAgMCAwLjc3Ii8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIi8+PC9zdmc+");
+    background-image:var(--fibre);
+    background-size:192px 192px;
+    background-repeat:repeat;
+    background-blend-mode:multiply;
+  }
+  [data-theme="dark"] body.home { background-blend-mode:screen; background-image:var(--chalk); }
+
+  /* Break up the ink on the oversized type, never on reading text. */
+  .home .intro-title, .home .work .proj h3 {
+    -webkit-mask-image:var(--tooth);
+    mask-image:var(--tooth);
+    -webkit-mask-size:148px 148px;
+    mask-size:148px 148px;
+  }
+  .home .proj-num, .home .work .print-layer {
+    --screen:radial-gradient(circle,transparent 0 .43px, #000 1.02px);
+    -webkit-mask-image:var(--screen);
+    mask-image:var(--screen);
+    -webkit-mask-size:3px 3px;
+    mask-size:3px 3px;
+  }
+  .home .proj-num {text-shadow:1px .6px color-mix(in srgb,var(--accent) 26%,transparent)}
+  .home .work .print-layer {
+    --screen:radial-gradient(circle,rgba(0,0,0,.18) 0 .54px,#000 1.25px);
+    -webkit-mask-size:3.6px 3.6px;
+    mask-size:3.6px 3.6px;
+  }
+  /* A pair of trim marks frames the printed artwork, outside the UI. */
+  .home .work .print-mount::before, .home .work .print-mount::after {
+    content:"";position:absolute;width:clamp(7px,1.35cqw,13px);aspect-ratio:1;
+    background:linear-gradient(currentColor 0 0) center / 1px 100% no-repeat,
+               linear-gradient(currentColor 0 0) center / 100% 1px no-repeat;
+    color:var(--ink);opacity:.47;pointer-events:none;z-index:-1;
+  }
+  .home .work .print-mount::before {left:0;bottom:0}
+  .home .work .print-mount::after {right:0;top:0}
+}
+@media (prefers-contrast:more) {
+  body.home, [data-theme="dark"] body.home {background-image:none}
+  .home .intro-title,.home .work .proj h3,.home .proj-num,.home .work .print-layer {mask-image:none}
+}
+  </style>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
