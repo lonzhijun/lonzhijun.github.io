@@ -11,7 +11,7 @@
   box-shadow: 0 3px 14px #39090020, inset 0 0 0 1px #fff2;
   width: 110px;
   height: var(--h);
-  border-radius: 999px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
