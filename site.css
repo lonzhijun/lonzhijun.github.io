@@ -5,12 +5,12 @@
 
 /* 衬线 Serif：英文 Rhymes Display + 中文 源流明朝 GenRyu */
 @font-face{font-family:'Rhymes Display';src:url('assets/fonts/rhymes-display-regular.woff2') format('woff2'),url('assets/fonts/rhymes-regular.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
-@font-face{font-family:'GenRyu Moon';src:url('assets/fonts/genryu-moon-site.woff2?v=11') format('woff2'),url('assets/fonts/genryu-moon-site.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'GenRyu Moon';src:url('assets/fonts/genryu-moon-site.woff2?v=12') format('woff2'),url('assets/fonts/genryu-moon-site.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap}
 
 /* 非衬线 Sans：英文 Futura PT + 中文 MiSans */
 @font-face{font-family:'Futura PT';src:url('assets/fonts/futura-pt-book.woff2') format('woff2'),url('assets/fonts/futura-book.woff') format('woff');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
 @font-face{font-family:'Futura PT';src:url('assets/fonts/futura-pt-medium.woff2') format('woff2'),url('assets/fonts/futura-medium.woff') format('woff');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
-@font-face{font-family:'MiSans';src:url('assets/fonts/misans-medium.woff2?v=11') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'MiSans';src:url('assets/fonts/misans-medium.woff2?v=12') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:light;

@@ -111,7 +111,9 @@
   .live-panel .detail-card-body {gap:14px}
 }
 @media(min-width:721px) and (max-width:960px) {
+  .work #project-yuki.grid .project-lead,
   .work #project-kuplo.grid .project-lead {grid-column:1/7}
+  .work #project-yuki.grid .proj-sub p:last-child,
   .work #project-kuplo.grid .proj-sub p:last-child {grid-column:7/-1}
 }
 @media(max-width:720px) {
@@ -144,6 +146,8 @@ button.print-mount {cursor:zoom-in}
   box-shadow:0 1.5cqw 3.2cqw -.9cqw #100d0952,0 .2cqw .6cqw #14100c24,0 0 0 .1cqw #8884;
 }
 .print-mount > svg:not(.print-layer) {background:#faf9f6;font-family:var(--sans)}
+[id^=yk-panel] .print-mount {--print-size:74%;--offset:-4cqw}
+[id^=dt-panel] .print-mount {--print-size:74%;--offset:4cqw}
 [id^=co-panel] .print-mount {--print-size:72%;--offset:-4cqw}
 [id^=inv-panel] .print-mount {--print-size:70%;--offset:5cqw}
 .print-mount > :is(button,img,svg:not(.print-layer)) {translate:var(--offset,0) 0}
@@ -171,6 +175,8 @@ button.print-mount {cursor:zoom-in}
 }
 #inv-panel-2 .print-mount img {aspect-ratio:2.45;object-fit:cover;object-position:top}
 @media(max-width:600px) {
+  [id^=yk-panel] .print-mount {--print-size:78%;--offset:-3cqw}
+  [id^=dt-panel] .print-mount {--print-size:78%;--offset:3cqw}
   [id^=co-panel] .print-mount {--print-size:78%;--offset:-3cqw}
   [id^=inv-panel] .print-mount {--print-size:74%;--offset:4cqw}
   [id^=tk-panel] .print-mount {--print-size:68%}
@@ -181,4 +187,4 @@ button.print-mount {cursor:zoom-in}
   --print-blur:clamp(.4px,.115cqw,1.25px);
   filter:blur(calc(var(--print-blur) * var(--print-focus,1)));
 }
-#inventory-chapters .print-layer {--print-blur:clamp(.28px,.075cqw,.8px)}
+#inventory-chapters .print-layer,#dtc-chapters .print-layer {--print-blur:clamp(.28px,.075cqw,.8px)}

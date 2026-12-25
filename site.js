@@ -384,7 +384,7 @@ for (const lab of document.querySelectorAll(".stock-lab")) {
 }
 
 // Product tour. Playback is opt-in and stops when the reader leaves the chapter.
-for (const tour of document.querySelectorAll(".kuplo-tour, .inventory-tour")) {
+for (const tour of document.querySelectorAll(".kuplo-tour, .inventory-tour, .yuki-tour")) {
   const screen = tour.querySelector(".tour-screen");
   const slides = [...screen.querySelectorAll("[data-zoom-src]")];
   const info = tour.querySelector(".tour-info");
@@ -645,7 +645,10 @@ if (workCards.length) {
     "提醒", "核对", "检查", "评估", "起草", "整理", "挑选", "邀请", "发布", "交付",
     "推进", "回应", "回复", "发送", "分流", "调度", "掌控", "全局", "约束", "输出",
     "串联", "延伸", "驱动", "承接", "专注", "制定", "完整", "经历", "一线",
-    "运营", "工作", "处理", "后来", "曾在", "我叫"
+    "运营", "工作", "处理", "后来", "曾在", "我叫",
+    "核销码", "达人池", "划线价", "独立站", "转化率", "客单价", "复购率", "履约率",
+    "冷启动", "红人营销", "广告投放", "海外增长", "零错价", "零预算", "三级分销",
+    "双语官网", "黑五大促", "交互式", "说明书", "净空间", "近两年", "两三年", "增长卡点", "直接能用"
   ].sort((a, b) => b.length - a.length);
 
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
