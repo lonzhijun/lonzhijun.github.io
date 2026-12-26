@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>库存查询系统 · 龙致君作品集</title>
-  <meta name="description" content="我参与运营两家澳洲家具独立站，共用三座仓库。网店经常显示有货，顾客下单后却发不出货。我通过多轮对接官方技术支持查清了发货规则和同步断点，完成方案询价与接口梳理，并协同 IT 做出自助查询工具。过去要在群里等仓库回复，现在运营、展厅导购和仓库同事都能按各自场景直接核对。">
+  <meta name="description" content="我负责的家具品牌中，有两家网店共用三座仓库。网店显示有货，指定发货仓却可能缺货。我向 Cin7 核实规则，接入 API，完成库存查询原型，交给技术团队完善和运维。">
   <meta property="og:title" content="库存查询系统 · 龙致君作品集">
   <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
@@ -19,11 +19,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/futura-pt-medium.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/misans-medium.woff2?v=6" crossorigin>
   <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})()</script>
-  <link rel="stylesheet" href="site.css?v=inventory-captures">
+  <link rel="stylesheet" href="site.css?v=grid-4">
   <script src="ascii-controller.js?v=20261216-1" defer></script>
   <script src="project-ascii.js?v=worker-ascii-4" defer></script>
   <script src="site.js?v=work-static" defer></script>
-  <link rel="stylesheet" href="typography.css?v=editorial-1">
+  <link rel="stylesheet" href="typography.css?v=edition-5">
 </head>
 <body class="case case-inventory">
   <a class="skip" href="#main">跳到正文</a>
@@ -33,7 +33,7 @@
     <div class="bar wrap">
       <a class="bar-id" href="index.html" aria-label="龙致君 首页"></a>
       <nav class="bar-nav" aria-label="主导航">
-        <a href="index.html#project-inventory">← 返回作品</a>
+        <a href="index.html#dt-tab-4">← 返回作品</a>
       </nav>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深色模式" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg>
@@ -43,11 +43,11 @@
     <div class="case-hero-inner wrap grid">
       <div class="case-hero-main">
         <h1>库存查询系统</h1>
-        <p class="case-lede">我参与运营两家澳洲家具独立站，共用三座仓库。网店经常显示有货，顾客下单后却发不出货。我通过多轮对接官方技术支持查清了发货规则和同步断点，完成方案询价与接口梳理，并协同 IT 做出自助查询工具。过去要在群里等仓库回复，现在运营、展厅导购和仓库同事都能按各自场景直接核对。</p>
+        <p class="case-lede">我负责的家具品牌中，有两家网店共用三座仓库。网店显示有货，指定发货仓却可能缺货。我向 Cin7 核实规则，接入 API，完成库存查询原型，交给技术团队完善和运维。</p>
         <p class="inventory-note">查询与使用结果为实机截图，已隐去客户与订单明细。其余两图为流程示意。</p>
       </div>
       <div class="case-meta">
-        <span class="case-index">02 / 03</span>
+        <span class="case-index">工具案例 · 02 / 03</span>
       </div>
     </div>
   </header>
@@ -121,7 +121,7 @@
             </div>
             <div class="detail-card-body">
               <p>我先向第三方服务商和官方技术支持询价，评估不同方案的可行性。对比下来，直接通过接口读取库存成本最低，也最贴合现有流程。</p>
-              <p>我选了运营最容易拿到的订单号作为查询入口，结果页按仓库列出每件商品的可用数量。我整理好各仓的接口文档和字段需求，交给 IT 同事开发，再一起用真实订单逐笔核对结果。</p>
+              <p>我选了运营最容易拿到的订单号作为查询入口，结果页按仓库列出每件商品的可用数量。我申请了 Cin7 API，借助 AI 把查询界面和取数逻辑做成可演示的原型，再交给技术团队。</p>
             </div>
           </aside>
 
@@ -167,7 +167,7 @@
               <h2>同事能自己查到什么？</h2>
             </div>
             <div class="detail-card-body">
-              <p>上线后，三个岗位共约 32 人日常使用。运营输入订单号，几秒钟就能查清发货仓的库存，过去在群里等回复往往要半小时。</p>
+              <p>正式系统支持按 SKU、产品名、订单号或箱标查询。运营输入订单号，就能核对指定仓库的现货和待发订单。</p>
               <p>展厅导购在平面图上点选样品，就能查看本地和外州库存。仓库同事装车时逐箱扫码，就能核对每笔订单是否装齐。</p>
             </div>
           </aside>
@@ -210,9 +210,9 @@
     </section>
   </main>
 
-  <nav class="case-next" aria-label="下一个作品">
+  <nav class="case-next" aria-label="下一个工具案例">
     <div class="case-next-inner wrap grid">
-      <div class="case-rel-meta"><span class="label-next mono">下一个作品</span></div>
+      <div class="case-rel-meta"><span class="label-next mono">下一个工具案例</span></div>
       <a class="case-next-link" href="talkwtf.html">
         <strong class="case-next-title">TalkWTF</strong>
         <span class="arrow" aria-hidden="true">→</span>

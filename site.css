@@ -1,16 +1,16 @@
 /* ==========================================================================
-   龙致君 · Portfolio — one stylesheet for every page.
-   Klein blue + warm paper; ASCII fields are the connective tissue.
+   龙致君 · Portfolio — shared layout and theme.
+   Ink and vermilion on white, with a shared twelve-column grid.
    ========================================================================== */
 
 /* 衬线 Serif：英文 Rhymes Display + 中文 源流明朝 GenRyu */
 @font-face{font-family:'Rhymes Display';src:url('assets/fonts/rhymes-display-regular.woff2') format('woff2'),url('assets/fonts/rhymes-regular.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
-@font-face{font-family:'GenRyu Moon';src:url('assets/fonts/genryu-moon-site.woff2?v=12') format('woff2'),url('assets/fonts/genryu-moon-site.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'GenRyu Moon';src:url('assets/fonts/genryu-moon-site.woff2?v=13') format('woff2'),url('assets/fonts/genryu-moon-site.woff') format('woff');font-weight:400 700;font-style:normal;font-display:swap}
 
 /* 非衬线 Sans：英文 Futura PT + 中文 MiSans */
 @font-face{font-family:'Futura PT';src:url('assets/fonts/futura-pt-book.woff2') format('woff2'),url('assets/fonts/futura-book.woff') format('woff');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
 @font-face{font-family:'Futura PT';src:url('assets/fonts/futura-pt-medium.woff2') format('woff2'),url('assets/fonts/futura-medium.woff') format('woff');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2199}
-@font-face{font-family:'MiSans';src:url('assets/fonts/misans-medium.woff2?v=12') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'MiSans';src:url('assets/fonts/misans-medium.woff2?v=13') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:light;
@@ -48,6 +48,7 @@
   --code:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
 
   --gutter:clamp(18px,4vw,64px);
+  --column-gap:clamp(16px,2vw,32px);
   --max:1480px;
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -134,7 +135,7 @@ ol,ul{list-style:none}
 .skip:focus{top:12px}
 
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--column-gap)}
 
 /* ---------- Buttons ---------- */
 /* Serif outline button — “阅读详情” */
@@ -232,7 +233,7 @@ html[data-theme="dark"] .work-field .project-ascii{opacity:.32}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work-field .project-ascii{opacity:.32}}
 
 /* Project plates use the same tracks and local baseline origin as the cover. */
-.work-field{opacity:.28}
+.work-field{opacity:.11}
 .proj{
   position:relative;
   --beat:8px;
@@ -609,7 +610,7 @@ code{font:400 .88em var(--code);padding:1px 5px;border-radius:0;background:var(-
 
 @media (max-width:720px){
   body{font-size:15px}
-  .grid{column-gap:0}
+  :root{--column-gap:0px}
   .grid:not(.proj,.about,.contact,.footer)>*{grid-column:1/-1!important;grid-row:auto!important}
   .bar{height:64px;gap:12px}
   .bar-nav{gap:16px;font-size:13px}

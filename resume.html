@@ -19,7 +19,7 @@
     }
     @font-face {
       font-family: "GenRyu Moon";
-      src: url("assets/fonts/genryu-moon-site.woff2?v=12") format("woff2"),
+      src: url("assets/fonts/genryu-moon-site.woff2?v=13") format("woff2"),
            url("assets/fonts/genryu-moon-site.woff") format("woff");
       font-weight: 400 700;
       font-style: normal;
@@ -27,7 +27,7 @@
     }
     @font-face {
       font-family: "MiSans";
-      src: url("assets/fonts/misans-medium.woff2?v=12") format("woff2");
+      src: url("assets/fonts/misans-medium.woff2?v=13") format("woff2");
       font-weight: 400 700;
       font-style: normal;
       font-display: swap;
@@ -388,6 +388,26 @@
         box-shadow: none;
       }
     }
+    .page {font-family:"PingFang SC","Microsoft YaHei","MiSans",sans-serif}
+    .keep {white-space:nowrap}
+    .entry-row {flex-wrap:wrap; row-gap:2px}
+    .entry-right {margin-left:0}
+    @media screen {
+      .page {font-size:14px;line-height:1.75}
+      .page ul.bullets li,.page .summary-text {text-align:left;text-wrap:pretty}
+      .page .item-label,.page .hl {font-family:inherit;font-weight:600}
+      .page :is(.summary-text,.bullets li,.edu-detail p) {line-height:1.75}
+      .page :is(.item-label,.hl) {font-size:inherit}
+      .page .section {margin-bottom:22px}
+      .entry-left {row-gap:2px}
+      .page :is(.entry-subtitle,.entry-right) {color:#575654}
+    }
+    @media print {
+      .page {padding:9mm 12mm;height:auto;min-height:0}
+      .page ul.bullets li {line-height:1.4;margin-bottom:2.6pt}
+      .page .entry-row {row-gap:0}
+      .page .section {margin-bottom:6pt}
+    }
   </style>
 </head>
 <body>
@@ -403,27 +423,22 @@
   </nav>
 
   <main class="page">
-    <!-- Header -->
     <div class="header">
       <div class="name">龙致君</div>
-      <div class="role"><span class="role-label">求职意向</span>海外 GTM / AI 增长运营</div>
+      <div class="role"><span class="role-label">求职意向</span>品牌营销 / 用户增长</div>
       <div class="contact">
-        193 8211 3513<span class="sep">|</span><a href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a><span class="sep">|</span><a href="https://lonzhijun.github.io/">lonzhijun.github.io</a><span class="sep">|</span><a href="https://github.com/lonzhijun">github.com/lonzhijun</a><span class="sep">|</span>成都 · 可全国工作及出差
+        193 8211 3513<span class="sep">|</span><a href="mailto:ryanlonn555@gmail.com">ryanlonn555@gmail.com</a><span class="sep">|</span><a href="https://lonzhijun.github.io">lonzhijun.github.io</a><span class="sep">|</span><a href="https://github.com/lonzhijun">github.com/lonzhijun</a><span class="sep">|</span>可到岗杭州 · 上海 · 深圳
       </div>
     </div>
 
-    <!-- Profile -->
     <div class="section">
       <div class="section-header">
         <span class="section-title-zh">个人摘要</span>
         <span class="section-title-en">PROFILE</span>
       </div>
-      <p class="summary-text">
-        2026 届本科毕业生，近两年澳大利亚营销 Agency 实战经验，服务医美连锁与家具 DTC 独立站。负责海外红人冷启动、Meta 投放优化与建站落地，并擅长将调价、履约、排版等业务需求转化为 AI 自动化工具（开源 Kuplo 作者）。
-      </p>
+      <p class="summary-text">在澳洲营销代理公司服务连锁医美与家具品牌，负责新店获客、品牌官网重构与营销自动化。为 Yuki House 获取 159 条顾客预约线索，另获 17 笔官网直购。主导 Oak &amp; Walnut 官网重构，新站上线 3 个月承接 684 笔订单，销售额 A$66.7 万。</p>
     </div>
 
-    <!-- Work Experience -->
     <div class="section">
       <div class="section-header">
         <span class="section-title-zh">工作经历</span>
@@ -433,100 +448,90 @@
       <div class="entry-row company-row">
         <div class="entry-left">
           <span class="entry-title">GMarketing Sydney</span>
-          <span class="entry-subtitle">海外增长运营与 AI 应用 · 远程</span>
+          <span class="entry-subtitle">澳洲营销 Agency · 增长营销 · 远程（2025.03 实习，2025.07 转全职）</span>
         </div>
-        <div class="entry-right">2025.03 – 2026.11</div>
+        <div class="entry-right">2025.03 – 2026.12</div>
       </div>
 
-      <!-- Yuki House -->
       <div class="entry-row subproject-row first-sub">
         <div class="entry-left">
           <span class="entry-title">Yuki House</span>
         </div>
-        <div class="entry-right">墨尔本三店高端医美 · 红人增长与广告投放（2025.07 – 2026.11）</div>
+        <div class="entry-right">客户 · 墨尔本三店医美品牌 · 门店获客与品牌推广（2025.07 – 2026.12）</div>
       </div>
       <ul class="bullets">
         <li>
-          <span class="item-label">广告投放</span>为减少无效咨询，将 Meta 广告目标从 Engagement 调整为 Leads，用表单前置收集粉丝量与合作意向；累计消耗 <span class="hl">AU$13,168</span>，带来 88.2 万+ 曝光、5,933 条线索及 908 条私信（CTR 2.30%）。通过持续迭代素材，将达人招募 CPL 压至 <span class="hl">AU$0.81–1.02</span>（主力系列 4,746 条线索）；沿用同类测试方法优化开业直购，首单 ROAS 从 0.38x 提升至 <span class="hl">1.88x</span>。
+          <span class="item-label">新店开业获客</span>围绕新店 <span class="keep">A$38</span> 新客体验价，同时测试门店预约表单与官网直购两条转化路径，在 <span class="keep">Events Manager</span> 配置<span class="keep">购买事件追踪</span>与 <span class="keep">7 天点击归因</span>。累计获取 <span class="hl"><span class="keep">159 条顾客预约线索</span></span>（主力系列 <span class="keep">CPL A$7.29</span>）及 <span class="hl"><span class="keep">17 笔官网直购</span></span>。
         </li>
         <li>
-          <span class="item-label">达人置换</span>零达人推广预算下，用门店高端医美项目置换 Reels 发布与原片授权。主动提出将粉丝门槛从 <span class="hl">2,000 提至 10,000</span> 获负责人采纳，并转从合作博主评论区发掘同类创作者；月均推进约 20 位、累计合作 <span class="hl">300+ 位</span>本地博主，保持 <span class="hl">90%+ 履约率</span>，每周剪辑约 3 条品牌短视频。
+          <span class="item-label">达人营销</span>品牌没有达人采买预算，我设计了“免费护理换 Reels 发布与原片授权”的置换方案。同一项目的置换成本固定，<span class="keep">我建议</span>将博主粉丝门槛从 <span class="keep">2,000 提至 10,000</span>，以相同成本争取更多曝光。负责人采纳了这一建议。我还从合作博主的<span class="keep">评论区</span>挖掘<span class="keep">同类创作者</span>。累计 <span class="hl"><span class="keep">120 位本地博主到店体验</span></span>，产出 <span class="hl"><span class="keep">137 条 Reels</span></span>，获得 <span class="hl"><span class="keep">59.9 万+ 播放</span>、<span class="keep">1.6 万+ 互动</span></span>。
         </li>
         <li>
-          <span class="item-label">合作管理</span>通过 Meta API 接入 Instagram 私信，搭建覆盖 <span class="hl">10 个合作阶段</span>的管理看板，由 AI 自动识别对话进度，追踪押金、预约、素材交付与退款状态；高峰期单人并行跟进 <span class="hl">40+ 位</span>合作博主，减少爽约与人工翻查成本。
+          <span class="item-label">博主招募投放</span>原 Meta 广告以互动为目标，无效私信多。改投线索表单广告，收集粉丝量与合作意向，自动过滤不合格报名。<span class="keep">账户累计消耗 A$13,168</span>，曝光 <span class="keep">88.2 万+</span>（<span class="keep">CTR 2.30%</span>）。达人招募主力系列获取 <span class="hl"><span class="keep">4,746 条博主报名</span>，<span class="keep">CPL A$1.02</span></span>。
+        </li>
+        <li class="referral">
+          <span class="item-label">达人分销方案</span>达人内容带来的到店成交无法追踪。我设计了“达人专属核销码 + 阶梯返佣”方案，并用 Python 模拟 <span class="keep">15 万次</span>。<span class="keep">测算显示</span>，与固定 5% 返佣相比，半年平均仅多支出 A$56，多 1 位新客即可覆盖差额。方案<span class="hl">获采纳并进入门店试点</span>。
+        </li>
+        <li class="automation">
+          <span class="item-label">营销自动化</span>博主合作周期长，需人工翻查私信。接入 <span class="keep">Instagram Graph API</span> 搭建涵盖 <span class="hl">10 个合作阶段</span>的看板，AI 识别每位博主的押金、<span class="keep">预约</span>、到店、发布和原片交付进度，自动标出已到店未交付内容的博主并提醒催办。工具后续迭代为开源产品 <span class="hl">Kuplo</span>。
         </li>
         <li>
-          <span class="item-label">分销与官网</span>复盘门店历史消费流水，定位出 91% 为老客复购且缺少新客归因的问题；基于 1,665 位本地达人池，围绕 HydraFacial 等引流项目设计三级 Affiliate 分销与 POS 专属核销码方案，并搭建 <span class="hl">6 个月收益与 ROI 测算模型</span>支持立项决策。参与搭建品牌双语官网（<a class="underline-link" href="https://yukihouse.com.au/" target="_blank" rel="noopener noreferrer">yukihouse.com.au</a>）。
+          <span class="item-label">品牌官网搭建</span>负责 <a class="underline-link" href="https://yukihouse.com.au/">Yuki House 中英双语官网</a>的前端、后端及管理后台开发。
         </li>
       </ul>
 
-      <!-- Furniture DTC -->
       <div class="entry-row subproject-row">
         <div class="entry-left">
           <span class="entry-title">Oak &amp; Walnut · OZ Study Desks · Diamonds Home</span>
         </div>
-        <div class="entry-right">澳洲家具电商 · Shopify 独立站（客单价 AU$100–3,799）</div>
+        <div class="entry-right">客户 · 家具品牌（2025.03 – 2026.12）</div>
       </div>
       <ul class="bullets">
         <li>
-          <span class="item-label">独立站搭建</span>主导 Oak &amp; Walnut 官网搭建与前端重构（<a class="underline-link" href="https://www.oakwalnut.com.au/" target="_blank" rel="noopener noreferrer">oakwalnut.com.au</a>），完成商品资料采集导入、主题改造与域名上线，并从 0 搭建品牌 Instagram 与 Facebook 主页发布首批内容。
+          <span class="item-label">店铺运营</span>负责三个 Shopify 独立站的日常运营，覆盖<span class="hl">近 1,900 款在售商品、5,600+ 个变体</span>，优化商品 Listing 与站内 SEO。
         </li>
         <li>
-          <span class="item-label">大促执行</span>支撑澳洲 EOFY、黑五大促（黑五期间 Oak &amp; Walnut 单月销售额达 <span class="hl">AU$42.55 万</span>）；用 Excel 公式按折扣比例反推划线价，通过 AI Agent 调 Shopify API 批量改价 <span class="hl">70–100+ SKU</span>、配折扣码并活动后恢复，全程零错价。
+          <span class="item-label">品牌官网重构</span>主导 <a class="underline-link" href="https://oakwalnut.com.au">Oak &amp; Walnut 官网</a>搭建与前端重构，<span class="keep">完成 417 款商品资料导入及上线</span>、Shopify 主题改造与<span class="keep">新旧域名切换</span>，<span class="compact"><span class="keep">从 0 搭建</span>品牌 Instagram 与 Facebook 主页。新站上线后 3 个月承接 <span class="hl"><span class="keep">684 笔订单</span>，销售额 <span class="keep">A$66.7 万</span></span>，其中黑五当月 <span class="hl"><span class="keep">A$42.55 万</span></span>。</span>
         </li>
         <li>
-          <span class="item-label">商品展示</span>参考澳洲同类家具详情页，用 AI 批量整理商品尺寸并生成 SVG 示意图，独立开发交互式尺寸图组件覆盖主要在售商品，支持切换规格、查看各隔层可用空间。
+          <span class="item-label">大促调价提效</span>EOFY 与黑五期间需限时调整全店价格。我用 AI Agent 调用 Shopify API 批量调价，替代逐件手动修改，<span class="keep">单批覆盖</span> <span class="hl"><span class="keep">142 款商品</span>、<span class="keep">438 个变体</span></span>。
         </li>
         <li>
-          <span class="item-label">运营工具</span>独立开发说明书排版工具，将单份处理时间缩至 <span class="hl">1 分钟内</span>，累计发布 <span class="hl">100 余份</span>说明书；设计分仓库存查询功能并与 IT 用真实订单验收，约 32 名团队与门店成员可在数秒内核查库存。
+          <span class="item-label">转化体验优化</span>大件家具客单价高，买家常因拿不准尺寸而犹豫。我独立开发<a class="underline-link" href="https://www.oakwalnut.com.au/products/uri-fas-graded-solid-american-oak-sideboard-buffet-table-coffee-station">交互式尺寸图</a>，买家切换规格时，图示和<span class="keep">每个抽屉、隔层</span>的可用尺寸同步更新。
+        </li>
+        <li>
+          <span class="item-label">内部提效工具</span>开发说明书自动排版工具。对接 Cin7 API，搭建覆盖 <span class="hl"><span class="keep">3 个仓库</span></span>的库存查询原型，支持<span class="keep">按 SKU 或订单号检索</span>，<span class="keep">交由技术团队完善并运维</span>。
         </li>
       </ul>
     </div>
 
-    <!-- Independent Projects -->
     <div class="section">
       <div class="section-header">
         <span class="section-title-zh">独立项目</span>
-        <span class="section-title-en">INDEPENDENT PROJECTS</span>
+        <span class="section-title-en">INDEPENDENT PROJECT</span>
       </div>
-
       <div class="entry-row project-row first-proj">
         <div class="entry-left">
           <span class="entry-title">Kuplo</span>
           <span class="entry-subtitle">AI 红人营销工作台 · 独立设计与开发</span>
         </div>
-        <div class="entry-right">macOS 开源 &nbsp;|&nbsp; <a class="underline-link" href="https://kuplo.app/" target="_blank" rel="noopener noreferrer">kuplo.app</a></div>
+        <div class="entry-right">macOS 开源 &nbsp;|&nbsp; <a class="underline-link" href="https://kuplo.app">kuplo.app</a></div>
       </div>
       <ul class="bullets">
         <li>
-          调研 Modash、ManyChat、LangBot，针对回复私信后仍需翻查对话、手动登记的实际问题，独立设计并开源覆盖博主筛选、英文邀约、排期与素材回收的工作台，直接用于日常多博主管理。
+          将 <span class="keep">Yuki House</span> 达人合作 SOP 写成 Codex / Claude Code 可执行的 Skill，再开发浏览器侧边 Copilot，一键生成私信回复、记录博主状态。自研 AI 红人营销 Agent 和 <span class="keep">DM Harness</span>，迭代 <span class="hl">4 个版本</span>后开源。早期版本已用于 <span class="keep">Yuki House</span> 日常博主管理。
         </li>
         <li>
-          将预约规则和拍摄要求整理成品牌知识库，让 AI 在沟通时同步更新博主档案，并支持按环节设置自动发送或人工审核（如自动发出邀约、由门店确认到店时间）。
-        </li>
-      </ul>
-
-      <div class="entry-row project-row">
-        <div class="entry-left">
-          <span class="entry-title">TalkWTF</span>
-          <span class="entry-subtitle">本地听写与语音任务分派</span>
-        </div>
-        <div class="entry-right">macOS 开源 &nbsp;|&nbsp; <a class="underline-link" href="https://github.com/lonzhijun/TalkWTF" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </div>
-      <ul class="bullets">
-        <li>
-          为同时使用多个 AI 编程助手的开发者设计语音任务分派工具，将多组快捷键改为按对话别名和分工匹配的语音指令，目标不明确时由用户确认。
+          品牌只需说明推广目标，Kuplo 就能策划活动、在 <span class="hl"><span class="keep">18 个平台</span></span>筛选红人、以品牌口吻发出邀约并自动跟进私信。<span class="keep">支持先演练再自动发送</span>，遇到改期等需要决策的对话时自动暂停，交由运营确认。
         </li>
       </ul>
     </div>
 
-    <!-- Education & Skills -->
     <div class="section">
       <div class="section-header">
         <span class="section-title-zh">教育与技能</span>
         <span class="section-title-en">EDUCATION &amp; SKILLS</span>
       </div>
-
       <div class="entry-row">
         <div class="entry-left">
           <span class="entry-title">成都锦城学院</span>
@@ -535,8 +540,8 @@
         <div class="entry-right">2026 年毕业</div>
       </div>
       <div class="edu-detail">
-        <p><span class="item-label">英语能力</span>CET-4（550 分），可作为工作语言，独立撰写英文达人邀约、Campaign Brief、商务邮件及处理海外技术工单。</p>
-        <p><span class="item-label">业务工具</span>熟练使用 Meta Ads Manager / Events Manager、Instagram Reels、Shopify、Cin7、Modash；擅用 Codex、Claude Code 调试 API 并开发内部自动化工具。</p>
+        <p><span class="item-label">英语能力</span>CET-4（550 分）。近两年以英语为工作语言，对接澳洲客户、120+ 位本地博主与海外技术团队，撰写<span class="keep">博主邀约与 Brief</span>。</p>
+        <p><span class="item-label">营销工具</span>Meta Ads Manager / Events Manager、Instagram、Shopify、Modash、Excel。用 Codex、Claude Code 开发 AI 营销工具。</p>
       </div>
     </div>
   </main>

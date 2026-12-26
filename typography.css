@@ -5,7 +5,7 @@
   line-height:1.62;
   text-wrap:pretty;
 }
-/* Work history: a stepped heading and two offset columns. */
+/* One employer, then a pair of client columns on a shared baseline. */
 .home .about {
   min-height:auto;
   padding-block:clamp(96px,10vw,176px) clamp(48px,6vw,100px);
@@ -25,30 +25,44 @@
 .experience-kicker span:last-child {grid-area:2/2/3/-1;color:var(--accent)}
 .home .experience {
   grid-area:1/5/2/-1;
-  grid-template-rows:auto;
+  grid-template-rows:auto auto auto 1fr;
+  row-gap:0;
   align-items:start;
 }
-.home .experience article {display:block;grid-row:1;grid-column:span 4}
-.home .experience article:last-child {margin-top:min(7.72vw,127px)}
-.experience h3 {font-size:clamp(23px,2vw,32px);line-height:1.35;margin-bottom:14px;text-wrap:balance}
+.employer {
+  display:grid;grid-column:1/-1;grid-template-columns:subgrid;
+  align-items:baseline;row-gap:8px;
+  padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--ink)
+}
+.employer h3 {grid-column:1/6;margin:0;font-size:clamp(28px,2.75vw,42px);line-height:1.15;letter-spacing:-.035em}
+.employer p:first-of-type {grid-column:6/-1;justify-self:end;font-variant-numeric:tabular-nums}
+.employer p:last-child {grid-column:1/-1;max-width:none}
+.home .experience article {
+  grid-row:2/5;grid-column:span 4;align-self:stretch;
+  display:grid;grid-template-rows:subgrid;
+}
+.experience h4 {font:500 clamp(20px,1.6vw,24px)/1.35 var(--serif);margin:0 0 10px}
 .experience-links {margin-top:16px;width:100%;align-content:start}
-.experience-links strong {font-size:clamp(20px,1.75vw,28px);letter-spacing:-.025em}
+.experience-links .baseline-probe {position:absolute}
+.experience-links strong {font-size:clamp(19px,1.65vw,26px);letter-spacing:-.025em}
 .experience-links a {min-height:44px;flex-wrap:wrap}
 .experience-links a span {white-space:nowrap}
 @media(max-width:960px) {
   .home .experience-kicker {grid-column:1/-1;display:block;font-size:10vw}
   .home .experience {grid-area:2/1/3/-1;margin-top:0}
   .home .experience article {grid-column:span 6}
-  .home .experience article:last-child {margin-top:3rem}
+  .employer h3 {grid-column:1/8}
+  .employer p:first-of-type {grid-column:8/-1}
   .experience-links {margin-top:10px}
-  .experience-links strong {font-size:clamp(20px,5.6vw,25px)}
 }
 @media(max-width:720px) {
   .home .about {padding-block:80px 36px}
   .home .experience-kicker {font-size:14vw}
-  .home .experience article:first-child {grid-area:1/1/2/12}
-  .home .experience article:last-child {grid-area:2/2/3/-1;margin-top:0}
-  .experience h3 {font-size:clamp(21px,5.6vw,26px);margin-bottom:8px}
+  .employer {row-gap:6px;padding-bottom:16px}
+  .employer h3,.employer p:first-of-type {grid-column:1/-1;justify-self:start}
+  .employer p:last-child {font-size:14px}
+  .home .experience article:nth-of-type(n) {display:block;grid-column:1/-1;grid-row:auto}
+  .home .experience article+article {border-top:1px solid #8886;margin-top:18px;padding-top:24px}
   .experience-links a span {padding-left:4px}
 }
 /* Let chapter names act as navigation, with the active chapter in the foreground. */
@@ -86,13 +100,13 @@
   max-width:none; align-items:start;
 }
 .work .proj.grid .proj-sub p:last-child {
-  grid-area:1/6/3/-1; max-width:none; align-self:center;
+  grid-area:1/5/3/-1; max-width:32em; align-self:start;
 }
 .work .proj.grid .project-lead {
-  grid-area:1/1/3/6; margin:0; text-wrap:balance;
+  grid-area:1/1/3/5; margin:0; text-wrap:balance;
 }
 .work .proj-sub > .baseline-probe {position:absolute}
-.work .proj.grid > .proj-actions {grid-area:2/11/3/-1;justify-self:end}
+.work .proj.grid > .proj-actions {grid-area:2/11/3/-1;justify-self:end;align-self:start;justify-content:flex-end}
 .work .proj.grid.proj-flip > .proj-sub {grid-area:1/1/2/7;align-self:end;row-gap:1.25rem}
 .work .proj.grid.proj-flip .project-lead {grid-row:1}
 .work .proj.grid.proj-flip .proj-sub p:last-child {grid-area:2/1/3/6}
@@ -101,27 +115,22 @@
 @media(max-width:960px) {
   .work .proj.grid[id] {grid-template-rows:auto;row-gap:18px;padding-top:clamp(80px,10svh,104px)}
   .work .proj.grid[id] > .proj-sub {grid-area:2/1/3/-1}
-  .work .proj.grid[id] .project-lead {font-size:clamp(22px,3.15vw,30px);grid-area:1/1/2/6}
-  .work .proj.grid[id] .proj-sub p:last-child {grid-area:1/6/2/-1}
-  .work .proj.grid[id] > .proj-actions {grid-area:3/1/4/-1;justify-self:start}
+  .work .proj.grid[id] .project-lead {font-size:clamp(22px,3.15vw,30px);grid-area:1/1/2/7}
+  .work .proj.grid[id] .proj-sub p:last-child {grid-area:1/7/2/-1}
+  .work .proj.grid[id] > .proj-actions {grid-area:3/1/4/-1;justify-self:start;justify-content:flex-start}
   .work .proj.grid.proj-flip>h3 {grid-area:1/1/2/12;font-size:10vw}
   .live-panel > :is(.stage-visual,.browser-shell) {order:-1}
   .live-panel {row-gap:clamp(24px,4vw,36px)}
   .live-panel :is(.stage-copy,.detail-green-card) {gap:14px;max-width:38em}
   .live-panel .detail-card-body {gap:14px}
 }
-@media(min-width:721px) and (max-width:960px) {
-  .work #project-yuki.grid .project-lead,
-  .work #project-kuplo.grid .project-lead {grid-column:1/7}
-  .work #project-yuki.grid .proj-sub p:last-child,
-  .work #project-kuplo.grid .proj-sub p:last-child {grid-column:7/-1}
-}
+
 @media(max-width:720px) {
-  .work .proj.grid[id] {row-gap:14px}
-  .work .proj.grid[id] > .proj-sub {display:block;grid-column:2/-1}
-  .work .proj.grid[id] .project-lead {font-size:clamp(22px,6.2vw,32px)}
+  .work .proj.grid[id] {row-gap:12px}
+  .work .proj.grid[id] > .proj-sub {display:block;grid-column:1/-1}
+  .work .proj.grid[id] .project-lead {font-size:clamp(21px,6vw,30px);line-height:1.36}
   .work .proj.grid[id] .proj-sub p:last-child {margin-top:12px}
-  .work .proj.grid[id] > .proj-actions {grid-column:2/-1}
+  .work .proj.grid[id] > .proj-actions {grid-column:1/-1}
   .work .proj-actions a {min-height:44px;line-height:44px}
   .work .live-switcher {padding-block:16px 24px;scroll-margin-top:64px}
   .work .live-stage {margin-top:22px}
@@ -188,3 +197,83 @@ button.print-mount {cursor:zoom-in}
   filter:blur(calc(var(--print-blur) * var(--print-focus,1)));
 }
 #inventory-chapters .print-layer,#dtc-chapters .print-layer {--print-blur:clamp(.28px,.075cqw,.8px)}
+
+/* Each chapter lines up with an exact quarter of the twelve-column page. */
+.work .compact-chapters {
+  grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--column-gap);
+  border-bottom:1px solid #8887;
+}
+.work .compact-chapters .live-tab {
+  display:flex;align-items:center;justify-content:flex-start;gap:.48em;
+  font-family:var(--sans);font-size:clamp(16px,1.3vw,20px);
+  line-height:1.4;letter-spacing:.01em;padding-block:12px;
+}
+.work .compact-chapters .live-tab::before {order:1;width:.36em}
+.work .compact-chapters .live-tab::after {display:none}
+.work .live-tab[aria-selected="true"] {font-weight:500}
+@media(max-width:720px) {
+  .work .compact-chapters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work .compact-chapters .live-tab {padding-block:10px}
+  .work .compact-chapters .live-tab:nth-child(even) {padding-inline-start:10px}
+  .work .compact-chapters .live-tab:nth-child(-n+2) {border-bottom:1px solid #8884}
+}
+/* Let the editorial cover carry the largest type. */
+@media (min-width:961px) {
+  .work .stage-copy h2 {font-size:clamp(25px,2.14vw,34px);line-height:1.42}
+  .work .stage-copy {gap:16px}
+}
+.work .stage-copy p {line-height:1.82}
+.work .stage-copy .account-note {font-size:.91rem;border-top:1px solid #8885;padding-top:12px}
+.work .print-layer {opacity:.29}
+.work .live-panel .print-mount {--offset:0px}
+.work .live-panel .print-mount :is(img,svg:not(.print-layer)) {
+  box-shadow:0 1cqw 2.6cqw -.9cqw #100d0929,0 0 0 1px #8883
+}
+.work .live-panel:not([hidden]) {animation:panel-fade .18s ease}
+@keyframes panel-fade {from {opacity:.65} to {opacity:1}}
+
+/* Each pair of figures uses the same column starts as the text and artwork. */
+.case-sheet {
+  container-type:inline-size;color:var(--ink);
+  font:400 1rem/1.55 var(--sans);
+}
+.sheet-heading,.sheet-note,.case-sheet dl {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--column-gap);
+}
+.sheet-heading,.sheet-note {
+  align-items:baseline;color:var(--muted);font-size:clamp(12px,2.6cqw,16px)
+}
+.sheet-heading {padding-bottom:1.7cqw}
+.sheet-heading strong {font:500 clamp(17px,3.7cqw,27px)/1.4 var(--serif);color:var(--ink)}
+.case-sheet dl {position:relative;border-top:1px solid currentColor;border-bottom:1px solid #8886;padding-block:4.8cqw}
+.case-sheet dl div {display:flex;flex-direction:column-reverse;gap:1.6cqw}
+.case-sheet dl::after {content:"";position:absolute;left:50%;inset-block:4.8cqw;width:1px;background:#8885}
+.case-sheet dt {font-size:clamp(13px,2.75cqw,20px)}
+.case-sheet dd {margin:0;font:400 15.5cqw/1 var(--serif);letter-spacing:-.055em}
+.case-sheet dl div:first-child dd {color:var(--accent)}
+.sheet-note {padding-top:1.6cqw}
+@media(max-width:720px) {
+  .sheet-heading,.sheet-note,.case-sheet dl {column-gap:20px}
+  .sheet-heading {padding-bottom:10px}
+  .sheet-note {padding-top:10px}
+  .case-sheet dl {padding-block:6cqw}
+}
+@media(max-width:960px) {
+  .work .print-layer {opacity:.17}
+  .work .live-panel .print-mount {--print-size:89%}
+  .work .stage-copy h2 {font-size:clamp(22px,5.7vw,28px)}
+  .work .stage-copy p {line-height:1.72}
+}
+@media(prefers-reduced-motion:reduce) {
+  .work .live-panel:not([hidden]) {animation:none}
+}
+.work .inventory-detail {color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:960px) {
+  /* The sticky nav already offers Contact. Keep the article unobscured. */
+  .home .contact-dock {display:none}
+}
+@media(min-width:961px) {
+  .home .contact-dock {--h:min(3.5vw,46px);--side:.25vw;bottom:24px}
+  .home .contact-dock:not(.is-open) {width:var(--h)}
+  .home .contact-dock-label {display:none}
+}
